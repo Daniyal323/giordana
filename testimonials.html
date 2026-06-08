@@ -130,9 +130,7 @@
     text-transform: uppercase;
   }
 
-
-
-  /* ─── MASONRY GRID ─── */
+  /* ─── MASONRY GRID — 2 columns ─── */
   .grid-section {
     padding: 80px 60px 120px;
     background: var(--bg);
@@ -149,7 +147,8 @@
     opacity: 0.3;
   }
   #testimonial-grid {
-    columns: 3; column-gap: 20px;
+    columns: 2;          /* ← changed from 3 to 2 */
+    column-gap: 20px;
   }
 
   /* Card types */
@@ -412,15 +411,13 @@
     .header-stats { gap: 32px; justify-content: center; }
     .header-stat-num { font-size: 32px; }
     .grid-section { padding: 60px 24px 80px; }
-    #testimonial-grid { columns: 1; }
+    #testimonial-grid { columns: 1; }   /* single column on small screens */
     .stat-strip { padding: 40px 24px; gap: 36px; }
     .stat-strip-num { font-size: 32px; }
     .final-cta { padding: 80px 24px; }
-
   }
-  @media (min-width: 901px) and (max-width: 1200px) {
-    #testimonial-grid { columns: 2; }
-  }
+  /* removed the 901–1200 breakpoint that previously forced 2 columns —
+     now 2 columns is the default for all viewports ≥ 901px */
 </style>
 </head>
 <body>
@@ -460,8 +457,6 @@
     </div>
   </div>
 </div>
-
-
 
 <!-- MIXED TESTIMONIALS GRID — dynamically populated -->
 <section class="grid-section">
@@ -621,7 +616,7 @@ const textTestimonials = [
   { q: "I thought I needed to lose weight, get better clothes, do more. Giordana taught me I needed to do less and be more.", n: "Penelope F.", r: "Married · Mastermind · Paris", tag: "", f: false },
 ];
 
-// ─── SHUFFLE + PICK 18 RANDOM ITEMS ───
+// ─── SHUFFLE + PICK RANDOM ITEMS ───
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
