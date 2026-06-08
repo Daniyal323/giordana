@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>150+ Testimonials — Giordana Toccaceli</title>
+<meta name="description" content="Real women. Real results. 150+ testimonials from women across 6 continents who healed attachment, embodied feminine soft power, and attracted devoted love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #181818;
+    --bg2: #111111;
+    --cream: #ebdcc4;
+    --blush: #fabdbd;
+    --white: #ffffff;
+    --white70: rgba(255,255,255,0.7);
+    --white40: rgba(255,255,255,0.4);
+    --white10: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 28px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(24,24,24,0.95) 0%, transparent 100%);
+  }
+  .nav-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-links { display: flex; align-items: center; gap: 40px; }
+  .nav-link {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--white40); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--cream); }
+  .nav-link.active { color: var(--cream); }
+  .nav-cta {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--bg); background: var(--cream);
+    padding: 12px 28px; border: none; cursor: pointer;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ─── PAGE HEADER ─── */
+  .page-header {
+    padding: 180px 24px 80px;
+    position: relative;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6.5vw, 88px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--blush);
+    margin-bottom: 30px;
+  }
+  .page-header h1 em {
+    font-style: italic;
+    color: var(--cream);
+    font-weight: 400;
+  }
+  .header-subtitle {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--white70);
+    max-width: 680px;
+    margin: 0 auto 48px;
+  }
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    padding-top: 40px;
+    border-top: 1px solid var(--white10);
+  }
+  .header-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .header-stat-label {
+    font-size: 11px;
+    color: var(--white40);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+
+
+  /* ─── MASONRY GRID ─── */
+  .grid-section {
+    padding: 80px 60px 120px;
+    background: var(--bg);
+  }
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--cream); margin-bottom: 48px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--cream), transparent);
+    opacity: 0.3;
+  }
+  #testimonial-grid {
+    columns: 3; column-gap: 20px;
+  }
+
+  /* Card types */
+  .t-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .t-item.visible { opacity: 1; transform: translateY(0); }
+
+  /* Image card */
+  .t-img {
+    border: 1px solid rgba(235,220,196,0.10);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .t-img:hover {
+    border-color: rgba(250,189,189,0.35);
+    transform: translateY(-3px);
+  }
+  .t-img img {
+    width: 100%; display: block;
+    transition: transform 0.5s ease;
+  }
+  .t-img:hover img { transform: scale(1.02); }
+
+  /* Video card */
+  .t-video {
+    background: #0e0e0e;
+    border: 1px solid rgba(235,220,196,0.10);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .t-video:hover { border-color: rgba(250,189,189,0.35); }
+  .t-video video {
+    width: 100%; display: block;
+  }
+
+  /* Text card */
+  .t-text-card {
+    padding: 40px 28px;
+    border: 1px solid var(--white10);
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .t-text-card:hover {
+    border-color: rgba(235,220,196,0.35);
+    transform: translateY(-3px);
+  }
+  .t-text-card.featured {
+    background: rgba(235,220,196,0.03);
+    border-color: rgba(250,189,189,0.15);
+  }
+  .t-text-card .t-tag {
+    display: inline-block;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--blush); background: rgba(250,189,189,0.08);
+    padding: 5px 12px; margin-bottom: 16px;
+  }
+  .t-text-card .t-qmark {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; color: var(--blush);
+    line-height: 0.5; opacity: 0.4;
+    margin-bottom: 20px;
+  }
+  .t-text-card .t-quote {
+    font-size: 15px; line-height: 1.8;
+    color: var(--white70); font-style: italic;
+    margin-bottom: 24px;
+  }
+  .t-text-card.featured .t-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; line-height: 1.75;
+  }
+  .t-text-card .t-divider {
+    width: 28px; height: 1px;
+    background: var(--blush); opacity: 0.5;
+    margin-bottom: 16px;
+  }
+  .t-text-card .t-name {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cream);
+  }
+  .t-text-card .t-result {
+    font-size: 11px; color: var(--white40);
+    margin-top: 5px; letter-spacing: 0.04em;
+  }
+
+  /* ─── STAT STRIP ─── */
+  .stat-strip {
+    background: var(--blush); padding: 52px 60px;
+    display: flex; justify-content: center; gap: 72px;
+    flex-wrap: wrap;
+  }
+  .stat-strip-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; color: #000; line-height: 1;
+    margin-bottom: 6px; text-align: center;
+  }
+  .stat-strip-label {
+    font-size: 11px; color: rgba(0,0,0,0.5);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; text-align: center;
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--cream); color: #000;
+    text-align: center; padding: 100px 60px;
+  }
+  .final-cta-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    opacity: 0.5; margin-bottom: 24px;
+  }
+  .final-cta-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900; line-height: 1.05;
+    max-width: 700px; margin: 0 auto 16px;
+  }
+  .final-cta-h2 em { font-style: italic; }
+  .final-cta-sub {
+    font-size: 16px; color: rgba(0,0,0,0.55);
+    max-width: 480px; margin: 0 auto 44px; line-height: 1.7;
+  }
+  .btn-dark {
+    display: inline-block; text-decoration: none;
+    background: #000; color: var(--cream);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 22px 56px; transition: opacity 0.2s;
+  }
+  .btn-dark:hover { opacity: 0.8; }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: #060606;
+    padding: 100px 5% 40px;
+    color: #a0a0a0;
+    font-size: 14px;
+    line-height: 1.8;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  @media (min-width: 768px) {
+    .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+  }
+  .footer-col h3 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .footer-logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .footer-col p {
+    margin-bottom: 16px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: #fff;
+    transition: all 0.4s ease;
+  }
+  .footer-socials a:hover {
+    background: var(--blush);
+    border-color: var(--blush);
+    transform: translateY(-3px);
+  }
+  .footer-socials svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .footer-contact-link {
+    color: var(--blush);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .footer-contact-link:hover { color: #fff; }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+  }
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+  .footer-bottom-links a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-bottom-links a:hover { color: #fff; }
+  .footer-disclaimer {
+    font-size: 11px;
+    color: #444;
+    line-height: 1.5;
+    max-width: 600px;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 20px; }
+    .nav-link { font-size: 10px; }
+    .page-header { padding: 140px 20px 60px; }
+    .header-stats { gap: 32px; justify-content: center; }
+    .header-stat-num { font-size: 32px; }
+    .grid-section { padding: 60px 24px 80px; }
+    #testimonial-grid { columns: 1; }
+    .stat-strip { padding: 40px 24px; gap: 36px; }
+    .stat-strip-num { font-size: 32px; }
+    .final-cta { padding: 80px 24px; }
+
+  }
+  @media (min-width: 901px) and (max-width: 1200px) {
+    #testimonial-grid { columns: 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="variant1.html" class="nav-name">Giordana Toccaceli</a>
+  <div class="nav-links">
+    <a href="variant1.html" class="nav-link">Home</a>
+    <a href="testimonials.html" class="nav-link active">Results</a>
+    <a href="shop-all-products.html" class="nav-link">Shop</a>
+    <a href="variant1.html#offerings" class="nav-cta">Work With Me</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="header-eyebrow">Results & Transformation</span>
+  <h1>Real Women. <em>Real Devotion.</em></h1>
+  <p class="header-subtitle">Over 10,000 women across 6 continents have healed their attachment patterns, embodied feminine soft power, and attracted the devoted love they deserve.</p>
+  <div class="header-stats">
+    <div>
+      <p class="header-stat-num">10K+</p>
+      <p class="header-stat-label">Women Transformed</p>
+    </div>
+    <div>
+      <p class="header-stat-num">6</p>
+      <p class="header-stat-label">Continents Reached</p>
+    </div>
+    <div>
+      <p class="header-stat-num">94%</p>
+      <p class="header-stat-label">Success Rate</p>
+    </div>
+    <div>
+      <p class="header-stat-num">12+</p>
+      <p class="header-stat-label">Years of Coaching</p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- MIXED TESTIMONIALS GRID — dynamically populated -->
+<section class="grid-section">
+  <p class="section-label">Real Messages From Real Women</p>
+  <div id="testimonial-grid"></div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div>
+    <p class="stat-strip-num">94%</p>
+    <p class="stat-strip-label">See Shifts in 90 Days</p>
+  </div>
+  <div>
+    <p class="stat-strip-num">78%</p>
+    <p class="stat-strip-label">In Relationships Within 6 Mo</p>
+  </div>
+  <div>
+    <p class="stat-strip-num">3,200+</p>
+    <p class="stat-strip-label">Engagements & Marriages</p>
+  </div>
+  <div>
+    <p class="stat-strip-num">6</p>
+    <p class="stat-strip-label">Continents Reached</p>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <p class="final-cta-eyebrow">Your Turn</p>
+  <h2 class="final-cta-h2">Ready to Write Your <em>Own Testimonial?</em></h2>
+  <p class="final-cta-sub">Join thousands of women who've already transformed their love lives through Giordana's proven methodology.</p>
+  <a href="variant1.html#offerings" class="btn-dark">Work With Me</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer reveal">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo">Giordana Toccaceli</div>
+      <p>World-Renowned Dating, Relationship &amp; Intimacy Expert helping women break free from anxious attachment and attract devoted, provider-quality love.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/embodied_heart" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/groups/TheHighValueWoman/" target="_blank" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@giordanatoccaceli" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@giordanatoccaceli" target="_blank" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.5 3.96-1.72 5.48-1.25 1.57-3.13 2.61-5.12 2.92-2.02.32-4.14.07-5.94-.9-1.81-.97-3.21-2.61-3.92-4.51-.73-1.92-.76-4.07-.1-5.99.66-1.93 2.11-3.56 3.92-4.5 1.81-.95 3.92-1.28 5.89-.92v4.06c-1.3-.23-2.66.02-3.69.77-1.04.75-1.69 1.96-1.74 3.25-.04 1.29.54 2.54 1.54 3.33.99.78 2.34 1.05 3.56.71 1.2-.33 2.21-1.19 2.72-2.31.48-1.07.57-2.28.57-3.46V.02z"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-col footer-contact">
+      <h3>Get in Touch</h3>
+      <p>Need to contact us?<br>Email: <a href="mailto:admincare@embodywoman.com" class="footer-contact-link">admincare@embodywoman.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Location</h3>
+      <p>Embodied Feminine Woman Institute, LLC<br>
+      10900 research blvd ste 160c<br>
+      PMB 1058<br>
+      Austin, TX 78759<br>
+      United States</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      &copy; 2024 All rights reserved &nbsp;|&nbsp; 
+      <span class="footer-bottom-links">
+        <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms and Conditions</a>
+      </span>
+    </div>
+    <div class="footer-disclaimer">
+      Embodied Feminine Woman Institute, LLC is not affiliated by Facebook™ in any way. Facebook™ is a registered trademark Facebook™ Inc.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  ALL TESTIMONIAL DATA — images, videos, text cards
+// ═══════════════════════════════════════════════════════════
+
+const imageTestimonials = [
+  "assets/testimonials/testi_01.svg","assets/testimonials/testi_02.svg",
+  "assets/testimonials/testi_03.svg","assets/testimonials/testi_04.svg",
+  "assets/testimonials/testi_05.svg","assets/testimonials/testi_06.svg",
+  "assets/testimonials/testi_07.svg","assets/testimonials/testi_08.svg",
+  "assets/testimonials/testi_09.svg","assets/testimonials/testi_10.svg",
+  "assets/testimonials/testi_11.svg","assets/testimonials/testi_12.svg",
+  "assets/testimonials/testi_13.svg","assets/testimonials/testi_14.svg",
+  "assets/testimonials/testi_15.svg","assets/testimonials/testi_16.svg",
+  "assets/testimonials/testi_17.svg","assets/testimonials/testi_18.svg",
+  "assets/testimonials/testi_19.svg","assets/testimonials/testi_20.svg",
+  "assets/testimonials/testi_21.svg","assets/testimonials/testi_22.svg",
+  "assets/testimonials/testi_23.svg","assets/testimonials/testi_24.svg",
+  "assets/testimonials/testi_25.svg","assets/testimonials/testi_26.svg",
+  "assets/testimonials/testi_27.svg","assets/testimonials/testi_28.svg",
+  "assets/testimonials/testi_29.svg","assets/testimonials/testi_30.svg",
+  "assets/testimonials/testi_31.svg","assets/testimonials/testi_32.svg",
+  "assets/testimonials/testi_33.svg",
+  "assets/testimonials/testi_34.png","assets/testimonials/testi_35.png",
+  "assets/testimonials/testi_36.png"
+];
+
+const videoTestimonials = [
+  "https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69a0969db50b97fc65ca0c14.mp4",
+  "https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69a09865753f153d0d6e6c27.mp4",
+  "https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69a0c7d89185ff3dc562b3aa.mp4"
+];
+
+const textTestimonials = [
+  { q: "I went from 5 years of emotionally unavailable men to engaged in 8 months. Giordana didn't just teach me dating tactics — she rewired who I am at the deepest level.", n: "Sarah M.", r: "Engaged · VIP 1:1 · NYC", tag: "VIP 1:1 Client", f: true },
+  { q: "I finally stopped chasing and started being chosen. The peace I feel now — in my relationship and with myself — is something I never thought possible.", n: "Melissa K.", r: "Committed relationship · Mastermind · London", tag: "Mastermind Graduate", f: false },
+  { q: "Giordana helped me understand my anxious attachment and completely rewire how I show up. I attract completely different men now — devoted, present, consistent.", n: "Daniela R.", r: "Healed attachment · Monthly Membership · Milan", tag: "", f: false },
+  { q: "Before Giordana, I was stuck in a cycle of unavailable men. Three months in, I met my fiancé. He is everything I never believed I deserved.", n: "Anastasia V.", r: "Engaged · Mastermind · Dubai", tag: "", f: false },
+  { q: "I came to Giordana completely shattered after a narcissistic relationship. She didn't just help me heal — she helped me become the kind of woman who would never tolerate that again. I'm now with a man who adores me.", n: "Jasmine T.", r: "Devoted relationship · Monthly Membership · Toronto", tag: "Monthly Member", f: true },
+  { q: "The identity shift is real. I used to over-function in every relationship. Now I lean back, receive, and let the right man rise. Game-changer.", n: "Carla M.", r: "Provider love · VIP 1:1 · São Paulo", tag: "", f: false },
+  { q: "I spent my 30s thinking something was wrong with me. Giordana showed me it was my attachment patterns. Once I healed those, love came naturally.", n: "Priya S.", r: "Married within a year · Mastermind · Singapore", tag: "Mastermind Graduate", f: false },
+  { q: "I went from anxiously texting men who didn't care to being pursued by a man who flies across the country just to see me. This is the power of embodiment work.", n: "Natasha W.", r: "Committed relationship · Monthly · LA", tag: "", f: false },
+  { q: "Giordana is the real deal. She doesn't teach tricks — she transforms you from the inside out. My partner worships the ground I walk on and I don't have to do anything but be me.", n: "Sofia L.", r: "Engaged · VIP 1:1 · Paris", tag: "VIP 1:1 Client", f: true },
+  { q: "After my divorce, I thought love was over for me at 42. Giordana helped me see that my best love story was still ahead. She was right.", n: "Rachel B.", r: "Found love at 42 · Mastermind · Sydney", tag: "", f: false },
+  { q: "The monthly membership community alone is worth it. Surrounded by women who get it. But Giordana's coaching calls? Life-altering.", n: "Elena G.", r: "Healed attachment · Monthly · Barcelona", tag: "Monthly Member", f: false },
+  { q: "I was the 'independent woman' who didn't need anyone. Turns out, that was a trauma response. Giordana gently helped me soften and let love in. I'm now planning a wedding.", n: "Victoria P.", r: "Engaged · VIP 1:1 · Berlin", tag: "", f: false },
+  { q: "I'm a surgeon. I run a department. But in love, I was a mess. Learning to shift into my feminine was the hardest and most rewarding thing I've ever done.", n: "Amara S.", r: "Devoted relationship · Mastermind · NYC", tag: "Mastermind Graduate", f: true },
+  { q: "Three months. That's all it took. I did the inner work, and within three months I met the love of my life. He proposed last week.", n: "Zara H.", r: "Engaged · Monthly · Stockholm", tag: "", f: false },
+  { q: "Giordana doesn't sugarcoat. She told me things about myself I didn't want to hear — and that honesty is exactly what changed everything.", n: "Nina A.", r: "Broke pattern · Mastermind · Miami", tag: "", f: false },
+  { q: "I was ready to give up on love entirely. My last relationship nearly destroyed me. Giordana rebuilt me from the ground up. Now I have a partner, a ring, and a peace I never knew existed.", n: "Camille D.", r: "Engaged · VIP 1:1 · Paris", tag: "VIP 1:1 Client", f: false },
+  { q: "The feminine energy work blew my mind. I always thought being soft meant being weak. Now I know it's my greatest strength.", n: "Tia R.", r: "Feminine soft power · Monthly · London", tag: "", f: false },
+  { q: "I went from situationship to situationship for seven years. Within four months, I was in an exclusive, committed relationship with a man who plans our future every day.", n: "Lena M.", r: "Committed relationship · Mastermind · Berlin", tag: "Mastermind Graduate", f: true },
+  { q: "This work isn't just about finding a man — it's about finding yourself. I found both.", n: "Isabella F.", r: "Inner peace · VIP 1:1 · Rome", tag: "", f: false },
+  { q: "My friends can't believe the transformation. I went from the girl always crying over texts to the woman who gets surprised with flowers and weekend getaways.", n: "Mia C.", r: "Provider love · Monthly · Toronto", tag: "", f: false },
+  { q: "I joined skeptical. I left engaged. Giordana's methodology is unlike anything else out there.", n: "Aisha B.", r: "Engaged · Monthly · Dubai", tag: "", f: false },
+  { q: "I'm a corporate attorney. Giordana showed me that surrender isn't weakness — it's the doorway to the love I'd been blocking for years.", n: "Luna T.", r: "Married · VIP 1:1 · NYC", tag: "VIP 1:1 Client", f: true },
+  { q: "Every woman needs Giordana in her life. The clarity, the confidence, the calm — it all changed when I started this work.", n: "Chloe W.", r: "Devoted relationship · Mastermind · Sydney", tag: "", f: false },
+  { q: "I used to panic when a man didn't text back within an hour. Now I'm genuinely at peace. And somehow, they all come running.", n: "Emma R.", r: "Healed anxious attachment · Monthly · London", tag: "", f: false },
+  { q: "Giordana's mastermind was the best investment I've ever made. Better than my MBA.", n: "Grace K.", r: "Rewired identity · Mastermind · Singapore", tag: "Mastermind Graduate", f: false },
+  { q: "I was addicted to the highs and lows. Giordana taught me that real love feels like peace, not chaos. Now I'm in a relationship that feels like home.", n: "Lily P.", r: "Found love · Monthly · LA", tag: "", f: false },
+  { q: "Coming from a Middle Eastern background, there were so many layers. Giordana held space for all of it. I married a man who respects both my tradition and my individuality.", n: "Ava H.", r: "Married · VIP 1:1 · Dubai", tag: "VIP 1:1 Client", f: true },
+  { q: "Stop overthinking and just join. That's my review. I wasted years trying to figure it out on my own.", n: "Sophia D.", r: "Devoted partner · Monthly · Milan", tag: "", f: false },
+  { q: "I never understood feminine energy until Giordana broke it down. It's not about being passive — it's about being magnetic.", n: "Olivia J.", r: "Feminine soft power · Mastermind · Stockholm", tag: "", f: false },
+  { q: "Giordana saw patterns in me that I was completely blind to. Once she pointed them out, I couldn't unsee them. That awareness alone changed everything.", n: "Evelyn S.", r: "Broke pattern · Monthly · Miami", tag: "", f: false },
+  { q: "My therapist is great. But Giordana did in 6 months what therapy hadn't done in 6 years.", n: "Aria M.", r: "Rewired identity · VIP 1:1 · London", tag: "", f: false },
+  { q: "I was spending $400/month on dating apps and getting nowhere. Invested in Giordana instead — met my partner at a coffee shop three weeks later.", n: "Scarlett G.", r: "Committed relationship · VIP 1:1 · LA", tag: "", f: false },
+  { q: "I'm 48. I was told my window had closed. Giordana said that was a lie — and proved it.", n: "Layla R.", r: "Found love at 48 · Monthly · Dubai", tag: "Monthly Member", f: true },
+  { q: "The way I handle conflict now is completely different. I communicate from a grounded, feminine place and my partner responds with care.", n: "Mila V.", r: "Healed communication · Mastermind · Berlin", tag: "", f: false },
+  { q: "Giordana's work on worthiness was what cracked me open. I finally believed I deserved love, and the universe delivered immediately.", n: "Nora B.", r: "Devoted love · Monthly · Stockholm", tag: "", f: false },
+  { q: "Before? 'Too much' and 'too independent.' After? 'Captivating' and 'magnetic.' Same me, different energy. That's the Giordana effect.", n: "Zoey K.", r: "Provider-level love · Mastermind · Toronto", tag: "Mastermind Graduate", f: false },
+  { q: "I watched my anxious attachment melt away week by week. Now I'm secure in love for the first time ever.", n: "Hannah W.", r: "Secure attachment · Monthly · Sydney", tag: "", f: false },
+  { q: "I thought I needed to lose weight, get better clothes, do more. Giordana taught me I needed to do less and be more.", n: "Penelope F.", r: "Married · Mastermind · Paris", tag: "", f: false },
+];
+
+// ─── SHUFFLE + PICK 18 RANDOM ITEMS ───
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildGrid() {
+  const grid = document.getElementById('testimonial-grid');
+  
+  // Pick random items: 8 images, 1-2 videos, 8-9 text = ~18 total
+  const imgs = shuffle(imageTestimonials).slice(0, 8);
+  const vids = shuffle(videoTestimonials).slice(0, 2);
+  const txts = shuffle(textTestimonials).slice(0, 9);
+  
+  // Build items array with type tags
+  let items = [];
+  imgs.forEach(src => items.push({ type: 'img', src }));
+  vids.forEach(src => items.push({ type: 'vid', src }));
+  txts.forEach(t => items.push({ type: 'txt', data: t }));
+  
+  // Shuffle all together
+  items = shuffle(items);
+  
+  // Render
+  items.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.classList.add('t-item');
+    div.style.transitionDelay = `${i * 0.06}s`;
+
+    if (item.type === 'img') {
+      div.classList.add('t-img');
+      div.innerHTML = `<img src="${item.src}" alt="Client testimonial" loading="lazy">`;
+    } 
+    else if (item.type === 'vid') {
+      div.classList.add('t-video');
+      div.innerHTML = `<video controls preload="metadata"><source src="${item.src}" type="video/mp4"></video>`;
+    } 
+    else {
+      const d = item.data;
+      div.classList.add('t-text-card');
+      if (d.f) div.classList.add('featured');
+      div.innerHTML = `
+        ${d.tag ? `<span class="t-tag">${d.tag}</span>` : ''}
+        <div class="t-qmark">"</div>
+        <p class="t-quote">${d.q}</p>
+        <div class="t-divider"></div>
+        <p class="t-name">${d.n}</p>
+        <p class="t-result">${d.r}</p>
+      `;
+    }
+    
+    grid.appendChild(div);
+  });
+  
+  // Trigger reveal animations
+  requestAnimationFrame(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    
+    document.querySelectorAll('.t-item, .reveal').forEach(el => observer.observe(el));
+  });
+}
+
+buildGrid();
+</script>
+
+</body>
+</html>

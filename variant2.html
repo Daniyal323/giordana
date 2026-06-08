@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giordana Toccaceli — Become Irresistibly Soft</title>
+<meta name="description" content="World-Renowned Feminine Empowerment Coach. Heal attachment, embody your feminine power, attract devoted love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ivory: #FBF7F2;
+    --cream: #F5EDE3;
+    --blush: #FDE8E8;
+    --rose: #B5727A;
+    --rose-dark: #8D4F57;
+    --taupe: #3D2C2C;
+    --taupe-light: #7A6E65;
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--taupe);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(251,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(61,44,44,0.08);
+  }
+  .nav-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .nav-cta {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--white); background: var(--rose);
+    padding: 12px 28px; border: none; cursor: pointer;
+    text-decoration: none; border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--rose-dark); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--ivory); position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 60px 80px 60px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--rose);
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 6vw, 96px);
+    font-weight: 300; line-height: 0.95;
+    color: var(--taupe); margin-bottom: 8px;
+  }
+  .hero-h1 em {
+    font-style: italic; color: var(--rose);
+    font-weight: 600;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-style: italic; font-weight: 300;
+    color: var(--taupe-light); margin-bottom: 36px; margin-top: 8px;
+  }
+  .hero-body {
+    font-size: 16px; line-height: 1.8;
+    color: var(--taupe-light); max-width: 420px; margin-bottom: 48px;
+  }
+  .hero-buttons { display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
+  .btn-rose {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--rose); color: var(--white);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 18px 40px; border-radius: 2px;
+    transition: background 0.25s;
+  }
+  .btn-rose:hover { background: var(--rose-dark); }
+  .btn-outline-rose {
+    display: block; text-align: center; text-decoration: none;
+    background: transparent; color: var(--rose);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 18px 40px; border: 1.5px solid var(--rose); border-radius: 2px;
+    transition: background 0.25s, color 0.25s;
+  }
+  .btn-outline-rose:hover { background: var(--rose); color: var(--white); }
+
+  /* ─── HERO RIGHT ─── */
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--cream);
+  }
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top; display: block;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--ivory) 0%, transparent 30%);
+    z-index: 1;
+  }
+  .hero-badge {
+    position: absolute; bottom: 48px; left: 48px; z-index: 2;
+    background: var(--rose); color: var(--white);
+    padding: 20px 28px; max-width: 220px;
+  }
+  .hero-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 700; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-badge-label { font-size: 11px; letter-spacing: 0.1em; opacity: 0.85; }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--cream);
+    padding: 28px 60px;
+    display: flex; align-items: center; gap: 16px;
+    border-top: 1px solid rgba(61,44,44,0.08);
+    border-bottom: 1px solid rgba(61,44,44,0.08);
+  }
+  .trust-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--taupe-light);
+    white-space: nowrap; margin-right: 8px;
+  }
+  .trust-divider { width: 1px; height: 28px; background: rgba(61,44,44,0.15); }
+  .trust-logos { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+  .trust-logo {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--taupe-light); opacity: 0.5; text-transform: uppercase;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 120px 60px; }
+  .section-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 4.5vw, 68px);
+    font-weight: 600; line-height: 1.0;
+  }
+  .section-h2 em { font-style: italic; color: var(--rose); }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 20px; display: block;
+  }
+
+  /* ─── OFFERINGS ─── */
+  .offerings { background: var(--ivory); }
+  .offerings-header { text-align: center; max-width: 600px; margin: 0 auto 72px; }
+  .offerings-header p { font-size: 17px; color: var(--taupe-light); margin-top: 20px; line-height: 1.7; }
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .card {
+    background: var(--cream); padding: 52px 36px;
+    border-radius: 2px; position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 3px solid transparent;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(181,114,122,0.12);
+    border-bottom-color: var(--rose);
+  }
+  .card-icon {
+    width: 44px; height: 44px; background: var(--blush);
+    border-radius: 50%; margin-bottom: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .card-num {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.25em;
+    color: var(--rose); margin-bottom: 16px; display: block;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; line-height: 1.1;
+    margin-bottom: 16px; color: var(--taupe);
+  }
+  .card-desc {
+    font-size: 15px; line-height: 1.75;
+    color: var(--taupe-light); margin-bottom: 36px;
+  }
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600; color: var(--rose);
+    margin-bottom: 28px;
+  }
+  .card-price span { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--taupe-light); font-weight: 400; }
+  .card-link {
+    display: inline-block; text-decoration: none;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rose); border-bottom: 1.5px solid var(--rose);
+    padding-bottom: 3px; transition: opacity 0.2s;
+  }
+  .card-link:hover { opacity: 0.65; }
+  .card.featured { background: var(--rose); }
+  .card.featured .card-title, .card.featured .card-price { color: var(--white); }
+  .card.featured .card-num { color: rgba(255,255,255,0.7); }
+  .card.featured .card-desc { color: rgba(255,255,255,0.75); }
+  .card.featured .card-link { color: var(--white); border-color: var(--white); }
+  .card.featured .card-icon { background: rgba(255,255,255,0.2); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--blush); }
+  .testi-header { text-align: center; margin-bottom: 72px; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .testi-card {
+    background: var(--white); padding: 44px 32px; border-radius: 2px;
+    box-shadow: 0 4px 24px rgba(181,114,122,0.08);
+    transition: box-shadow 0.3s;
+  }
+  .testi-card:hover { box-shadow: 0 8px 40px rgba(181,114,122,0.18); }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; color: var(--rose);
+    line-height: 0.6; margin-bottom: 24px; opacity: 0.4;
+  }
+  .testi-text {
+    font-size: 16px; line-height: 1.8;
+    color: var(--taupe-light); font-style: italic; margin-bottom: 28px;
+  }
+  .testi-name {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--taupe);
+  }
+  .testi-result {
+    font-size: 12px; color: var(--rose); margin-top: 6px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--cream); padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .about-img-wrap { position: relative; overflow: hidden; min-height: 680px; }
+  .about-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .about-img-wrap::after {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 30%;
+    background: linear-gradient(to left, var(--cream), transparent);
+  }
+  .about-content {
+    padding: 100px 72px 100px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 3.5vw, 56px); font-weight: 600; line-height: 1.1;
+    margin-bottom: 28px; color: var(--taupe);
+  }
+  .about-h2 em { font-style: italic; color: var(--rose); }
+  .about-body { font-size: 16px; line-height: 1.85; color: var(--taupe-light); margin-bottom: 20px; }
+  .about-stats { display: flex; gap: 40px; margin: 44px 0; padding: 32px 0; border-top: 1px solid rgba(61,44,44,0.1); border-bottom: 1px solid rgba(61,44,44,0.1); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 600; color: var(--rose); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 11px; color: var(--taupe-light); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta { background: var(--rose); text-align: center; padding: 120px 60px; }
+  .final-cta-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 72px); font-weight: 300; line-height: 1.05;
+    color: var(--white); max-width: 720px; margin: 0 auto 16px;
+  }
+  .final-cta-h2 em { font-style: italic; font-weight: 600; }
+  .final-cta-sub { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 52px; line-height: 1.7; }
+  .btn-white {
+    display: inline-block; text-decoration: none;
+    background: var(--white); color: var(--rose);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 20px 52px; border-radius: 2px; transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.88; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--taupe); padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-name { font-size: 12px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.22s; }
+  .reveal-delay-3 { transition-delay: 0.34s; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 110px 20px 60px; }
+    .hero-right { height: 70vw; }
+    section { padding: 72px 20px; }
+    .cards-grid, .testi-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about-img-wrap { min-height: 360px; }
+    .about-content { padding: 60px 20px; }
+    .trust-bar { padding: 20px; flex-wrap: wrap; gap: 12px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Giordana Toccaceli</span>
+  <a href="#offerings" class="nav-cta">Work With Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Feminine Empowerment Coach</span>
+    <h1 class="hero-h1">Become<br><em>Irresistibly</em><br>Soft.</h1>
+    <p class="hero-tagline">— and deeply, devotedly loved.</p>
+    <p class="hero-body">Heal your attachment wounds, step fully into your feminine power, and attract a man who sees you as his one and only — forever.</p>
+    <div class="hero-buttons">
+      <a href="#offerings" class="btn-rose">Apply to Work With Me</a>
+      <a href="#about" class="btn-outline-rose">Learn My Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="assets/giordana_rose.png" alt="Giordana Toccaceli — Relationship Coach" class="hero-img">
+    <div class="hero-badge">
+      <p class="hero-badge-num">10K+</p>
+      <p class="hero-badge-label">Women Transformed Worldwide</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-label">As Seen In</span>
+  <div class="trust-divider"></div>
+  <div class="trust-logos">
+    <span class="trust-logo">Univision</span>
+    <span class="trust-logo">Forbes</span>
+    <span class="trust-logo">ABC</span>
+    <span class="trust-logo">NBC</span>
+    <span class="trust-logo">The Today Show</span>
+    <span class="trust-logo">Vogue</span>
+  </div>
+</div>
+
+<!-- OFFERINGS -->
+<section class="offerings" id="offerings">
+  <div class="offerings-header">
+    <span class="section-eyebrow reveal">Work With Me</span>
+    <h2 class="section-h2 reveal">Choose Your <em>Path</em></h2>
+    <p class="reveal">Every woman's journey is different. Find the container that meets you where you are.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card reveal reveal-delay-1">
+      <div class="card-icon">🌸</div>
+      <span class="card-num">01</span>
+      <h3 class="card-title">Monthly Membership</h3>
+      <p class="card-desc">A warm, supportive community of women healing attachment and stepping into their most magnetic selves — with live coaching, curriculum &amp; sisterhood.</p>
+      <p class="card-price">$197 <span>/ month</span></p>
+      <a href="#" class="card-link">Join the Community →</a>
+    </div>
+    <div class="card featured reveal reveal-delay-2">
+      <div class="card-icon" style="background:rgba(255,255,255,0.2);">✨</div>
+      <span class="card-num">02</span>
+      <h3 class="card-title">6-Month Mastermind</h3>
+      <p class="card-desc">Six months of deep identity rewiring, attachment healing, and relationship mastery with Giordana and a curated circle of driven women.</p>
+      <p class="card-price">From $6,997</p>
+      <a href="#" class="card-link">Apply Now →</a>
+    </div>
+    <div class="card reveal reveal-delay-3">
+      <div class="card-icon">👑</div>
+      <span class="card-num">03</span>
+      <h3 class="card-title">VIP Private 1:1</h3>
+      <p class="card-desc">The most exclusive offering. Direct access to Giordana for women ready to rewrite their love story at the identity level. By application only.</p>
+      <p class="card-price">Apply Only</p>
+      <a href="#" class="card-link">Request Application →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testi-header">
+    <span class="section-eyebrow reveal">Their Words</span>
+    <h2 class="section-h2 reveal">Real Women,<br><em>Real Transformations</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I went from 5 years of emotionally unavailable men to engaged in 8 months. This work changed everything about how I see myself and who I attract.</p>
+      <p class="testi-name">Sarah M.</p>
+      <p class="testi-result">Engaged after 8 months of coaching</p>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I finally stopped chasing and started being chosen. The peace I feel now — in my relationship and with myself — is something I never thought possible for me.</p>
+      <p class="testi-name">Melissa K.</p>
+      <p class="testi-result">In a committed relationship — 6-Month Mastermind</p>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Giordana helped me completely rewire my anxious attachment. I attract completely different calibre of men now — devoted, present, consistent. Life-changing.</p>
+      <p class="testi-name">Daniela R.</p>
+      <p class="testi-result">Monthly Membership graduate</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap">
+    <img src="assets/giordana_dark.png" alt="Giordana Toccaceli" class="about-img">
+  </div>
+  <div class="about-content">
+    <span class="section-eyebrow reveal">About Giordana</span>
+    <h2 class="about-h2 reveal"><em>I've been</em><br>where you are.</h2>
+    <p class="about-body reveal">I'm a World-Renowned Dating, Relationship &amp; Intimacy Expert — and I know exactly how exhausting it is to do everything right and still feel unseen by the men you want.</p>
+    <p class="about-body reveal">That's why I built a methodology that goes beyond surface-level dating advice. My work rewires your attachment style, reconnects you with your feminine energy, and transforms the type of love you attract — at the identity level.</p>
+    <div class="about-stats reveal">
+      <div><p class="stat-num">10K+</p><p class="stat-label">Women Helped</p></div>
+      <div><p class="stat-num">6</p><p class="stat-label">Continents</p></div>
+      <div><p class="stat-num">12+</p><p class="stat-label">Years Expert</p></div>
+    </div>
+    <a href="#offerings" class="btn-rose reveal" style="max-width:300px; text-align:center; display:block;">Work With Giordana</a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <span class="section-eyebrow reveal" style="color:rgba(255,255,255,0.6);">Your Next Step</span>
+  <h2 class="final-cta-h2 reveal">Your love story<br><em>starts here.</em></h2>
+  <p class="final-cta-sub reveal">Stop waiting. Stop settling. The love you deserve is not a fantasy — it's a decision. Let's make it together.</p>
+  <a href="#offerings" class="btn-white reveal">Apply to Work With Me</a>
+</div>
+
+<footer>
+  <span class="footer-name">Giordana Toccaceli</span>
+  <p class="footer-copy">© 2025 Embodied Feminine Woman Institute. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giordana Toccaceli — Heal. Embody. Attract.</title>
+<meta name="description" content="World-Renowned Feminine Empowerment Coach. Heal attachment, embody your feminine power, and attract devoted, provider-level love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:    #181818;
+  --bg2:   #121212;
+  --bg3:   #1e1e1e;
+  --cream: #ebdcc4;
+  --blush: #fabdbd;
+  --gold:  #c9a86c;
+  --white: #ffffff;
+  --w70:   rgba(255,255,255,0.70);
+  --w50:   rgba(255,255,255,0.50);
+  --w20:   rgba(255,255,255,0.12);
+  --w08:   rgba(255,255,255,0.06);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg); color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ─── PROGRESS BAR ─── */
+#progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(to right, var(--blush), var(--gold));
+  z-index: 1000; width: 0%; transition: width 0.1s linear;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 2px; left: 0; right: 0; z-index: 99;
+  padding: 22px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(24,24,24,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--w08);
+  transition: padding 0.3s;
+}
+nav.scrolled { padding: 16px 64px; }
+.nav-name {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--cream);
+}
+.nav-links { display: flex; gap: 36px; }
+.nav-links a {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--w50); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-cta {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--bg); background: var(--cream);
+  padding: 12px 26px; text-decoration: none; transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 130px 64px 80px; position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 36px; display: flex; align-items: center; gap: 16px;
+}
+.hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(58px, 5.5vw, 88px);
+  font-weight: 900; line-height: 0.92;
+  margin-bottom: 10px; color: var(--white);
+}
+.hero-h1 .pink { color: var(--blush); }
+.hero-h1 .italic { font-style: italic; color: var(--cream); }
+.hero-sub-serif {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-style: italic; font-weight: 300;
+  color: var(--w50); margin: 18px 0 36px;
+}
+.hero-body {
+  font-size: 16px; line-height: 1.85; color: var(--w70);
+  max-width: 430px; margin-bottom: 52px;
+}
+.hero-actions { display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
+.btn-cream {
+  display: block; text-align: center; text-decoration: none;
+  background: var(--cream); color: #000;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 20px 36px; transition: opacity 0.2s;
+}
+.btn-cream:hover { opacity: 0.86; }
+.btn-ghost {
+  display: block; text-align: center; text-decoration: none;
+  background: transparent; color: var(--white);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 20px 36px; border: 1px solid var(--w20);
+  transition: border-color 0.25s, color 0.25s;
+}
+.btn-ghost:hover { border-color: var(--cream); color: var(--cream); }
+.hero-trust {
+  margin-top: 48px; display: flex; align-items: center; gap: 20px;
+}
+.hero-trust-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--w50); }
+.hero-trust-nums { display: flex; gap: 28px; }
+.trust-n { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--cream); }
+.trust-l { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--w50); }
+
+/* hero right */
+.hero-right { position: relative; overflow: hidden; }
+.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.hero-right::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 40%);
+  z-index: 1;
+}
+.hero-right::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 220px;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 100%); z-index: 1;
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 40px; left: 64px; z-index: 3;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--w50);
+}
+.scroll-line { width: 40px; height: 1px; background: var(--w50); position: relative; overflow: hidden; }
+.scroll-line::after {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%; background: var(--cream);
+  animation: scanline 2s ease-in-out infinite;
+}
+@keyframes scanline { 0%{left:-100%} 100%{left:100%} }
+
+/* ─── MARQUEE ─── */
+.marquee-wrap { background: var(--cream); padding: 18px 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: scroll-left 20s linear infinite; }
+.marquee-item {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #000; padding: 0 36px; display: inline-flex; align-items: center; gap: 36px;
+}
+.marquee-item::after { content: '✦'; font-size: 8px; opacity: 0.4; }
+@keyframes scroll-left { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── SHARED SECTION ─── */
+.section { padding: 120px 64px; }
+.section-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+}
+.section-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.section-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 4.5vw, 66px); font-weight: 900; line-height: 1.0;
+  margin-bottom: 24px;
+}
+.section-h2 em { font-style: italic; color: var(--blush); }
+.section-h2 .gold { color: var(--gold); }
+.section-lead { font-size: 18px; line-height: 1.8; color: var(--w70); max-width: 700px; margin-bottom: 60px; }
+
+/* ─── PAIN SECTION ─── */
+.pain { background: var(--bg2); }
+.pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 60px; }
+.pain-item {
+  background: var(--w08); padding: 44px 40px;
+  display: flex; align-items: flex-start; gap: 24px;
+  transition: background 0.3s;
+}
+.pain-item:hover { background: rgba(250,189,189,0.06); }
+.pain-icon { font-size: 28px; flex-shrink: 0; margin-top: 4px; }
+.pain-text h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--white);
+}
+.pain-text p { font-size: 14px; line-height: 1.75; color: var(--w50); }
+
+/* ─── PROMISE / WHAT IF ─── */
+.promise { background: var(--bg3); }
+.promise-split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 40px; }
+.promise-list { display: flex; flex-direction: column; gap: 0; }
+.promise-item {
+  padding: 32px 0; border-bottom: 1px solid var(--w08);
+  display: flex; gap: 24px; align-items: flex-start;
+  transition: padding-left 0.3s;
+}
+.promise-item:hover { padding-left: 10px; }
+.promise-item:first-child { border-top: 1px solid var(--w08); }
+.promise-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 900; color: var(--blush); opacity: 0.3;
+  line-height: 1; flex-shrink: 0; width: 44px;
+}
+.promise-body h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; margin-bottom: 8px;
+}
+.promise-body p { font-size: 14px; line-height: 1.75; color: var(--w50); }
+.promise-img-wrap { position: relative; }
+.promise-img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  object-position: center top;
+}
+.promise-img-wrap::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(250,189,189,0.12) 0%, transparent 60%);
+  z-index: 1; pointer-events: none;
+}
+.promise-quote {
+  position: absolute; bottom: -24px; right: -24px; z-index: 2;
+  background: var(--blush); padding: 28px 32px; max-width: 260px;
+}
+.promise-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-style: italic; line-height: 1.5; color: #000;
+}
+
+/* ─── HOW IT WORKS ─── */
+.method { background: var(--bg2); }
+.method-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+.method-step {
+  padding: 52px 40px; background: var(--w08);
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.method-step:hover { background: rgba(201,168,108,0.07); }
+.method-step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 100px; font-weight: 900; color: var(--gold);
+  opacity: 0.08; position: absolute; top: -10px; right: 20px;
+  line-height: 1; pointer-events: none;
+}
+.method-step-icon { font-size: 32px; margin-bottom: 28px; display: block; }
+.method-step h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700; margin-bottom: 14px;
+}
+.method-step p { font-size: 14px; line-height: 1.8; color: var(--w50); }
+
+/* ─── RESULTS STRIP ─── */
+.results-strip {
+  background: var(--blush); padding: 80px 64px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+}
+.result-item { padding: 0 32px; text-align: center; border-right: 1px solid rgba(0,0,0,0.1); }
+.result-item:last-child { border-right: none; }
+.result-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px; font-weight: 900; color: #000; line-height: 1; margin-bottom: 8px;
+}
+.result-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(0,0,0,0.55); }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { background: var(--bg); }
+.testi-featured {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center; margin-bottom: 80px;
+  padding-bottom: 80px; border-bottom: 1px solid var(--w08);
+}
+.testi-featured-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 2.5vw, 34px); font-style: italic; font-weight: 300;
+  line-height: 1.5; color: var(--white); margin-bottom: 36px;
+}
+.testi-featured-quote::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 80px; color: var(--blush); opacity: 0.4;
+  display: block; line-height: 0.6; margin-bottom: 20px;
+}
+.testi-featured-name {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cream);
+}
+.testi-featured-result { font-size: 12px; color: var(--w50); margin-top: 6px; }
+.testi-featured-img {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  object-position: center top;
+}
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.testi-card {
+  padding: 44px 36px; background: var(--w08);
+  transition: background 0.3s;
+}
+.testi-card:hover { background: rgba(250,189,189,0.06); }
+.testi-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px; color: var(--blush); opacity: 0.35;
+  line-height: 0.6; margin-bottom: 20px;
+}
+.testi-text { font-size: 15px; line-height: 1.8; color: var(--w70); font-style: italic; margin-bottom: 28px; }
+.testi-name { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); }
+.testi-res { font-size: 11px; color: var(--w50); margin-top: 4px; }
+
+/* ─── ABOUT ─── */
+.about { background: var(--bg2); display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+.about-img-col { position: relative; min-height: 760px; overflow: hidden; }
+.about-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.about-img-col::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 45%;
+  background: linear-gradient(to left, var(--bg2) 0%, transparent 100%);
+}
+.about-text { padding: 100px 72px 100px 56px; display: flex; flex-direction: column; justify-content: center; }
+.about-text .section-h2 { margin-bottom: 32px; }
+.about-body { font-size: 16px; line-height: 1.9; color: var(--w70); margin-bottom: 20px; }
+.about-awards {
+  display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0;
+}
+.award-pill {
+  background: var(--w08); border: 1px solid var(--w20);
+  padding: 10px 18px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream);
+}
+.about-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 40px 0; border: 1px solid var(--w08); }
+.astat { padding: 28px 20px; border-right: 1px solid var(--w08); text-align: center; }
+.astat:last-child { border-right: none; }
+.astat-n { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; color: var(--cream); line-height: 1; margin-bottom: 6px; }
+.astat-l { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--w50); }
+
+/* ─── OFFERINGS ─── */
+.offerings { background: var(--bg3); }
+.offer-header { text-align: center; max-width: 680px; margin: 0 auto 80px; }
+.offer-header .section-eyebrow { justify-content: center; }
+.offer-header .section-eyebrow::before { display: none; }
+.offer-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.offer-card {
+  padding: 60px 44px; background: var(--w08); position: relative;
+  transition: background 0.3s, transform 0.3s;
+  display: flex; flex-direction: column;
+}
+.offer-card:hover { background: rgba(235,220,196,0.07); transform: translateY(-4px); }
+.offer-card.best {
+  background: var(--cream); color: #000;
+}
+.offer-card.best .offer-price { color: #000; }
+.offer-card.best .offer-desc { color: rgba(0,0,0,0.6); }
+.offer-card.best .offer-link { color: #000; border-color: rgba(0,0,0,0.4); }
+.offer-card.best .offer-features li { color: rgba(0,0,0,0.7); }
+.offer-card.best .offer-features li::before { color: #000; }
+.offer-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; display: block;
+}
+.offer-card.best .offer-tag { color: rgba(0,0,0,0.5); }
+.offer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700; line-height: 1.1; margin-bottom: 16px;
+}
+.offer-desc { font-size: 14px; line-height: 1.75; color: var(--w50); margin-bottom: 28px; }
+.offer-features { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 10px; }
+.offer-features li { font-size: 13px; color: var(--w70); display: flex; gap: 10px; align-items: flex-start; }
+.offer-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+.offer-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 700; color: var(--cream); margin-top: auto; margin-bottom: 24px;
+}
+.offer-price span { font-family: 'Inter',sans-serif; font-size: 14px; font-weight: 400; opacity: 0.55; }
+.offer-link {
+  display: block; text-align: center; text-decoration: none;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 18px 32px; color: var(--cream); border: 1px solid rgba(235,220,196,0.4);
+  transition: background 0.2s, border-color 0.2s;
+}
+.offer-link:hover { background: var(--cream); color: #000; border-color: var(--cream); }
+.offer-card.best .offer-link {
+  background: #000; color: var(--cream); border-color: #000;
+}
+.offer-card.best .offer-link:hover { background: var(--bg); }
+
+/* ─── FAQ ─── */
+.faq { background: var(--bg2); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; }
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+.faq-item { border-bottom: 1px solid var(--w08); }
+.faq-q {
+  padding: 28px 0; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-size: 16px; font-weight: 500; color: var(--white);
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--cream); }
+.faq-q .faq-icon { font-size: 20px; color: var(--cream); flex-shrink: 0; transition: transform 0.3s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  font-size: 14px; line-height: 1.85; color: var(--w50);
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 28px; }
+.faq-aside {
+  background: var(--blush); padding: 56px 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  align-self: start;
+}
+.faq-aside-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-style: italic; font-weight: 300;
+  color: #000; line-height: 1.5; margin-bottom: 28px;
+}
+.faq-aside-name { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(0,0,0,0.55); }
+
+/* ─── FINAL CTA ─── */
+.final-cta {
+  background: var(--bg);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  min-height: 70vh;
+}
+.final-img-col { position: relative; overflow: hidden; }
+.final-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.final-img-col::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
+  background: linear-gradient(to left, var(--bg) 0%, transparent 100%);
+}
+.final-text {
+  padding: 100px 64px; display: flex; flex-direction: column; justify-content: center;
+}
+.final-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 4.5vw, 62px); font-weight: 900; line-height: 1.05;
+  margin-bottom: 28px;
+}
+.final-h2 em { font-style: italic; color: var(--blush); }
+.final-body { font-size: 17px; line-height: 1.8; color: var(--w70); max-width: 460px; margin-bottom: 52px; }
+.final-actions { display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
+.fine-print { margin-top: 20px; font-size: 11px; color: var(--w50); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--w08);
+  padding: 60px 64px;
+}
+.footer-inner {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px;
+}
+.footer-brand-name {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--cream); margin-bottom: 16px;
+}
+.footer-brand-desc { font-size: 13px; line-height: 1.75; color: var(--w50); }
+.footer-col h5 {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.footer-col a {
+  display: block; font-size: 13px; color: var(--w50);
+  text-decoration: none; margin-bottom: 12px; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--cream); }
+.footer-bottom {
+  padding-top: 32px; border-top: 1px solid var(--w08);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 11px; color: var(--w50); }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.22s; }
+.reveal-d3 { transition-delay: 0.34s; }
+.reveal-d4 { transition-delay: 0.46s; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 960px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 110px 20px 60px; }
+  .hero-right { height: 70vw; }
+  .section { padding: 72px 20px; }
+  .pain-grid, .method-steps, .testi-grid, .offer-cards { grid-template-columns: 1fr; }
+  .promise-split { grid-template-columns: 1fr; gap: 40px; }
+  .promise-quote { display: none; }
+  .results-strip { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .result-item { border-right: none; }
+  .testi-featured { grid-template-columns: 1fr; gap: 40px; }
+  .about { grid-template-columns: 1fr; }
+  .about-img-col { min-height: 380px; }
+  .about-text { padding: 60px 20px; }
+  .faq-grid { grid-template-columns: 1fr; gap: 40px; }
+  .final-cta { grid-template-columns: 1fr; }
+  .final-img-col { height: 60vw; }
+  .final-text { padding: 60px 20px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <span class="nav-name">Giordana Toccaceli</span>
+  <div class="nav-links">
+    <a href="#pain">Is This You?</a>
+    <a href="#method">The Method</a>
+    <a href="#about">About</a>
+    <a href="#offerings">Work With Me</a>
+  </div>
+  <a href="#offerings" class="nav-cta">Apply Now</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" style="padding:0;" id="top">
+  <div class="hero-left">
+    <p class="hero-eyebrow">World-Renowned Feminine Empowerment Coach</p>
+    <h1 class="hero-h1">
+      <span class="pink">Heal</span><br>
+      <span class="italic">Embody.</span><br>
+      Attract.
+    </h1>
+    <p class="hero-sub-serif">— the love you've always deserved.</p>
+    <p class="hero-body">You've done the work. You've read the books. You've tried. And yet the same patterns keep showing up. The same emotional unavailability. The same slow fade. It doesn't have to be this way.</p>
+    <div class="hero-actions">
+      <a href="#offerings" class="btn-cream">Apply to Work With Me</a>
+      <a href="#pain" class="btn-ghost">See If This Is For You</a>
+    </div>
+    <div class="hero-trust">
+      <span class="hero-trust-label">Proven results</span>
+      <div class="hero-trust-nums">
+        <div>
+          <p class="trust-n">10K+</p>
+          <p class="trust-l">Women Helped</p>
+        </div>
+        <div>
+          <p class="trust-n">6</p>
+          <p class="trust-l">Continents</p>
+        </div>
+        <div>
+          <p class="trust-n">12+</p>
+          <p class="trust-l">Years Expert</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="assets/giordana_dark.png" alt="Giordana Toccaceli" class="hero-img">
+  </div>
+  <div class="hero-scroll-hint">
+    <span class="scroll-line"></span>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Heal Attachment</span>
+    <span class="marquee-item">Embodied Feminine Power</span>
+    <span class="marquee-item">Attract Provider Men</span>
+    <span class="marquee-item">High-Value Love</span>
+    <span class="marquee-item">World-Renowned Coach</span>
+    <span class="marquee-item">Rewire Your Identity</span>
+    <span class="marquee-item">Stop Chasing. Start Attracting.</span>
+    <span class="marquee-item">Heal Attachment</span>
+    <span class="marquee-item">Embodied Feminine Power</span>
+    <span class="marquee-item">Attract Provider Men</span>
+    <span class="marquee-item">High-Value Love</span>
+    <span class="marquee-item">World-Renowned Coach</span>
+    <span class="marquee-item">Rewire Your Identity</span>
+    <span class="marquee-item">Stop Chasing. Start Attracting.</span>
+  </div>
+</div>
+
+<!-- ═══ PAIN SECTION ═══ -->
+<section class="section pain" id="pain">
+  <p class="section-eyebrow reveal">Does This Sound Familiar?</p>
+  <h2 class="section-h2 reveal">You're Doing <em>Everything Right</em>…<br>So Why Does It Keep Happening?</h2>
+  <p class="section-lead reveal">You're smart, beautiful, successful — and exhausted. The cycle of men who start strong then pull away is not a coincidence. It's a pattern. And patterns can be broken.</p>
+  <div class="pain-grid">
+    <div class="pain-item reveal reveal-d1">
+      <span class="pain-icon">💔</span>
+      <div class="pain-text">
+        <h4>He starts strong — then fades</h4>
+        <p>Intense pursuit, deep conversations, then slowly… less texts, less effort, less him. You replay every moment wondering what you did wrong.</p>
+      </div>
+    </div>
+    <div class="pain-item reveal reveal-d2">
+      <span class="pain-icon">😰</span>
+      <div class="pain-text">
+        <h4>You feel anxious in relationships</h4>
+        <p>Every unreturned text is a spiral. You constantly need reassurance but hate that you need it. The anxiety is exhausting — for you and for him.</p>
+      </div>
+    </div>
+    <div class="pain-item reveal reveal-d1">
+      <span class="pain-icon">🔄</span>
+      <div class="pain-text">
+        <h4>You attract the same type of man</h4>
+        <p>Different face, same story. Emotionally unavailable, non-committal, charming at first — until he isn't. You're starting to wonder if it's you.</p>
+      </div>
+    </div>
+    <div class="pain-item reveal reveal-d2">
+      <span class="pain-icon">🌊</span>
+      <div class="pain-text">
+        <h4>You over-give and under-receive</h4>
+        <p>You plan the dates. You check in. You make it easy for him. And still you feel unseen, unpursued, and quietly resentful of men who seem to "get it" with other women.</p>
+      </div>
+    </div>
+    <div class="pain-item reveal reveal-d1">
+      <span class="pain-icon">🪞</span>
+      <div class="pain-text">
+        <h4>Your independence is working against you</h4>
+        <p>You're capable, self-sufficient, and fiercely independent — but somehow this keeps men from stepping up. You're tired of doing everything alone.</p>
+      </div>
+    </div>
+    <div class="pain-item reveal reveal-d2">
+      <span class="pain-icon">⏳</span>
+      <div class="pain-text">
+        <h4>Time is passing and nothing's changing</h4>
+        <p>Another year. Another almost-relationship. Another situationship that went nowhere. The fear of being alone forever is getting louder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROMISE / WHAT IF ═══ -->
+<section class="section promise" id="method">
+  <p class="section-eyebrow reveal">The Shift That Changes Everything</p>
+  <h2 class="section-h2 reveal">What If You Could <em>Rewire</em><br>All of It?</h2>
+  <p class="section-lead reveal">This isn't about playing games or following rules. It's about becoming a woman whose energy naturally attracts devotion — because she's healed, embodied, and radiantly herself.</p>
+  <div class="promise-split">
+    <div class="promise-list">
+      <div class="promise-item reveal reveal-d1">
+        <span class="promise-num">01</span>
+        <div class="promise-body">
+          <h4>Heal Your Attachment Style</h4>
+          <p>Understand the exact childhood wounds driving your anxious or avoidant patterns — and rewire them at the root so you stop recreating them unconsciously.</p>
+        </div>
+      </div>
+      <div class="promise-item reveal reveal-d2">
+        <span class="promise-num">02</span>
+        <div class="promise-body">
+          <h4>Embody Feminine Soft Power</h4>
+          <p>Reclaim your natural feminine energy — the magnetic quality that makes high-value men feel called to protect, provide, and pursue you consistently.</p>
+        </div>
+      </div>
+      <div class="promise-item reveal reveal-d3">
+        <span class="promise-num">03</span>
+        <div class="promise-body">
+          <h4>Master His Psychology</h4>
+          <p>Understand how committed, provider-quality men think, what they're looking for, and exactly how to become the woman they can't imagine living without.</p>
+        </div>
+      </div>
+      <div class="promise-item reveal reveal-d4">
+        <span class="promise-num">04</span>
+        <div class="promise-body">
+          <h4>Become Irresistibly Magnetic</h4>
+          <p>Stop being overlooked. Step into your most radiant, confident, and grounded self — the version of you that walks into a room and is immediately noticed.</p>
+        </div>
+      </div>
+    </div>
+    <div class="promise-img-wrap reveal">
+      <img src="assets/giordana_rose.png" alt="Giordana Toccaceli" class="promise-img">
+      <div class="promise-quote">
+        <p>"The work doesn't just change what you attract — it changes who you are."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section method">
+  <p class="section-eyebrow reveal">The Methodology</p>
+  <h2 class="section-h2 reveal">A <span class="gold">Proven System</span><br>for Lasting Change</h2>
+  <p class="section-lead reveal">Giordana's work operates at three levels simultaneously — because surface-level dating advice doesn't create deep, lasting transformation.</p>
+  <div class="method-steps">
+    <div class="method-step reveal reveal-d1">
+      <span class="method-step-num">I</span>
+      <span class="method-step-icon">🧠</span>
+      <h3>Identity Rewiring</h3>
+      <p>We go beneath behavior to belief. Who you believe you are determines what you accept, what you attract, and what you tolerate. We rewrite that story at the core.</p>
+    </div>
+    <div class="method-step reveal reveal-d2">
+      <span class="method-step-num">II</span>
+      <span class="method-step-icon">🌸</span>
+      <h3>Feminine Embodiment</h3>
+      <p>Not a strategy — a state of being. You'll reconnect with the natural feminine energy that is magnetic, soft, and powerfully attractive to high-value masculine men.</p>
+    </div>
+    <div class="method-step reveal reveal-d3">
+      <span class="method-step-num">III</span>
+      <span class="method-step-icon">💎</span>
+      <h3>Relationship Architecture</h3>
+      <p>Practical mastery of dating, communication, boundaries, and attraction — so you know exactly how to navigate the journey from first date to committed love.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS STRIP ═══ -->
+<div class="results-strip">
+  <div class="result-item reveal reveal-d1">
+    <p class="result-num">10K+</p>
+    <p class="result-label">Women Transformed</p>
+  </div>
+  <div class="result-item reveal reveal-d2">
+    <p class="result-num">6</p>
+    <p class="result-label">Continents Reached</p>
+  </div>
+  <div class="result-item reveal reveal-d3">
+    <p class="result-num">94%</p>
+    <p class="result-label">In Relationship Within 12 Months</p>
+  </div>
+  <div class="result-item reveal reveal-d4">
+    <p class="result-num">12+</p>
+    <p class="result-label">Years of Expertise</p>
+  </div>
+</div>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section testimonials" id="results">
+  <p class="section-eyebrow reveal">Real Transformations</p>
+  <h2 class="section-h2 reveal">Women Who <em>Rewrote</em><br>Their Love Stories</h2>
+
+  <div class="testi-featured reveal">
+    <div>
+      <p class="testi-featured-quote">"I spent five years attracting the same emotionally unavailable men. Eight months with Giordana and I'm engaged to a man who pursues me, protects me, and makes me feel chosen every single day. This work isn't coaching — it's a complete identity transformation."</p>
+      <p class="testi-featured-name">Sarah M.</p>
+      <p class="testi-featured-result">Engaged after 8 months · 6-Month Mastermind Graduate</p>
+    </div>
+    <img src="assets/giordana_gold.png" alt="" class="testi-featured-img" aria-hidden="true">
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal reveal-d1">
+      <div class="testi-mark">"</div>
+      <p class="testi-text">I finally stopped chasing and started being chosen. The peace I feel — in my relationship and within myself — is something I never believed was possible for someone like me. I'm a completely different woman.</p>
+      <p class="testi-name">Melissa K.</p>
+      <p class="testi-res">In committed relationship · 6-Month Mastermind</p>
+    </div>
+    <div class="testi-card reveal reveal-d2">
+      <div class="testi-mark">"</div>
+      <p class="testi-text">Giordana helped me understand the root of my anxious attachment and completely rewire it. Within months I was attracting a completely different calibre of men — devoted, present, and consistently showing up.</p>
+      <p class="testi-name">Daniela R.</p>
+      <p class="testi-res">Monthly Membership Graduate</p>
+    </div>
+    <div class="testi-card reveal reveal-d3">
+      <div class="testi-mark">"</div>
+      <p class="testi-text">I was convinced I was the problem. Giordana showed me it wasn't me — it was my patterns. Three months in I understood everything. Six months in I was in the most loving, committed relationship of my life.</p>
+      <p class="testi-name">Camille T.</p>
+      <p class="testi-res">VIP Private 1:1 Client</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about" style="padding:0;">
+  <div class="about-img-col">
+    <img src="assets/giordana_rose.png" alt="Giordana Toccaceli" class="about-img">
+  </div>
+  <div class="about-text">
+    <p class="section-eyebrow reveal">About Giordana</p>
+    <h2 class="section-h2 reveal">I've Been <em>Where You Are.</em></h2>
+    <p class="about-body reveal">I'm a World-Renowned Dating, Relationship &amp; Intimacy Expert — and I know firsthand how it feels to be a successful, driven woman who still can't crack the code on love.</p>
+    <p class="about-body reveal">After years of research, deep personal work, and coaching thousands of women across 6 continents, I developed a methodology that doesn't just teach you what to do — it rewires who you are, at the identity level.</p>
+    <p class="about-body reveal">The women I work with don't just find better relationships. They become better versions of themselves — more embodied, more magnetic, more at peace. The relationship becomes the natural result of that inner shift.</p>
+    <div class="about-awards reveal">
+      <span class="award-pill">As Seen on Univision</span>
+      <span class="award-pill">Forbes Featured</span>
+      <span class="award-pill">ABC & NBC</span>
+      <span class="award-pill">The Today Show</span>
+    </div>
+    <div class="about-stats-row reveal">
+      <div class="astat"><p class="astat-n">10K+</p><p class="astat-l">Women Served</p></div>
+      <div class="astat"><p class="astat-n">6</p><p class="astat-l">Continents</p></div>
+      <div class="astat"><p class="astat-n">12+</p><p class="astat-l">Yrs Expert</p></div>
+    </div>
+    <a href="#offerings" class="btn-cream reveal" style="max-width:320px;display:block;text-align:center;">Work With Giordana</a>
+  </div>
+</section>
+
+<!-- ═══ OFFERINGS ═══ -->
+<section class="section offerings" id="offerings">
+  <div class="offer-header">
+    <p class="section-eyebrow reveal">Work With Me</p>
+    <h2 class="section-h2 reveal">Choose the Container<br>That's Right for <em>You</em></h2>
+    <p class="reveal" style="color:var(--w50);font-size:16px;line-height:1.75;margin-top:16px;">Every woman's journey is unique. From accessible entry points to the deepest private experience — there is a path for where you are right now.</p>
+  </div>
+  <div class="offer-cards">
+    <div class="offer-card reveal reveal-d1">
+      <span class="offer-tag">01 — Most Accessible</span>
+      <h3 class="offer-title">Monthly Membership</h3>
+      <p class="offer-desc">The foundational container. Heal, learn, and grow inside a warm community of women on the same journey — with live coaching and a full curriculum.</p>
+      <ul class="offer-features">
+        <li>Monthly live group coaching calls</li>
+        <li>Full attachment healing curriculum</li>
+        <li>Private community access</li>
+        <li>Monthly dating &amp; relationship masterclasses</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <p class="offer-price">$197 <span>/ month</span></p>
+      <a href="#" class="offer-link">Join the Community</a>
+    </div>
+    <div class="offer-card best reveal reveal-d2">
+      <span class="offer-tag">02 — Most Popular</span>
+      <h3 class="offer-title">6-Month Mastermind</h3>
+      <p class="offer-desc">The deep-dive transformation. Six months of intensive rewiring — identity, attachment, feminine power, and relationship mastery — with Giordana personally.</p>
+      <ul class="offer-features">
+        <li>Weekly group calls with Giordana</li>
+        <li>Full identity &amp; attachment rewire program</li>
+        <li>Curated cohort of driven women</li>
+        <li>Personal hot-seat coaching each month</li>
+        <li>Lifetime access to all recordings</li>
+      </ul>
+      <p class="offer-price">From $6,997</p>
+      <a href="#" class="offer-link">Apply Now</a>
+    </div>
+    <div class="offer-card reveal reveal-d3">
+      <span class="offer-tag">03 — Most Exclusive</span>
+      <h3 class="offer-title">VIP Private 1:1</h3>
+      <p class="offer-desc">The most intimate container. Full private access to Giordana for women ready to rewrite everything at the deepest level — by application only.</p>
+      <ul class="offer-features">
+        <li>Private weekly 1:1 sessions with Giordana</li>
+        <li>Personalized transformation roadmap</li>
+        <li>Direct messaging access between sessions</li>
+        <li>Full curriculum + custom resources</li>
+        <li>Vetting + curated match strategy</li>
+      </ul>
+      <p class="offer-price">By Application</p>
+      <a href="#" class="offer-link">Request Private Application</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section faq" id="faq">
+  <p class="section-eyebrow reveal">Common Questions</p>
+  <h2 class="section-h2 reveal">You Might Be <em>Wondering…</em></h2>
+  <div class="faq-grid">
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Is this just dating advice?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">No. Dating advice teaches you tactics. Giordana's work rewires you at the identity level — your self-concept, your attachment style, your energetic blueprint. The results are permanent because the change happens from the inside out.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>I've done therapy. How is this different?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Therapy is invaluable and we love it. But this work is results-focused and specifically designed for romantic patterns and relationship outcomes. Many of our most successful women are also in therapy — the two complement each other beautifully.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>How quickly will I see results?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Most women notice shifts in how they show up — their energy, confidence, and attraction — within the first 4-6 weeks. Relationship outcomes vary depending on where you're starting from, but 94% of our clients are in committed relationships within 12 months.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Do I need to be dating to start?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Not at all. In fact, many women start this work before they're actively dating — because the healing and embodiment work creates a much stronger foundation. You'll be far more prepared when you do begin dating.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>What if I'm already in a relationship?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">This work is deeply valuable for women in relationships too — healing attachment and embodying feminine power transforms the dynamic within existing relationships, reigniting attraction, deepening intimacy, and creating more harmony.</div>
+      </div>
+    </div>
+    <div class="faq-aside reveal reveal-d2">
+      <p class="faq-aside-quote">"I spent years thinking I needed to fix myself. Giordana helped me realize I didn't need fixing — I needed healing. That's a completely different thing."</p>
+      <p class="faq-aside-name">— Valentina S., 6-Month Mastermind Graduate</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<div class="final-cta">
+  <div class="final-img-col">
+    <img src="assets/giordana_gold.png" alt="Giordana Toccaceli" class="final-img">
+  </div>
+  <div class="final-text">
+    <p class="section-eyebrow reveal">Your Next Step</p>
+    <h2 class="final-h2 reveal">The Love You Deserve<br>Is Not a <em>Fantasy.</em><br>It's a Decision.</h2>
+    <p class="final-body reveal">Every woman who has transformed her love life started exactly where you are — wondering if it's really possible for her. It is. But only if she decides to stop waiting and start becoming.</p>
+    <div class="final-actions">
+      <a href="#offerings" class="btn-cream reveal">Apply to Work With Giordana</a>
+      <a href="#offerings" class="btn-ghost reveal reveal-d1">Explore All Programs</a>
+    </div>
+    <p class="fine-print reveal reveal-d2">Limited spaces. Selective application process. Not for everyone.</p>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand-name">Giordana Toccaceli</p>
+      <p class="footer-brand-desc">World-Renowned Dating, Relationship &amp; Intimacy Expert. Helping women across 6 continents heal attachment, embody feminine power, and attract devoted love since 2013.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <a href="#">Monthly Membership</a>
+      <a href="#">6-Month Mastermind</a>
+      <a href="#">VIP Private 1:1</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About Giordana</a>
+      <a href="#">Press</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Disclaimer</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Embodied Feminine Woman Institute. All rights reserved.</p>
+    <p class="footer-copy">Instagram · YouTube · TikTok · Podcast</p>
+  </div>
+</footer>
+
+<script>
+// Scroll progress bar
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (scrollTop / docHeight * 100) + '%';
+});
+
+// Nav shrink
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// FAQ toggle
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const allItems = document.querySelectorAll('.faq-item');
+  allItems.forEach(i => { if (i !== item) i.classList.remove('open'); });
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

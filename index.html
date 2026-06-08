@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giordana Toccaceli — Design Variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a; color: #fff;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 60px 24px;
+  }
+  .top { text-align: center; margin-bottom: 72px; }
+  .logo {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.45em;
+    text-transform: uppercase; color: #C9A96E; margin-bottom: 14px;
+  }
+  .headline { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; margin-bottom: 12px; }
+  .headline em { font-style: italic; color: #fabdbd; }
+  .sub { font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 380px);
+    gap: 20px;
+    max-width: 800px;
+  }
+  /* Variant 4 spans full width */
+  .v4-card { grid-column: 1 / -1; }
+
+  .card {
+    border: 1px solid rgba(255,255,255,0.07);
+    overflow: hidden; cursor: pointer;
+    text-decoration: none; display: block;
+    transition: border-color 0.3s, transform 0.25s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-5px); }
+  .v1.card:hover { border-color: #fabdbd; }
+  .v2.card:hover { border-color: #B5727A; }
+  .v3.card:hover { border-color: #C9A96E; }
+  .v4.card:hover { border-color: #ebdcc4; }
+
+  .preview {
+    width: 100%; height: 180px;
+    display: flex; align-items: flex-end;
+    padding: 24px 28px; position: relative; overflow: hidden;
+  }
+  .v1 .preview { background: linear-gradient(145deg, #181818 50%, #2a1415); }
+  .v2 .preview { background: linear-gradient(145deg, #FBF7F2 50%, #F0E4DB); }
+  .v3 .preview { background: linear-gradient(145deg, #0D0D0D 50%, #1a1200); }
+  .v4 .preview { background: linear-gradient(145deg, #181818 30%, #111 70%, #1e1208 100%); }
+
+  .preview-h {
+    font-size: 28px; font-weight: 700; line-height: 1.05;
+    text-transform: uppercase; position: relative; z-index: 1;
+  }
+  .v1 .preview-h { color: #fabdbd; }
+  .v2 .preview-h { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: #B5727A; font-size: 30px; text-transform: none; }
+  .v3 .preview-h { color: #C9A96E; }
+  .v4 .preview-h { color: #ebdcc4; font-size: 22px; }
+
+  /* decorative bg letter */
+  .preview::before {
+    position: absolute; right: -10px; top: -20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 160px; font-weight: 900; line-height: 1;
+    pointer-events: none; z-index: 0;
+  }
+  .v1 .preview::before { content: 'G'; color: rgba(250,189,189,0.06); }
+  .v2 .preview::before { content: 'G'; color: rgba(181,114,122,0.08); }
+  .v3 .preview::before { content: 'G'; color: rgba(201,169,110,0.07); }
+  .v4 .preview::before { content: '∞'; color: rgba(235,220,196,0.05); font-size: 200px; }
+
+  .badge {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 5px 10px;
+  }
+  .v4 .badge { background: #C9A96E; color: #000; }
+
+  .info { padding: 24px 28px 28px; }
+  .tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.3em;
+    text-transform: uppercase; margin-bottom: 8px; display: block;
+  }
+  .v1 .tag { color: #ebdcc4; }
+  .v2 .tag { color: #B5727A; }
+  .v3 .tag { color: #C9A96E; }
+  .v4 .tag { color: #C9A96E; }
+
+  .card-title { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .v2 .card-title { color: #3D2C2C; }
+
+  .card-desc { font-size: 13px; line-height: 1.65; }
+  .v1 .card-desc, .v3 .card-desc, .v4 .card-desc { color: rgba(255,255,255,0.4); }
+  .v2 .card-desc { color: #7A6E65; }
+
+  /* scroll indicator for v4 */
+  .scroll-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .pill {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.35);
+    border-radius: 2px;
+  }
+
+  .cta-row {
+    margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .v2 .cta-row { border-top-color: rgba(61,44,44,0.1); }
+  .open-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .v1 .open-label { color: #ebdcc4; }
+  .v2 .open-label { color: #B5727A; }
+  .v3 .open-label { color: #C9A96E; }
+  .v4 .open-label { color: #ebdcc4; }
+  .arrow { font-size: 18px; transition: transform 0.2s; }
+  .card:hover .arrow { transform: translateX(5px); }
+
+  .footer-note { margin-top: 48px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.2); letter-spacing: 0.05em; }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; max-width: 420px; }
+    .v4-card { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <p class="logo">Giordana Toccaceli</p>
+  <h1 class="headline">Client <em>Design</em> Variants</h1>
+  <p class="sub">4 landing page directions — click to preview each</p>
+</div>
+
+<div class="grid">
+
+  <!-- V1 -->
+  <a href="variant1.html" class="card v1">
+    <div class="preview">
+      <p class="preview-h">Heal.<br>Soften.<br>Attract.</p>
+    </div>
+    <div class="info">
+      <span class="tag">Variant 01</span>
+      <p class="card-title">Dark Editorial Luxury</p>
+      <p class="card-desc">Deep charcoal + blush pink. Elevated version of existing brand. Vogue meets high-ticket coaching — sharp, editorial, no-nonsense.</p>
+      <div class="cta-row">
+        <span class="open-label">View Variant</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- V2 -->
+  <a href="variant2.html" class="card v2">
+    <div class="preview">
+      <p class="preview-h">Become<br>Irresistibly<br>Soft.</p>
+    </div>
+    <div class="info">
+      <span class="tag">Variant 02</span>
+      <p class="card-title">Soft Luxury Rose</p>
+      <p class="card-desc">Warm ivory + dusty rose. Light-mode feminine premium. Net-A-Porter meets luxury relationship coaching — warm, romantic, aspirational.</p>
+      <div class="cta-row">
+        <span class="open-label">View Variant</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- V3 -->
+  <a href="variant3.html" class="card v3">
+    <div class="preview">
+      <p class="preview-h">Become<br>Un-<br>avoidable.</p>
+    </div>
+    <div class="info">
+      <span class="tag">Variant 03</span>
+      <p class="card-title">Obsidian Gold</p>
+      <p class="card-desc">Matte black + champagne gold. Ultra-premium high-ticket energy. Chanel campaign meets private members club — powerful, commanding, exclusive.</p>
+      <div class="cta-row">
+        <span class="open-label">View Variant</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- V4 — full width -->
+  <a href="variant4.html" class="card v4 v4-card">
+    <div class="preview" style="height:200px;">
+      <div class="badge">NEW</div>
+      <div>
+        <p class="preview-h">Heal. Embody. Attract.<br><span style="font-size:14px;opacity:0.5;font-weight:400;text-transform:none;letter-spacing:0;">The full story — long scroll sales experience</span></p>
+      </div>
+    </div>
+    <div class="info">
+      <span class="tag">Variant 04 — Long Scroll</span>
+      <p class="card-title">Full Sales Journey — Like The Reference Page, But Premium</p>
+      <p class="card-desc">Same structure as the original landing page (long scroll, storytelling, pain → promise → method → results → about → offers → FAQ → CTA) but completely redesigned at a premium level. Includes scroll progress bar, FAQ accordion, animated marquee, and all sections.</p>
+      <div class="scroll-pills">
+        <span class="pill">Hero</span>
+        <span class="pill">Pain Points</span>
+        <span class="pill">The Shift</span>
+        <span class="pill">Method</span>
+        <span class="pill">Results Strip</span>
+        <span class="pill">Testimonials</span>
+        <span class="pill">About</span>
+        <span class="pill">Offerings</span>
+        <span class="pill">FAQ</span>
+        <span class="pill">Final CTA</span>
+        <span class="pill">Footer</span>
+      </div>
+      <div class="cta-row" style="border-top-color:rgba(255,255,255,0.07);">
+        <span class="open-label">View Full Scroll Experience</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<p class="footer-note">Narak Agency · Built for client review · Not for distribution</p>
+
+</body>
+</html>
