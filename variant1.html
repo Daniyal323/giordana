@@ -228,33 +228,28 @@
 
     /* ─── HERO RIGHT / PHOTO ─── */
     .hero-right {
-      position: relative;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
       overflow: hidden;
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: flex-end;
-      background: radial-gradient(circle at 65% 45%, #372a2c 0%, var(--bg) 70%);
+      background: radial-gradient(circle at 75% 45%, #372a2c 0%, var(--bg) 70%);
+      pointer-events: none;
     }
 
     .hero-img {
-      height: 76%;
+      height: 100vh;
       width: auto;
-      max-width: 90%;
-      object-fit: contain;
-      object-position: bottom right;
+      max-width: none;
+      object-fit: cover;
+      object-position: top right;
       display: block;
       z-index: 2;
-      margin-right: 6%;
-      transform: scale(1.15);
-      transform-origin: bottom right;
-      -webkit-mask-image:
-        linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%),
-        linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%),
-        linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%);
-      mask-composite: intersect;
     }
 
     .hero-right::before {
@@ -262,9 +257,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to right, var(--bg) 0%, transparent 22%),
-        linear-gradient(to bottom, var(--bg) 0%, transparent 10%),
-        linear-gradient(to left, var(--bg) 0%, transparent 6%);
+        linear-gradient(to right, var(--bg) 0%, transparent 22%);
       z-index: 3;
       pointer-events: none;
     }
@@ -1098,6 +1091,18 @@
       transform-origin: bottom center;
     }
 
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70%;
+      background: linear-gradient(to bottom, var(--bg2) 29%, transparent 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
     .about-img-wrap::after {
       content: '';
       position: absolute;
@@ -1286,7 +1291,7 @@
 
       .hero {
         grid-template-columns: 1fr;
-        min-height: auto;
+        min-height: 100vh;
       }
 
       .hero-left {
@@ -1294,9 +1299,14 @@
       }
 
       .hero-right {
-        height: 90vw;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: auto;
         display: flex;
-        align-items: flex-end;
+        align-items: flex-start;
         justify-content: center;
         background: radial-gradient(circle at 50% 50%, #372a2c 0%, var(--bg) 70%);
       }
@@ -1312,14 +1322,13 @@
       }
 
       .hero-img {
-        height: 92%;
+        height: 100%;
         width: auto;
-        max-width: 100%;
-        object-fit: contain;
-        object-position: bottom center;
+        max-width: none;
+        object-fit: cover;
+        object-position: top center;
         margin-right: 0;
-        transform: scale(1.2);
-        transform-origin: bottom center;
+        transform: none;
       }
 
       section {
