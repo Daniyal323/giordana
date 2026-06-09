@@ -1,1218 +1,1756 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Giordana Toccaceli — Heal. Soften. Attract.</title>
-<meta name="description" content="World-Renowned Feminine Empowerment Coach. Heal your attachment patterns, embody feminine soft power, and attract devoted, provider-level love.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #181818;
-    --bg2: #111111;
-    --cream: #ebdcc4;
-    --blush: #fabdbd;
-    --white: #ffffff;
-    --white70: rgba(255,255,255,0.7);
-    --white40: rgba(255,255,255,0.4);
-    --white10: rgba(255,255,255,0.08);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--white);
-    overflow-x: hidden;
-  }
-
-  /* ─── NOISE OVERLAY ─── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-    opacity: 0.03;
-    pointer-events: none;
-    z-index: 9999;
-  }
-
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 28px 60px;
-    display: flex; justify-content: space-between; align-items: center;
-    background: linear-gradient(to bottom, rgba(24,24,24,0.95) 0%, transparent 100%);
-  }
-  .nav-name {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--cream); text-decoration: none;
-  }
-  .nav-links { display: flex; align-items: center; gap: 40px; }
-  .nav-link {
-    font-size: 12px; font-weight: 500;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--white40); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-link:hover { color: var(--cream); }
-  .nav-link.active { color: var(--cream); }
-  .nav-cta {
-    font-size: 12px; font-weight: 600;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--bg); background: var(--cream);
-    padding: 12px 28px; border: none; cursor: pointer;
-    text-decoration: none; transition: opacity 0.2s;
-  }
-  .nav-cta:hover { opacity: 0.85; }
-
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    display: grid; grid-template-columns: 1fr 1fr;
-    position: relative; overflow: hidden;
-  }
-  .hero-left {
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 140px 60px 80px 60px;
-    position: relative; z-index: 2;
-  }
-  .hero-eyebrow {
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--cream); margin-bottom: 32px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  .hero-eyebrow::before {
-    content: ''; display: block;
-    width: 40px; height: 1px; background: var(--cream);
-  }
-  .hero-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(44px, 5.5vw, 84px);
-    font-weight: 900; line-height: 0.9;
-    color: var(--blush);
-    margin-bottom: 36px;
-    white-space: nowrap;
-  }
-  .hero-h1 em { font-style: italic; color: var(--cream); }
-  .hero-body {
-    font-size: 17px; line-height: 1.75;
-    color: var(--white70); max-width: 440px;
-    margin-bottom: 52px;
-  }
-  .hero-buttons { display: flex; flex-direction: column; gap: 16px; max-width: 380px; }
-  .btn-primary {
-    display: block; text-align: center; text-decoration: none;
-    background: var(--cream); color: #000;
-    font-size: 13px; font-weight: 700;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    padding: 20px 40px; transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.88; }
-  .btn-ghost {
-    display: block; text-align: center; text-decoration: none;
-    background: transparent; color: var(--white);
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    padding: 20px 40px; border: 1px solid rgba(255,255,255,0.35);
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-ghost:hover { border-color: var(--cream); color: var(--cream); }
-
-  /* ─── HERO RIGHT / PHOTO ─── */
-  .hero-right {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    background: radial-gradient(circle at 65% 45%, #372a2c 0%, var(--bg) 70%);
-  }
-  .hero-img {
-    height: 76%;
-    width: auto;
-    max-width: 90%;
-    object-fit: contain;
-    object-position: bottom right;
-    display: block;
-    z-index: 2;
-    margin-right: 6%;
-    transform: scale(1.15);
-    transform-origin: bottom right;
-  }
-  .hero-right::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to right, var(--bg) 0%, transparent 20%);
-    z-index: 3;
-    pointer-events: none;
-  }
-  .hero-right::after {
-    content: '';
-    position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
-    background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  /* ─── DIVIDER ─── */
-  .divider {
-    width: 100%; padding: 0 60px;
-    display: flex; align-items: center; gap: 24px;
-    opacity: 0.2;
-  }
-  .divider-line { flex: 1; height: 1px; background: var(--cream); }
-  .divider-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--cream); }
-
-  /* ─── SECTION ─── */
-  section { padding: 120px 60px; }
-  .section-label {
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.35em; text-transform: uppercase;
-    color: var(--cream); margin-bottom: 64px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  .section-label::after {
-    content: ''; flex: 1; height: 1px;
-    background: linear-gradient(to right, var(--cream), transparent);
-    opacity: 0.3;
-  }
-  .section-h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 5vw, 72px);
-    font-weight: 900; line-height: 0.95;
-    margin-bottom: 24px;
-  }
-
-  /* ─── MARQUEE ─── */
-  .marquee-wrap {
-    background: var(--cream); padding: 20px 0;
-    overflow: hidden; white-space: nowrap;
-  }
-  .marquee-track {
-    display: inline-flex; gap: 0;
-    animation: marquee 22s linear infinite;
-  }
-  .marquee-item {
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: #000; padding: 0 40px;
-    display: inline-flex; align-items: center; gap: 40px;
-  }
-  .marquee-item::after {
-    content: '✦'; font-size: 10px; opacity: 0.5;
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ─── OFFERINGS ─── */
-  .offerings { background: var(--bg2); }
-  .cards-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
-    margin-top: 24px;
-  }
-  .card {
-    padding: 52px 40px; border: 1px solid rgba(235,220,196,0.15);
-    position: relative; overflow: hidden;
-    transition: border-color 0.3s;
-  }
-  .card:hover { border-color: rgba(235,220,196,0.5); }
-  .card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: var(--blush); transform: scaleX(0);
-    transform-origin: left; transition: transform 0.4s ease;
-  }
-  .card:hover::before { transform: scaleX(1); }
-  .card-num {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.3em;
-    color: var(--blush); margin-bottom: 32px; display: block;
-  }
-  .card-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px; font-weight: 700; line-height: 1.1;
-    margin-bottom: 16px;
-  }
-  .card-sub {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
-    color: var(--blush); text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .card-desc {
-    font-size: 15px; line-height: 1.7;
-    color: var(--white70); margin-bottom: 40px;
-  }
-  .card-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px; color: var(--cream);
-    margin-bottom: 32px;
-  }
-  .card-price span { font-size: 14px; font-family: 'Inter', sans-serif; opacity: 0.6; }
-  .card-link {
-    display: inline-block; text-decoration: none;
-    font-size: 12px; font-weight: 700;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--cream);
-    padding-bottom: 4px; border-bottom: 1px solid var(--cream);
-    transition: opacity 0.2s;
-  }
-  .card-link:hover { opacity: 0.7; }
-  .card.featured { background: rgba(235,220,196,0.05); }
-
-  /* ─── SHOP PROMO REDESIGN ─── */
-  .shop-promo {
-    padding: 120px 60px;
-    background: var(--bg2);
-    border-top: 1px solid var(--white10);
-    border-bottom: 1px solid var(--white10);
-  }
-  .shop-promo-header {
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto 64px auto;
-  }
-  .shop-promo-eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--blush);
-    margin-bottom: 20px;
-    display: block;
-  }
-  .shop-promo-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 4vw, 52px);
-    font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 24px;
-    color: var(--white);
-  }
-  .shop-promo-title em {
-    font-style: italic;
-    color: var(--cream);
-  }
-  .shop-promo-sub {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--white70);
-  }
-  
-  /* Shop Grid */
-  .shop-promo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-    margin-bottom: 56px;
-  }
-  
-  /* Card Design */
-  .shop-promo-card {
-    background: #1d1d1d;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .shop-promo-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(235, 220, 196, 0.25);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-  }
-  .shop-promo-card-image-wrap {
-    width: 100%;
-    aspect-ratio: 16 / 10.5;
-    overflow: hidden;
-    position: relative;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    background: #111;
-  }
-  .shop-promo-card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-  .shop-promo-card:hover .shop-promo-card-image {
-    transform: scale(1.04);
-  }
-  .shop-promo-card-content {
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .shop-promo-card-badge {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--blush);
-    margin-bottom: 12px;
-    display: inline-block;
-  }
-  
-  /* Star Rating */
-  .shop-promo-rating {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .shop-promo-stars {
-    color: #ebdcc4; /* cream gold */
-    letter-spacing: 1px;
-    font-size: 13px;
-  }
-  .shop-promo-rating-val {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--white);
-  }
-  .shop-promo-reviews {
-    font-size: 11px;
-    color: var(--white40);
-  }
-  
-  .shop-promo-card-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 12px;
-    color: var(--white);
-  }
-  .shop-promo-card-desc {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--white70);
-    margin-bottom: 24px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  
-  /* Benefits Checklist */
-  .shop-promo-benefits {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 32px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding-top: 24px;
-  }
-  .shop-promo-benefits li {
-    font-size: 13px;
-    color: var(--white80);
-    position: relative;
-    padding-left: 24px;
-    line-height: 1.4;
-  }
-  .shop-promo-benefits li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--blush);
-    font-weight: bold;
-    font-size: 14px;
-  }
-  
-  .shop-promo-card-footer {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .shop-promo-card-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--cream);
-    white-space: nowrap;
-  }
-  .shop-promo-card-price span {
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    color: var(--white40);
-    font-weight: 400;
-  }
-  
-  .btn-shop-promo-card {
-    display: inline-block;
-    background: var(--cream);
-    color: #000;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 14px 24px;
-    transition: opacity 0.2s, transform 0.2s;
-    white-space: nowrap;
-  }
-  .btn-shop-promo-card:hover {
-    opacity: 0.88;
-    transform: translateY(-1px);
-  }
-  
-  /* Section Footer CTA */
-  .shop-promo-footer {
-    text-align: center;
-  }
-  .btn-shop-promo-all {
-    display: inline-block;
-    background: transparent;
-    color: var(--cream);
-    border: 1px solid var(--cream);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 20px 48px;
-    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-  }
-  .btn-shop-promo-all:hover {
-    background: var(--cream);
-    color: #000;
-    transform: translateY(-2px);
-  }
-  
-  /* Responsive */
-  @media (max-width: 1024px) {
-    .shop-promo-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giordana Toccaceli — Heal. Soften. Attract.</title>
+  <meta name="description"
+    content="World-Renowned Feminine Empowerment Coach. Heal your attachment patterns, embody feminine soft power, and attract devoted, provider-level love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
-  @media (max-width: 768px) {
-    .shop-promo {
-      padding: 80px 24px;
-    }
-    .shop-promo-grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    .shop-promo-card-content {
-      padding: 24px 20px;
-    }
-    .btn-shop-promo-all {
-      width: 100%;
-      padding: 20px 24px;
-    }
-  }
 
-  /* ─── TESTIMONIALS ─── */
-  .testimonials { background: var(--bg); padding-top: 80px; padding-bottom: 30px; }
-  .testi-heading-wrap {
-    text-align: center; margin-bottom: 36px;
-  }
-  .testi-big-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 900; line-height: 0.95;
-    color: var(--blush);
-    margin-bottom: 12px;
-  }
-  .testi-sub {
-    font-size: 14px; color: var(--white40);
-    letter-spacing: 0.08em; line-height: 1.6;
-  }
-  .testi-img-row {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .testi-img-item {
-    position: relative; overflow: hidden;
-    border: 1px solid rgba(235,220,196,0.10);
-    transition: border-color 0.4s, transform 0.4s;
-  }
-  .testi-img-item:hover {
-    border-color: rgba(250,189,189,0.35);
-    transform: translateY(-3px);
-  }
-  .testi-img-item img {
-    width: 100%; display: block;
-    transition: transform 0.5s ease;
-  }
-  .testi-img-item:hover img { transform: scale(1.02); }
-  .btn-readall {
-    display: inline-flex; align-items: center; gap: 12px;
-    text-decoration: none;
-    background: transparent; color: var(--cream);
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    padding: 20px 48px;
-    border: 1px solid rgba(235,220,196,0.4);
-    transition: all 0.3s;
-  }
-  .btn-readall:hover {
-    background: var(--cream); color: #000;
-    border-color: var(--cream);
-  }
+    :root {
+      --bg: #181818;
+      --bg2: #111111;
+      --cream: #ebdcc4;
+      --blush: #fabdbd;
+      --white: #ffffff;
+      --white70: rgba(255, 255, 255, 0.7);
+      --white40: rgba(255, 255, 255, 0.4);
+      --white10: rgba(255, 255, 255, 0.08);
+    }
 
-  /* ─── INSTAGRAM ─── */
-  .instagram-section {
-    padding: 30px 60px 100px; background: var(--bg2);
-  }
-  .insta-top {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 40px;
-  }
-  .insta-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 3vw, 42px);
-    font-weight: 700; line-height: 1;
-    color: var(--cream);
-  }
-  .insta-heading em { font-style: italic; color: var(--blush); }
-  .insta-handle {
-    display: inline-flex; align-items: center; gap: 8px;
-    text-decoration: none;
-    font-size: 12px; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--cream);
-    padding: 12px 24px;
-    border: 1px solid rgba(235,220,196,0.3);
-    transition: all 0.3s;
-  }
-  .insta-handle:hover { background: var(--cream); color: #000; }
-  .insta-cards {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .insta-card {
-    position: relative; overflow: hidden;
-    aspect-ratio: 4 / 5;
-    border: 1px solid var(--white10);
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .insta-card:hover {
-    border-color: rgba(250,189,189,0.35);
-    transform: translateY(-3px);
-  }
-  .insta-card img {
-    width: 100%; height: 100%;
-    object-fit: cover; display: block;
-    transition: transform 0.5s ease;
-  }
-  .insta-card:hover img { transform: scale(1.04); }
-  .insta-card-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
-    display: flex; align-items: flex-end; padding: 20px;
-    opacity: 0; transition: opacity 0.3s;
-  }
-  .insta-card:hover .insta-card-overlay { opacity: 1; }
-  .insta-card-overlay span {
-    font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  /* ─── FOOTER ─── */
-  .site-footer {
-    background: #060606;
-    padding: 100px 5% 40px;
-    color: #a0a0a0;
-    font-size: 14px;
-    line-height: 1.8;
-    border-top: 1px solid rgba(255, 255, 255, 0.03);
-  }
-  .footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 60px;
-    margin-bottom: 60px;
-  }
-  @media (min-width: 768px) {
-    .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
-  }
-  .footer-col h3 {
-    color: #fff;
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 500;
-    margin-bottom: 24px;
-    letter-spacing: 0.5px;
-  }
-  .footer-logo {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin-bottom: 20px;
-  }
-  .footer-col p {
-    margin-bottom: 16px;
-  }
-  .footer-socials {
-    display: flex;
-    gap: 16px;
-    margin-top: 24px;
-  }
-  .footer-socials a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 50%;
-    color: #fff;
-    transition: all 0.4s ease;
-  }
-  .footer-socials a:hover {
-    background: var(--blush);
-    border-color: var(--blush);
-    transform: translateY(-3px);
-  }
-  .footer-socials svg {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-  }
-  .footer-contact-link {
-    color: var(--blush);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s;
-  }
-  .footer-contact-link:hover { color: #fff; }
-  .footer-bottom {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-    font-size: 12px;
-    color: #666;
-  }
-  @media (min-width: 768px) {
-    .footer-bottom {
-      flex-direction: row;
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
       justify-content: space-between;
-      text-align: left;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(24, 24, 24, 0.95) 0%, transparent 100%);
     }
-  }
-  .footer-bottom-links a {
-    color: #666;
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-  .footer-bottom-links a:hover { color: #fff; }
-  .footer-disclaimer {
-    font-size: 11px;
-    color: #444;
-    line-height: 1.5;
-    max-width: 600px;
-  }
 
-  /* ─── MEDIA QUERIES ─── */
-  .about {
-    background: var(--bg2);
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-    padding: 0;
-  }
-  .about-img-wrap {
-    position: relative;
-    overflow: hidden;
-    min-height: 700px;
-    background: radial-gradient(circle at 50% 50%, #3a2e30 0%, var(--bg2) 80%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .about-img {
-    width: auto;
-    height: 94%;
-    max-width: 95%;
-    object-fit: contain;
-    object-position: bottom center;
-    display: block;
-    z-index: 2;
-    transform: scale(1.08);
-    transform-origin: bottom center;
-  }
-  .about-img-wrap::after {
-    content: '';
-    position: absolute; top: 0; right: 0; bottom: 0; width: 25%;
-    background: linear-gradient(to left, var(--bg2) 0%, transparent 100%);
-    z-index: 3;
-    pointer-events: none;
-  }
-  .about-content {
-    padding: 120px 80px 120px 60px;
-    display: flex; flex-direction: column; justify-content: center;
-  }
-  .about-label {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.35em;
-    text-transform: uppercase; color: var(--blush);
-    margin-bottom: 28px;
-  }
-  .about-h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(40px, 4vw, 60px); font-weight: 700;
-    line-height: 1.1; margin-bottom: 32px;
-  }
-  .about-h2 em { font-style: italic; color: var(--cream); }
-  .about-body {
-    font-size: 16px; line-height: 1.85;
-    color: var(--white70); margin-bottom: 20px;
-  }
-  .about-stat-row {
-    display: flex; gap: 48px; margin: 48px 0;
-    padding: 32px 0; border-top: 1px solid var(--white10); border-bottom: 1px solid var(--white10);
-  }
-  .about-buttons {
-    display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;
-  }
-  .btn-story {
-    display: inline-block; text-align: center; text-decoration: none;
-    background: transparent; color: var(--white);
-    font-size: 13px; font-weight: 600;
-    letter-spacing: 0.15em; text-transform: uppercase;
-    padding: 20px 40px; border: 1px solid rgba(255,255,255,0.3);
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-story:hover { border-color: var(--cream); color: var(--cream); }
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 48px; color: var(--cream); line-height: 1;
-    margin-bottom: 8px;
-  }
-  .stat-label {
-    font-size: 12px; color: var(--white40);
-    letter-spacing: 0.1em; text-transform: uppercase;
-  }
+    .nav-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
 
-  /* ─── FINAL CTA ─── */
-  .final-cta {
-    background: var(--cream); color: #000;
-    text-align: center; padding: 120px 60px;
-  }
-  .final-cta-eyebrow {
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.35em; text-transform: uppercase;
-    opacity: 0.5; margin-bottom: 28px;
-  }
-  .final-cta-h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(44px, 5vw, 72px);
-    font-weight: 900; line-height: 1.05;
-    max-width: 760px; margin: 0 auto 20px;
-  }
-  .final-cta-h2 em { font-style: italic; }
-  .final-cta-sub {
-    font-size: 17px; color: rgba(0,0,0,0.6);
-    max-width: 520px; margin: 0 auto 52px; line-height: 1.7;
-  }
-  .btn-dark {
-    display: inline-block; text-decoration: none;
-    background: #000; color: var(--cream);
-    font-size: 13px; font-weight: 700;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    padding: 22px 56px; transition: opacity 0.2s;
-  }
-  .btn-dark:hover { opacity: 0.8; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
 
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white40);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
 
+    .nav-link:hover {
+      color: var(--cream);
+    }
 
-  /* ─── SCROLL ANIMATIONS ─── */
-  .reveal {
-    opacity: 0; transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
+    .nav-link.active {
+      color: var(--cream);
+    }
 
-  /* ─── MOBILE ─── */
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 120px 24px 60px; }
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--cream);
+      padding: 12px 28px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.85;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 60px 80px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--cream);
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 5.5vw, 84px);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--blush);
+      margin-bottom: 36px;
+      white-space: nowrap;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    .hero-body {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--white70);
+      max-width: 440px;
+      margin-bottom: 52px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 380px;
+    }
+
+    .btn-primary {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--cream);
+      color: #000;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 20px 40px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-ghost {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 20px 40px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cream);
+      color: var(--cream);
+    }
+
+    /* ─── HERO RIGHT / PHOTO ─── */
     .hero-right {
-      height: 90vw;
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: flex-end;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 50%, #372a2c 0%, var(--bg) 70%);
+      justify-content: flex-end;
+      background: radial-gradient(circle at 65% 45%, #372a2c 0%, var(--bg) 70%);
     }
+
+    .hero-img {
+      height: 76%;
+      width: auto;
+      max-width: 90%;
+      object-fit: contain;
+      object-position: bottom right;
+      display: block;
+      z-index: 2;
+      margin-right: 6%;
+      transform: scale(1.15);
+      transform-origin: bottom right;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%),
+        linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%),
+        linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.5) 4%, black 12%);
+      mask-composite: intersect;
+    }
+
     .hero-right::before {
-      background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, var(--bg) 0%, transparent 22%),
+        linear-gradient(to bottom, var(--bg) 0%, transparent 10%),
+        linear-gradient(to left, var(--bg) 0%, transparent 6%);
       z-index: 3;
       pointer-events: none;
     }
+
     .hero-right::after {
-      display: none;
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+      z-index: 3;
+      pointer-events: none;
     }
-    .hero-img {
-      height: 92%;
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: 100%;
+      padding: 0 60px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0.2;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--cream);
+    }
+
+    .divider-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+
+    /* ─── SECTION ─── */
+    section {
+      padding: 120px 60px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 64px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--cream), transparent);
+      opacity: 0.3;
+    }
+
+    .section-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 5vw, 72px);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      background: var(--cream);
+      padding: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-item {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #000;
+      padding: 0 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      font-size: 10px;
+      opacity: 0.5;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ─── OFFERINGS ─── */
+    .offerings {
+      background: var(--bg2);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 24px;
+    }
+
+    .card {
+      padding: 52px 40px;
+      border: 1px solid rgba(235, 220, 196, 0.15);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(235, 220, 196, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--blush);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--blush);
+      margin-bottom: 32px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--blush);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--white70);
+      margin-bottom: 40px;
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--cream);
+      margin-bottom: 32px;
+    }
+
+    .card-price span {
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      opacity: 0.6;
+    }
+
+    .card-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--cream);
+      transition: opacity 0.2s;
+    }
+
+    .card-link:hover {
+      opacity: 0.7;
+    }
+
+    .card.featured {
+      background: rgba(235, 220, 196, 0.05);
+    }
+
+    /* ─── SHOP PROMO REDESIGN ─── */
+    .shop-promo {
+      padding: 120px 60px;
+      background: var(--bg2);
+      border-top: 1px solid var(--white10);
+      border-bottom: 1px solid var(--white10);
+    }
+
+    .shop-promo-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 64px auto;
+    }
+
+    .shop-promo-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .shop-promo-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    .shop-promo-title em {
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    .shop-promo-sub {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--white70);
+    }
+
+    /* Shop Grid */
+    .shop-promo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    /* Card Design */
+    .shop-promo-card {
+      background: #1d1d1d;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .shop-promo-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(235, 220, 196, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .shop-promo-card-image-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: #111;
+    }
+
+    .shop-promo-card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .shop-promo-card:hover .shop-promo-card-image {
+      transform: scale(1.04);
+    }
+
+    .shop-promo-card-content {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .shop-promo-card-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    /* Star Rating */
+    .shop-promo-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .shop-promo-stars {
+      color: #ebdcc4;
+      /* cream gold */
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+
+    .shop-promo-rating-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .shop-promo-reviews {
+      font-size: 11px;
+      color: var(--white40);
+    }
+
+    .shop-promo-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .shop-promo-card-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--white70);
+      margin-bottom: 24px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Benefits Checklist */
+    .shop-promo-benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 24px;
+    }
+
+    .shop-promo-benefits li {
+      font-size: 13px;
+      color: var(--white80);
+      position: relative;
+      padding-left: 24px;
+      line-height: 1.4;
+    }
+
+    .shop-promo-benefits li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--blush);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .shop-promo-card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .shop-promo-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    .shop-promo-card-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--white40);
+      font-weight: 400;
+    }
+
+    .btn-shop-promo-card {
+      display: inline-block;
+      background: var(--cream);
+      color: #000;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-shop-promo-card:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* Section Footer CTA */
+    .shop-promo-footer {
+      text-align: center;
+    }
+
+    .btn-shop-promo-all {
+      display: inline-block;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 20px 48px;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn-shop-promo-all:hover {
+      background: var(--cream);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .shop-promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shop-promo {
+        padding: 80px 24px;
+      }
+
+      .shop-promo-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .shop-promo-card-content {
+        padding: 24px 20px;
+      }
+
+      .btn-shop-promo-all {
+        width: 100%;
+        padding: 20px 24px;
+      }
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      background: var(--bg);
+      padding-top: 80px;
+      padding-bottom: 30px;
+    }
+
+    .testi-heading-wrap {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .testi-big-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--blush);
+      margin-bottom: 12px;
+    }
+
+    .testi-sub {
+      font-size: 14px;
+      color: var(--white40);
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+    }
+
+    .testi-img-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testi-img-item {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(235, 220, 196, 0.10);
+      transition: border-color 0.4s, transform 0.4s;
+    }
+
+    .testi-img-item:hover {
+      border-color: rgba(250, 189, 189, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .testi-img-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .testi-img-item:hover img {
+      transform: scale(1.02);
+    }
+
+    .btn-readall {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      background: transparent;
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 20px 48px;
+      border: 1px solid rgba(235, 220, 196, 0.4);
+      transition: all 0.3s;
+    }
+
+    .btn-readall:hover {
+      background: var(--cream);
+      color: #000;
+      border-color: var(--cream);
+    }
+
+    /* ─── INSTAGRAM ─── */
+    .instagram-section {
+      padding: 30px 60px 100px;
+      background: var(--bg2);
+    }
+
+    .insta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .insta-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--cream);
+    }
+
+    .insta-heading em {
+      font-style: italic;
+      color: var(--blush);
+    }
+
+    .insta-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: 12px 24px;
+      border: 1px solid rgba(235, 220, 196, 0.3);
+      transition: all 0.3s;
+    }
+
+    .insta-handle:hover {
+      background: var(--cream);
+      color: #000;
+    }
+
+    .insta-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .insta-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--white10);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .insta-card:hover {
+      border-color: rgba(250, 189, 189, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .insta-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .insta-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .insta-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .insta-card:hover .insta-card-overlay {
+      opacity: 1;
+    }
+
+    .insta-card-overlay span {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: #060606;
+      padding: 100px 5% 40px;
+      color: #a0a0a0;
+      font-size: 14px;
+      line-height: 1.8;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    .footer-col h3 {
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .footer-col p {
+      margin-bottom: 16px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #fff;
+      transition: all 0.4s ease;
+    }
+
+    .footer-socials a:hover {
+      background: var(--blush);
+      border-color: var(--blush);
+      transform: translateY(-3px);
+    }
+
+    .footer-socials svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .footer-contact-link {
+      color: var(--blush);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .footer-contact-link:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-bottom-links a {
+      color: #666;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: #fff;
+    }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      color: #444;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+
+    /* ─── MEDIA QUERIES ─── */
+    .about {
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      overflow: hidden;
+      min-height: 700px;
+      background: radial-gradient(circle at 50% 50%, #3a2e30 0%, var(--bg2) 80%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .about-img {
       width: auto;
-      max-width: 100%;
+      height: 94%;
+      max-width: 95%;
       object-fit: contain;
       object-position: bottom center;
-      margin-right: 0;
-      transform: scale(1.2);
+      display: block;
+      z-index: 2;
+      transform: scale(1.08);
       transform-origin: bottom center;
     }
-    section { padding: 80px 24px; }
-    .cards-grid { grid-template-columns: 1fr; }
-    .testi-img-row { grid-template-columns: 1fr; gap: 12px; }
-    .testi-big-heading { font-size: 56px; }
-    .about { grid-template-columns: 1fr; }
-    .about-img-wrap { min-height: 480px; }
-    .about-img-wrap::after {
-      width: 100%; height: 25%;
-      top: auto; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to top, var(--bg2) 0%, transparent 100%);
-    }
-    .about-content { padding: 60px 24px; }
-    .about-stat-row { gap: 32px; }
-    .about-buttons { flex-direction: column; }
-    .instagram-section { padding: 60px 24px; }
-    .insta-cards { grid-template-columns: 1fr; gap: 12px; }
-    .insta-top { flex-direction: column; gap: 20px; text-align: center; }
 
-  }
-</style>
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 25%;
+      background: linear-gradient(to left, var(--bg2) 0%, transparent 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .about-content {
+      padding: 120px 80px 120px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 28px;
+    }
+
+    .about-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 4vw, 60px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+
+    .about-h2 em {
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    .about-body {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--white70);
+      margin-bottom: 20px;
+    }
+
+    .about-stat-row {
+      display: flex;
+      gap: 48px;
+      margin: 48px 0;
+      padding: 32px 0;
+      border-top: 1px solid var(--white10);
+      border-bottom: 1px solid var(--white10);
+    }
+
+    .about-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-story {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 20px 40px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-story:hover {
+      border-color: var(--cream);
+      color: var(--cream);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--white40);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── FINAL CTA ─── */
+    .final-cta {
+      background: var(--cream);
+      color: #000;
+      text-align: center;
+      padding: 120px 60px;
+    }
+
+    .final-cta-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 28px;
+    }
+
+    .final-cta-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 5vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      max-width: 760px;
+      margin: 0 auto 20px;
+    }
+
+    .final-cta-h2 em {
+      font-style: italic;
+    }
+
+    .final-cta-sub {
+      font-size: 17px;
+      color: rgba(0, 0, 0, 0.6);
+      max-width: 520px;
+      margin: 0 auto 52px;
+      line-height: 1.7;
+    }
+
+    .btn-dark {
+      display: inline-block;
+      text-decoration: none;
+      background: #000;
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 22px 56px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-dark:hover {
+      opacity: 0.8;
+    }
+
+
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: 120px 24px 60px;
+      }
+
+      .hero-right {
+        height: 90vw;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 50%, #372a2c 0%, var(--bg) 70%);
+      }
+
+      .hero-right::before {
+        background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .hero-right::after {
+        display: none;
+      }
+
+      .hero-img {
+        height: 92%;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: bottom center;
+        margin-right: 0;
+        transform: scale(1.2);
+        transform-origin: bottom center;
+      }
+
+      section {
+        padding: 80px 24px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testi-img-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .testi-big-heading {
+        font-size: 56px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img-wrap {
+        min-height: 480px;
+      }
+
+      .about-img-wrap::after {
+        width: 100%;
+        height: 25%;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, var(--bg2) 0%, transparent 100%);
+      }
+
+      .about-content {
+        padding: 60px 24px;
+      }
+
+      .about-stat-row {
+        gap: 32px;
+      }
+
+      .about-buttons {
+        flex-direction: column;
+      }
+
+      .instagram-section {
+        padding: 60px 24px;
+      }
+
+      .insta-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .insta-top {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-name">Giordana Toccaceli</a>
-  <div class="nav-links">
-    <a href="#" class="nav-link active">Home</a>
-    <a href="#testimonials" class="nav-link">Results</a>
-    <a href="#shop-promo" class="nav-link">Shop</a>
-    <a href="#offerings" class="nav-cta">Work With Me</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" style="padding:0;">
-  <div class="hero-left">
-    <p class="hero-eyebrow">Feminine Empowerment Coach</p>
-    <h1 class="hero-h1">Heal. <em>Soften.</em> Attract.</h1>
-    <p class="hero-body">You don't need to become more. You need to become softer. Rewire your attachment patterns and step into high-value, committed love — for good.</p>
-    <div class="hero-buttons">
-      <a href="#offerings" class="btn-primary">Apply to Work With Me</a>
-      <a href="#about" class="btn-ghost">Learn My Story</a>
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-name">Giordana Toccaceli</a>
+    <div class="nav-links">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#testimonials" class="nav-link">Results</a>
+      <a href="#shop-promo" class="nav-link">Shop</a>
+      <a href="#offerings" class="nav-cta">Work With Me</a>
     </div>
-  </div>
-  <div class="hero-right">
-    <img src="assets/giordana_hero.png" alt="Giordana Toccaceli — Feminine Empowerment Coach" class="hero-img">
-  </div>
-</section>
+  </nav>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="marquee-item">Heal Attachment</span>
-    <span class="marquee-item">Embody Feminine Soft Power</span>
-    <span class="marquee-item">Attract Provider Men</span>
-    <span class="marquee-item">World-Renowned Coach</span>
-    <span class="marquee-item">High-Value Relationships</span>
-    <span class="marquee-item">Heal Attachment</span>
-    <span class="marquee-item">Embody Feminine Soft Power</span>
-    <span class="marquee-item">Attract Provider Men</span>
-    <span class="marquee-item">World-Renowned Coach</span>
-    <span class="marquee-item">High-Value Relationships</span>
-  </div>
-</div>
-
-<!-- OFFERINGS -->
-<section class="offerings" id="offerings">
-  <p class="section-label reveal">Work With Me</p>
-  <div class="cards-grid">
-    <div class="card reveal reveal-delay-1">
-      <span class="card-num">01</span>
-      <h3 class="card-title">Monthly Membership</h3>
-      <p class="card-sub">Heal &amp; Embody</p>
-      <p class="card-desc">Join a community of women healing attachment wounds and stepping into their most magnetic, feminine selves — with coaching, curriculum &amp; connection.</p>
-      <p class="card-price">$197 <span>/ month</span></p>
-      <a href="#" class="card-link">Join the Community →</a>
-    </div>
-    <div class="card featured reveal reveal-delay-2">
-      <span class="card-num">02</span>
-      <h3 class="card-title">6-Month Mastermind</h3>
-      <p class="card-sub">Deep Transformation</p>
-      <p class="card-desc">Six months of intensive rewiring — identity, attachment, feminine power, and relationship strategy — with Giordana and a curated group of driven women.</p>
-      <p class="card-price">From $6,997</p>
-      <a href="https://giordanatoccaceli.com/checkout-apply-to-work-with-gio1" class="card-link">Apply Now →</a>
-    </div>
-    <div class="card reveal reveal-delay-3">
-      <span class="card-num">03</span>
-      <h3 class="card-title">VIP Private 1:1</h3>
-      <p class="card-sub">Most Exclusive</p>
-      <p class="card-desc">The most exclusive offering. Direct access to Giordana for women ready to rewrite their love story at the deepest level. By application only.</p>
-      <p class="card-price">Apply Only</p>
-      <a href="#" class="card-link">Request Application →</a>
-    </div>
-  </div>
-</section>
-
-<!-- SHOP PROMO -->
-<section class="shop-promo reveal" id="shop-promo">
-  <div class="shop-promo-header">
-    <span class="shop-promo-eyebrow">Digital Library &amp; Store</span>
-    <h2 class="shop-promo-title">Tools to Heal, Soften &amp; <em>Attract</em></h2>
-    <p class="shop-promo-sub">Explore our curated collection of digital courses, guides, word-for-word scripts, and nervous system exercises designed to help you rewire your attachment patterns and attract high-value, committed love.</p>
-  </div>
-  
-  <div class="shop-promo-grid">
-    <!-- Product 1: EFW Institute -->
-    <div class="shop-promo-card">
-      <div class="shop-promo-card-image-wrap">
-        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69976a16df9bdfa63917db2e.webp" alt="Embodied Feminine Woman Institute" class="shop-promo-card-image" loading="lazy">
-      </div>
-      <div class="shop-promo-card-content">
-        <span class="shop-promo-card-badge">Programs &amp; Courses</span>
-        <div class="shop-promo-rating">
-          <span class="shop-promo-stars">★★★★★</span>
-          <span class="shop-promo-rating-val">4.9</span>
-          <span class="shop-promo-reviews">(56 reviews)</span>
-        </div>
-        <h3 class="shop-promo-card-title">Embodied Feminine Woman Institute</h3>
-        <p class="shop-promo-card-desc">Foundational transformation to permanently heal attachment, codependency, and relationship patterns. A comprehensive library to rewire your identity and attract committed love.</p>
-        <ul class="shop-promo-benefits">
-          <li>Lifetime access to year-long curriculum</li>
-          <li>Deep codependency &amp; attachment rewiring</li>
-          <li>Exclusive community &amp; Q&amp;A library</li>
-        </ul>
-        <div class="shop-promo-card-footer">
-          <p class="shop-promo-card-price">Starts at $797</p>
-          <a href="https://embodiedfemininewomaninstitute.com/" target="_blank" rel="noopener" class="btn-shop-promo-card">Get Access →</a>
-        </div>
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Feminine Empowerment Coach</p>
+      <h1 class="hero-h1">Heal. <em>Soften.</em> Attract.</h1>
+      <p class="hero-body">You don't need to become more. You need to become softer. Rewire your attachment patterns and
+        step into high-value, committed love — for good.</p>
+      <div class="hero-buttons">
+        <a href="#offerings" class="btn-primary">Apply to Work With Me</a>
+        <a href="#about" class="btn-ghost">Learn My Story</a>
       </div>
     </div>
+    <div class="hero-right">
 
-    <!-- Product 2: 300+ Texts -->
-    <div class="shop-promo-card">
-      <div class="shop-promo-card-image-wrap">
-        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2b178682151de54e3014.svg" alt="300+ Texts So Good He Can't Resist" class="shop-promo-card-image" loading="lazy">
+      <img src="assets/giordana_1.png" alt="Giordana Toccaceli — Feminine Empowerment Coach" class="hero-img">
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Heal Attachment</span>
+      <span class="marquee-item">Embody Feminine Soft Power</span>
+      <span class="marquee-item">Attract Provider Men</span>
+      <span class="marquee-item">World-Renowned Coach</span>
+      <span class="marquee-item">High-Value Relationships</span>
+      <span class="marquee-item">Heal Attachment</span>
+      <span class="marquee-item">Embody Feminine Soft Power</span>
+      <span class="marquee-item">Attract Provider Men</span>
+      <span class="marquee-item">World-Renowned Coach</span>
+      <span class="marquee-item">High-Value Relationships</span>
+    </div>
+  </div>
+
+  <!-- OFFERINGS -->
+  <section class="offerings" id="offerings">
+    <p class="section-label reveal">Work With Me</p>
+    <div class="cards-grid">
+      <div class="card reveal reveal-delay-1">
+        <span class="card-num">01</span>
+        <h3 class="card-title">Monthly Membership</h3>
+        <p class="card-sub">Heal &amp; Embody</p>
+        <p class="card-desc">Join a community of women healing attachment wounds and stepping into their most magnetic,
+          feminine selves — with coaching, curriculum &amp; connection.</p>
+        <p class="card-price">$197 <span>/ month</span></p>
+        <a href="#" class="card-link">Join the Community →</a>
       </div>
-      <div class="shop-promo-card-content">
-        <span class="shop-promo-card-badge">E-Books &amp; Scripts</span>
-        <div class="shop-promo-rating">
-          <span class="shop-promo-stars">★★★★★</span>
-          <span class="shop-promo-rating-val">4.9</span>
-          <span class="shop-promo-reviews">(92 reviews)</span>
+      <div class="card featured reveal reveal-delay-2">
+        <span class="card-num">02</span>
+        <h3 class="card-title">6-Month Mastermind</h3>
+        <p class="card-sub">Deep Transformation</p>
+        <p class="card-desc">Six months of intensive rewiring — identity, attachment, feminine power, and relationship
+          strategy — with Giordana and a curated group of driven women.</p>
+        <p class="card-price">From $6,997</p>
+        <a href="https://giordanatoccaceli.com/checkout-apply-to-work-with-gio1" class="card-link">Apply Now →</a>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <span class="card-num">03</span>
+        <h3 class="card-title">VIP Private 1:1</h3>
+        <p class="card-sub">Most Exclusive</p>
+        <p class="card-desc">The most exclusive offering. Direct access to Giordana for women ready to rewrite their
+          love story at the deepest level. By application only.</p>
+        <p class="card-price">Apply Only</p>
+        <a href="#" class="card-link">Request Application →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP PROMO -->
+  <section class="shop-promo reveal" id="shop-promo">
+    <div class="shop-promo-header">
+      <span class="shop-promo-eyebrow">Digital Library &amp; Store</span>
+      <h2 class="shop-promo-title">Tools to Heal, Soften &amp; <em>Attract</em></h2>
+      <p class="shop-promo-sub">Explore our curated collection of digital courses, guides, word-for-word scripts, and
+        nervous system exercises designed to help you rewire your attachment patterns and attract high-value, committed
+        love.</p>
+    </div>
+
+    <div class="shop-promo-grid">
+      <!-- Product 1: EFW Institute -->
+      <div class="shop-promo-card">
+        <div class="shop-promo-card-image-wrap">
+          <img
+            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69976a16df9bdfa63917db2e.webp"
+            alt="Embodied Feminine Woman Institute" class="shop-promo-card-image" loading="lazy">
         </div>
-        <h3 class="shop-promo-card-title">300+ Texts So Good He Can't Resist</h3>
-        <p class="shop-promo-card-desc">Over 300 highly effective, copy-and-paste scripts and texts to respond to men that deepen emotional attraction and keep them highly invested.</p>
-        <ul class="shop-promo-benefits">
-          <li>300+ attraction-deepening text scripts</li>
-          <li>Copy-and-paste messaging templates</li>
-          <li>Prompts to spark devotion &amp; investment</li>
-        </ul>
-        <div class="shop-promo-card-footer">
-          <p class="shop-promo-card-price">$1</p>
-          <a href="https://femininemagictexts.com/feminine-communication-magic-ebook" target="_blank" rel="noopener" class="btn-shop-promo-card">Get Access →</a>
+        <div class="shop-promo-card-content">
+          <span class="shop-promo-card-badge">Programs &amp; Courses</span>
+          <div class="shop-promo-rating">
+            <span class="shop-promo-stars">★★★★★</span>
+            <span class="shop-promo-rating-val">4.9</span>
+            <span class="shop-promo-reviews">(56 reviews)</span>
+          </div>
+          <h3 class="shop-promo-card-title">Embodied Feminine Woman Institute</h3>
+          <p class="shop-promo-card-desc">Foundational transformation to permanently heal attachment, codependency, and
+            relationship patterns. A comprehensive library to rewire your identity and attract committed love.</p>
+          <ul class="shop-promo-benefits">
+            <li>Lifetime access to year-long curriculum</li>
+            <li>Deep codependency &amp; attachment rewiring</li>
+            <li>Exclusive community &amp; Q&amp;A library</li>
+          </ul>
+          <div class="shop-promo-card-footer">
+            <p class="shop-promo-card-price">Starts at $797</p>
+            <a href="https://embodiedfemininewomaninstitute.com/" target="_blank" rel="noopener"
+              class="btn-shop-promo-card">Get Access →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: 300+ Texts -->
+      <div class="shop-promo-card">
+        <div class="shop-promo-card-image-wrap">
+          <img
+            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2b178682151de54e3014.svg"
+            alt="300+ Texts So Good He Can't Resist" class="shop-promo-card-image" loading="lazy">
+        </div>
+        <div class="shop-promo-card-content">
+          <span class="shop-promo-card-badge">E-Books &amp; Scripts</span>
+          <div class="shop-promo-rating">
+            <span class="shop-promo-stars">★★★★★</span>
+            <span class="shop-promo-rating-val">4.9</span>
+            <span class="shop-promo-reviews">(92 reviews)</span>
+          </div>
+          <h3 class="shop-promo-card-title">300+ Texts So Good He Can't Resist</h3>
+          <p class="shop-promo-card-desc">Over 300 highly effective, copy-and-paste scripts and texts to respond to men
+            that deepen emotional attraction and keep them highly invested.</p>
+          <ul class="shop-promo-benefits">
+            <li>300+ attraction-deepening text scripts</li>
+            <li>Copy-and-paste messaging templates</li>
+            <li>Prompts to spark devotion &amp; investment</li>
+          </ul>
+          <div class="shop-promo-card-footer">
+            <p class="shop-promo-card-price">$1</p>
+            <a href="https://femininemagictexts.com/feminine-communication-magic-ebook" target="_blank" rel="noopener"
+              class="btn-shop-promo-card">Get Access →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: 101+ Emergency Scripts -->
+      <div class="shop-promo-card">
+        <div class="shop-promo-card-image-wrap">
+          <img
+            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698501b80708e417caee6dcb.svg"
+            alt="101+ Emergency Scripts" class="shop-promo-card-image" loading="lazy">
+        </div>
+        <div class="shop-promo-card-content">
+          <span class="shop-promo-card-badge">E-Books &amp; Scripts</span>
+          <div class="shop-promo-rating">
+            <span class="shop-promo-stars">★★★★★</span>
+            <span class="shop-promo-rating-val">4.9</span>
+            <span class="shop-promo-reviews">(74 reviews)</span>
+          </div>
+          <h3 class="shop-promo-card-title">101+ Emergency Scripts</h3>
+          <p class="shop-promo-card-desc">Never freeze up or say the wrong thing. Get 101 word-for-word templates for
+            anxiety-inducing moments, from "What are we?" chats to last-minute cancellations.</p>
+          <ul class="shop-promo-benefits">
+            <li>101 copy-and-paste text templates</li>
+            <li>Response scripts for ghosting &amp; cancels</li>
+            <li>High-value communication prompts</li>
+          </ul>
+          <div class="shop-promo-card-footer">
+            <p class="shop-promo-card-price">$6.97</p>
+            <a href="https://femininemagictexts.com/emergency-scripts" target="_blank" rel="noopener"
+              class="btn-shop-promo-card">Get Access →</a>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Product 3: 101+ Emergency Scripts -->
-    <div class="shop-promo-card">
-      <div class="shop-promo-card-image-wrap">
-        <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698501b80708e417caee6dcb.svg" alt="101+ Emergency Scripts" class="shop-promo-card-image" loading="lazy">
+    <div class="shop-promo-footer">
+      <a href="shop-all-products.html" class="btn-shop-promo-all">Explore the Digital Library &amp; Store (12+ Products)
+        →</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="testi-heading-wrap">
+      <h2 class="testi-big-heading reveal">TESTIMONIALS</h2>
+      <p class="testi-sub reveal">Real women. Real results. In their own words.</p>
+    </div>
+
+    <div class="testi-img-row reveal">
+      <div class="testi-img-item">
+        <img src="assets/landing_testi_1.svg" alt="Client transformation" loading="lazy">
       </div>
-      <div class="shop-promo-card-content">
-        <span class="shop-promo-card-badge">E-Books &amp; Scripts</span>
-        <div class="shop-promo-rating">
-          <span class="shop-promo-stars">★★★★★</span>
-          <span class="shop-promo-rating-val">4.9</span>
-          <span class="shop-promo-reviews">(74 reviews)</span>
-        </div>
-        <h3 class="shop-promo-card-title">101+ Emergency Scripts</h3>
-        <p class="shop-promo-card-desc">Never freeze up or say the wrong thing. Get 101 word-for-word templates for anxiety-inducing moments, from "What are we?" chats to last-minute cancellations.</p>
-        <ul class="shop-promo-benefits">
-          <li>101 copy-and-paste text templates</li>
-          <li>Response scripts for ghosting &amp; cancels</li>
-          <li>High-value communication prompts</li>
-        </ul>
-        <div class="shop-promo-card-footer">
-          <p class="shop-promo-card-price">$6.97</p>
-          <a href="https://femininemagictexts.com/emergency-scripts" target="_blank" rel="noopener" class="btn-shop-promo-card">Get Access →</a>
-        </div>
+      <div class="testi-img-item">
+        <img src="assets/landing_testi_2.svg" alt="Client transformation" loading="lazy">
+      </div>
+      <div class="testi-img-item">
+        <img src="assets/landing_testi_3.svg" alt="Client transformation" loading="lazy">
       </div>
     </div>
-  </div>
 
-  <div class="shop-promo-footer">
-    <a href="shop-all-products.html" class="btn-shop-promo-all">Explore the Digital Library &amp; Store (12+ Products) →</a>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <div class="testi-heading-wrap">
-    <h2 class="testi-big-heading reveal">TESTIMONIALS</h2>
-    <p class="testi-sub reveal">Real women. Real results. In their own words.</p>
-  </div>
-
-  <div class="testi-img-row reveal">
-    <div class="testi-img-item">
-      <img src="assets/landing_testi_1.svg" alt="Client transformation" loading="lazy">
+    <div class="reveal" style="text-align:center;margin-top:40px;">
+      <a href="testimonials.html" class="btn-readall">Read All Here →</a>
     </div>
-    <div class="testi-img-item">
-      <img src="assets/landing_testi_2.svg" alt="Client transformation" loading="lazy">
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="instagram-section" id="instagram">
+    <div class="insta-top reveal">
+      <h2 class="insta-heading">Follow on <em>Instagram</em></h2>
+      <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-handle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+        @embodied_heart
+      </a>
     </div>
-    <div class="testi-img-item">
-      <img src="assets/landing_testi_3.svg" alt="Client transformation" loading="lazy">
+    <div class="insta-cards reveal">
+      <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
+        <img src="assets/client_insta_1.png" alt="How to be feminine with a man" loading="lazy"
+          style="object-fit: contain; background: #fff;">
+        <div class="insta-card-overlay"><span>View Post</span></div>
+      </a>
+      <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
+        <img src="assets/client_insta_2.png" alt="Anxiously Attached Woman" loading="lazy"
+          style="object-fit: contain; background: #f3cfcc;">
+        <div class="insta-card-overlay"><span>View Post</span></div>
+      </a>
+      <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
+        <img src="assets/client_insta_3.png" alt="Are You An Anxious Avoidant" loading="lazy"
+          style="object-fit: cover;">
+        <div class="insta-card-overlay"><span>View Post</span></div>
+      </a>
     </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-img-wrap">
+      <img src="assets/giordana_2.png" alt="Giordana Toccaceli" class="about-img">
+    </div>
+    <div class="about-content">
+      <p class="about-label reveal">The Guide</p>
+      <h2 class="about-h2 reveal">Hi, I'm <em>Giordana</em></h2>
+      <p class="about-body reveal">I'm a World-Renowned Dating, Relationship &amp; Intimacy Expert — and I've helped
+        thousands of women across 6 continents break free from anxious attachment, step into their feminine power, and
+        attract the devoted, provider-quality love they deserve.</p>
+      <p class="about-body reveal">I know what it feels like to do everything right and still feel invisible to the men
+        you want. That's why I built a methodology that goes beyond surface-level dating advice — it rewires you at the
+        identity level.</p>
+      <div class="about-stat-row reveal">
+        <div>
+          <p class="stat-num">10K+</p>
+          <p class="stat-label">Women Transformed</p>
+        </div>
+        <div>
+          <p class="stat-num">6</p>
+          <p class="stat-label">Continents Reached</p>
+        </div>
+        <div>
+          <p class="stat-num">12+</p>
+          <p class="stat-label">Years of Expertise</p>
+        </div>
+      </div>
+      <div class="about-buttons reveal">
+        <a href="#offerings" class="btn-primary" style="flex:1;max-width:280px;">Work With Giordana</a>
+        <a href="#about" class="btn-story">Learn My Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <p class="final-cta-eyebrow reveal">Your Next Step</p>
+    <h2 class="final-cta-h2 reveal">Ready to Step Into the <em>Love You Deserve?</em></h2>
+    <p class="final-cta-sub reveal">Stop waiting. Stop settling. The woman you're becoming is already here — she just
+      needs the right guide.</p>
+    <a href="#offerings" class="btn-dark reveal">Apply to Work With Me</a>
   </div>
 
-  <div class="reveal" style="text-align:center;margin-top:40px;">
-    <a href="testimonials.html" class="btn-readall">Read All Here →</a>
-  </div>
-</section>
+  <!-- FOOTER -->
+  <footer class="site-footer reveal">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo">Giordana Toccaceli</div>
+        <p>World-Renowned Dating, Relationship & Intimacy Expert helping women break free from anxious attachment and
+          attract devoted, provider-quality love.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/embodied_heart" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/groups/TheHighValueWoman/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@giordanatoccaceli" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@giordanatoccaceli" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.5 3.96-1.72 5.48-1.25 1.57-3.13 2.61-5.12 2.92-2.02.32-4.14.07-5.94-.9-1.81-.97-3.21-2.61-3.92-4.51-.73-1.92-.76-4.07-.1-5.99.66-1.93 2.11-3.56 3.92-4.5 1.81-.95 3.92-1.28 5.89-.92v4.06c-1.3-.23-2.66.02-3.69.77-1.04.75-1.69 1.96-1.74 3.25-.04 1.29.54 2.54 1.54 3.33.99.78 2.34 1.05 3.56.71 1.2-.33 2.21-1.19 2.72-2.31.48-1.07.57-2.28.57-3.46V.02z" />
+            </svg>
+          </a>
+        </div>
+      </div>
 
-<!-- INSTAGRAM -->
-<section class="instagram-section" id="instagram">
-  <div class="insta-top reveal">
-    <h2 class="insta-heading">Follow on <em>Instagram</em></h2>
-    <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-handle">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-      @embodied_heart
-    </a>
-  </div>
-  <div class="insta-cards reveal">
-    <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
-      <img src="assets/client_insta_1.png" alt="How to be feminine with a man" loading="lazy" style="object-fit: contain; background: #fff;">
-      <div class="insta-card-overlay"><span>View Post</span></div>
-    </a>
-    <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
-      <img src="assets/client_insta_2.png" alt="Anxiously Attached Woman" loading="lazy" style="object-fit: contain; background: #f3cfcc;">
-      <div class="insta-card-overlay"><span>View Post</span></div>
-    </a>
-    <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
-      <img src="assets/client_insta_3.png" alt="Are You An Anxious Avoidant" loading="lazy" style="object-fit: cover;">
-      <div class="insta-card-overlay"><span>View Post</span></div>
-    </a>
-  </div>
-</section>
+      <div class="footer-col footer-contact">
+        <h3>Get in Touch</h3>
+        <p>Need to contact us?<br>Email: <a href="mailto:admincare@embodywoman.com"
+            class="footer-contact-link">admincare@embodywoman.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>Location</h3>
+        <p>Embodied Feminine Woman Institute, LLC<br>
+          10900 research blvd ste 160c<br>
+          PMB 1058<br>
+          Austin, TX 78759<br>
+          United States</p>
+      </div>
+    </div>
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-img-wrap">
-    <img src="assets/giordana_guide.png" alt="Giordana Toccaceli" class="about-img">
-  </div>
-  <div class="about-content">
-    <p class="about-label reveal">The Guide</p>
-    <h2 class="about-h2 reveal">Hi, I'm <em>Giordana</em></h2>
-    <p class="about-body reveal">I'm a World-Renowned Dating, Relationship &amp; Intimacy Expert — and I've helped thousands of women across 6 continents break free from anxious attachment, step into their feminine power, and attract the devoted, provider-quality love they deserve.</p>
-    <p class="about-body reveal">I know what it feels like to do everything right and still feel invisible to the men you want. That's why I built a methodology that goes beyond surface-level dating advice — it rewires you at the identity level.</p>
-    <div class="about-stat-row reveal">
+    <div class="footer-bottom">
       <div>
-        <p class="stat-num">10K+</p>
-        <p class="stat-label">Women Transformed</p>
+        &copy; 2024 All rights reserved &nbsp;|&nbsp;
+        <span class="footer-bottom-links">
+          <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms and Conditions</a>
+        </span>
       </div>
-      <div>
-        <p class="stat-num">6</p>
-        <p class="stat-label">Continents Reached</p>
-      </div>
-      <div>
-        <p class="stat-num">12+</p>
-        <p class="stat-label">Years of Expertise</p>
+      <div class="footer-disclaimer">
+        Embodied Feminine Woman Institute, LLC is not affiliated by Facebook™ in any way. Facebook™ is a registered
+        trademark Facebook™ Inc.
       </div>
     </div>
-    <div class="about-buttons reveal">
-      <a href="#offerings" class="btn-primary" style="flex:1;max-width:280px;">Work With Giordana</a>
-      <a href="#about" class="btn-story">Learn My Story</a>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<!-- FINAL CTA -->
-<div class="final-cta">
-  <p class="final-cta-eyebrow reveal">Your Next Step</p>
-  <h2 class="final-cta-h2 reveal">Ready to Step Into the <em>Love You Deserve?</em></h2>
-  <p class="final-cta-sub reveal">Stop waiting. Stop settling. The woman you're becoming is already here — she just needs the right guide.</p>
-  <a href="#offerings" class="btn-dark reveal">Apply to Work With Me</a>
-</div>
-
-<!-- FOOTER -->
-<footer class="site-footer reveal">
-  <div class="footer-inner">
-    <div class="footer-col">
-      <div class="footer-logo">Giordana Toccaceli</div>
-      <p>World-Renowned Dating, Relationship & Intimacy Expert helping women break free from anxious attachment and attract devoted, provider-quality love.</p>
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/embodied_heart" target="_blank" aria-label="Instagram">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/groups/TheHighValueWoman/" target="_blank" aria-label="Facebook">
-          <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@giordanatoccaceli" target="_blank" aria-label="YouTube">
-          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@giordanatoccaceli" target="_blank" aria-label="TikTok">
-          <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.5 3.96-1.72 5.48-1.25 1.57-3.13 2.61-5.12 2.92-2.02.32-4.14.07-5.94-.9-1.81-.97-3.21-2.61-3.92-4.51-.73-1.92-.76-4.07-.1-5.99.66-1.93 2.11-3.56 3.92-4.5 1.81-.95 3.92-1.28 5.89-.92v4.06c-1.3-.23-2.66.02-3.69.77-1.04.75-1.69 1.96-1.74 3.25-.04 1.29.54 2.54 1.54 3.33.99.78 2.34 1.05 3.56.71 1.2-.33 2.21-1.19 2.72-2.31.48-1.07.57-2.28.57-3.46V.02z"/></svg>
-        </a>
-      </div>
-    </div>
-    
-    <div class="footer-col footer-contact">
-      <h3>Get in Touch</h3>
-      <p>Need to contact us?<br>Email: <a href="mailto:admincare@embodywoman.com" class="footer-contact-link">admincare@embodywoman.com</a></p>
-    </div>
-    <div class="footer-col">
-      <h3>Location</h3>
-      <p>Embodied Feminine Woman Institute, LLC<br>
-      10900 research blvd ste 160c<br>
-      PMB 1058<br>
-      Austin, TX 78759<br>
-      United States</p>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div>
-      &copy; 2024 All rights reserved &nbsp;|&nbsp; 
-      <span class="footer-bottom-links">
-        <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms and Conditions</a>
-      </span>
-    </div>
-    <div class="footer-disclaimer">
-      Embodied Feminine Woman Institute, LLC is not affiliated by Facebook™ in any way. Facebook™ is a registered trademark Facebook™ Inc.
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Intersection Observer for scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
-</script>
+  <script>
+    // Intersection Observer for scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
 </body>
+
 </html>
