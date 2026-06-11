@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giordana Toccaceli — Promotions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-surface: #121212;
+      --cream: #ebdcc4;
+      --blush: #e2b4b4;
+      --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #d4af37 100%);
+      --white: #ffffff;
+      --white70: rgba(255, 255, 255, 0.7);
+      --white40: rgba(255, 255, 255, 0.4);
+      --white10: rgba(255, 255, 255, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.02);
+      --glass-border: rgba(255, 255, 255, 0.05);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── PREMIUM NOISE & GLOW ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(226, 180, 180, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .nav-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .nav-link {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white40);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-link:hover { color: var(--cream); }
+
+    /* ─── TYPOGRAPHY EXCELLENCE ─── */
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .gold-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    /* ─── LAYOUT BLOCKS ─── */
+    .section-container {
+      padding: 120px 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .inner-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      position: relative;
+    }
+
+    /* ─── SECTION 1: SPLIT HERO ─── */
+    .sec-hero {
+      padding-top: 180px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .sec-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 6vw, 84px);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 30px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .sec-hero p {
+      font-size: 18px;
+      color: var(--white70);
+      max-width: 600px;
+      margin: 0 0 50px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    
+    .hero-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 420px;
+      margin: 0 0 40px;
+      width: 100%;
+    }
+    .hero-form input {
+      padding: 18px 24px;
+      border: 1px solid var(--white10);
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: all 0.4s ease;
+    }
+    .hero-form input:focus {
+      outline: none;
+      border-color: var(--blush);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 20px rgba(226, 180, 180, 0.1);
+    }
+    
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: var(--gold-gradient);
+      border-radius: 14px;
+      z-index: -1;
+      opacity: 0.3;
+      filter: blur(15px);
+    }
+    .hero-image {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--white10);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+      display: block;
+    }
+
+    /* ─── EDITORIAL TWO COLUMN SECTIONS ─── */
+    .editorial-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0; /* Gap is managed by overlapping */
+      margin: 80px 0;
+    }
+    .editorial-block.reverse {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    .ed-img-col {
+      position: relative;
+      z-index: 1;
+    }
+    .ed-img-col img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-block:hover .ed-img-col img {
+      transform: scale(1.02);
+    }
+
+    .ed-text-col {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      padding: 80px 60px;
+      border-radius: 24px;
+      z-index: 2;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    
+    /* Overlap logic */
+    .editorial-block .ed-text-col {
+      margin-left: -80px;
+    }
+    .editorial-block.reverse .ed-img-col {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .editorial-block.reverse .ed-text-col {
+      grid-column: 1;
+      grid-row: 1;
+      margin-left: 0;
+      margin-right: -80px;
+    }
+
+    .ed-text-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 30px;
+      line-height: 1.1;
+    }
+    .ed-text-col p {
+      font-size: 16px;
+      color: var(--white70);
+      margin-bottom: 40px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ─── 3D STACK COLLAGE SLIDER ─── */
+    .smooth-slider {
+      position: relative;
+      height: 600px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .collage-card {
+      position: absolute;
+      width: 65%;
+      border-radius: 16px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      border: 1px solid var(--white10);
+      object-fit: cover;
+    }
+    .slide1 { animation: slidePos1 12s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+    .slide2 { animation: slidePos2 12s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+    .slide3 { animation: slidePos3 12s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+
+    @keyframes slidePos1 {
+      0%, 25% { transform: translateX(0) scale(1.05) rotate(0deg) translateZ(50px); opacity: 1; }
+      33%, 58% { transform: translateX(-35%) scale(0.85) rotate(-12deg) translateZ(-50px); opacity: 0.6; }
+      66%, 92% { transform: translateX(35%) scale(0.85) rotate(12deg) translateZ(-100px); opacity: 0.6; }
+      100% { transform: translateX(0) scale(1.05) rotate(0deg) translateZ(50px); opacity: 1; }
+    }
+    @keyframes slidePos2 {
+      0%, 25% { transform: translateX(35%) scale(0.85) rotate(12deg) translateZ(-100px); opacity: 0.6; }
+      33%, 58% { transform: translateX(0) scale(1.05) rotate(0deg) translateZ(50px); opacity: 1; }
+      66%, 92% { transform: translateX(-35%) scale(0.85) rotate(-12deg) translateZ(-50px); opacity: 0.6; }
+      100% { transform: translateX(35%) scale(0.85) rotate(12deg) translateZ(-100px); opacity: 0.6; }
+    }
+    @keyframes slidePos3 {
+      0%, 25% { transform: translateX(-35%) scale(0.85) rotate(-12deg) translateZ(-50px); opacity: 0.6; }
+      33%, 58% { transform: translateX(35%) scale(0.85) rotate(12deg) translateZ(-100px); opacity: 0.6; }
+      66%, 92% { transform: translateX(0) scale(1.05) rotate(0deg) translateZ(50px); opacity: 1; }
+      100% { transform: translateX(-35%) scale(0.85) rotate(-12deg) translateZ(-50px); opacity: 0.6; }
+    }
+
+    /* ─── TOP BILLBOARD ─── */
+    .billboard-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      width: 100%;
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 0 4vw;
+    }
+    .billboard-img-col {
+      position: relative;
+      display: flex;
+      height: 85vh;
+      min-height: 700px;
+    }
+    .billboard-img-col::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      pointer-events: none;
+      background: 
+        linear-gradient(to right, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%),
+        linear-gradient(to bottom, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%);
+    }
+    .billboard-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .billboard-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(60px, 8vw, 110px);
+      line-height: 0.95;
+      color: #cd121f; /* Premium Deep Red like old site */
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+    .billboard-subtitle {
+      font-size: clamp(30px, 5vw, 60px);
+      color: var(--white);
+      display: block;
+      margin-top: 5px;
+    }
+    .billboard-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-top: 24px;
+      font-weight: 700;
+    }
+
+    /* ─── PREMIUM BUTTONS ─── */
+    .btn-premium {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      color: var(--bg);
+      padding: 18px 40px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 30px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-premium:hover {
+      background: transparent;
+      color: var(--cream);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(235, 220, 196, 0.1);
+    }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: #050505;
+      padding: 100px 60px 40px;
+      border-top: 1px solid var(--white10);
+      position: relative;
+      z-index: 10;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 80px;
+      margin-bottom: 80px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .footer-inner p { color: var(--white40); font-size: 14px; line-height: 1.8; margin-bottom: 24px; font-weight: 300;}
+    .footer-col h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 30px;
+    }
+    .footer-contact-link { color: var(--cream); text-decoration: none; transition: opacity 0.3s;}
+    .footer-contact-link:hover { opacity: 0.7; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid var(--white10);
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--white40);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 992px) {
+      .editorial-block, .editorial-block.reverse {
+        grid-template-columns: 1fr;
+      }
+      .editorial-block .ed-text-col, .editorial-block.reverse .ed-text-col {
+        margin: -60px 20px 0 20px;
+        padding: 50px 30px;
+      }
+      .ed-img-col img {
+        height: 400px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-split { grid-template-columns: 1fr; text-align: center; }
+      .billboard-split { grid-template-columns: 1fr; text-align: center; }
+      .billboard-image { -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%); height: 400px; }
+      .sec-hero p { margin: 0 auto 50px; }
+      .hero-form { margin: 0 auto 40px; }
+      nav { padding: 20px; }
+      .nav-links { display: none; }
+      .sec-hero h1 { font-size: 42px; }
+      .ed-text-col h3 { font-size: 36px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+      .section-container { padding: 80px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="variant1.html" class="nav-name">Giordana Toccaceli</a>
+    <div class="nav-links">
+      <a href="variant1.html" class="nav-link">Home</a>
+      <a href="variant1.html#about" class="nav-link">About</a>
+      <a href="variant1.html#testimonials" class="nav-link">Results</a>
+      <a href="variant1.html#shop-promo" class="nav-link">Shop</a>
+    </div>
+  </nav>
+
+  <!-- SECTION 0: TOP BILLBOARD -->
+  <div class="section-container sec-billboard" style="padding-top: 120px; padding-bottom: 20px;">
+    <div class="inner-wrapper billboard-split">
+      <div class="billboard-img-col">
+        <img src="assets/giordana_2.png" alt="Giordana Toccaceli" class="billboard-image">
+      </div>
+      <div class="billboard-text-col">
+        <h1 class="billboard-title">FUTURE<br>FAKED<br><span class="billboard-subtitle">NO MORE</span></h1>
+        <p class="billboard-desc">TRANSFORMATION WORKSHOP WITH GIO</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: SPLIT HERO -->
+  <div class="section-container sec-hero" style="padding-top: 40px; min-height: auto;">
+    <div class="inner-wrapper hero-split">
+      <div class="hero-text-col">
+        <span class="eyebrow">Free Online Workshop</span>
+        <h1>Future Faked <i class="gold-text">No More</i></h1>
+        <p>The exact games men play when they never intended to stay and how to break the pattern that attracts them in.</p>
+        
+        <form class="hero-form" onsubmit="event.preventDefault();">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email Address" required>
+          <button type="submit" class="btn-premium" style="margin-top: 10px;">Register Now</button>
+        </form>
+      </div>
+      <div class="hero-img-col">
+        <div class="hero-image-wrapper">
+          <img src="assets/promo_asset_1.webp" alt="Future Faked No More" class="hero-image" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: EDITORIAL OVERLAP -->
+  <div class="section-container">
+    <div class="inner-wrapper">
+      <div class="editorial-block">
+        <div class="ed-img-col smooth-slider">
+          <img src="assets/promo_asset_2.webp" alt="Routine 1" class="collage-card slide1" loading="lazy">
+          <img src="assets/promo_asset_3.webp" alt="Routine 2" class="collage-card slide2" loading="lazy">
+          <img src="assets/promo_asset_4.webp" alt="Routine 3" class="collage-card slide3" loading="lazy">
+        </div>
+        <div class="ed-text-col">
+          <span class="eyebrow">Free Guide</span>
+          <h3>Girl Boss Morning <i class="gold-text">Routine</i></h3>
+          <p>Life changing habits to start your day better, being more productive and set yourself up for success. Learn the rituals that elevate high-value women.</p>
+          <a href="#" class="btn-premium">Download Free Guide</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: EDITORIAL OVERLAP REVERSE -->
+  <div class="section-container">
+    <div class="inner-wrapper">
+      <div class="editorial-block reverse">
+        <div class="ed-img-col">
+          <img src="assets/promo_asset_16.webp" alt="No More Unavailable Men" loading="lazy">
+        </div>
+        <div class="ed-text-col">
+          <span class="eyebrow">Deep Dive Program</span>
+          <h3>No More <i class="gold-text">Unavailable</i> Men</h3>
+          <p>If you keep ending up with "almost relationships" this is why. Spot the men that come on strong in the beginning... but never actually intend to commit.</p>
+          <a href="#" class="btn-premium">Get Access Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: EDITORIAL OVERLAP -->
+  <div class="section-container">
+    <div class="inner-wrapper">
+      <div class="editorial-block">
+        <div class="ed-img-col">
+          <img src="assets/promo_asset_8.webp" alt="Social Media Templates" loading="lazy">
+        </div>
+        <div class="ed-text-col">
+          <span class="eyebrow">Templates & Training</span>
+          <h3>Social Media <i class="gold-text">Branding</i></h3>
+          <p>A step by step guide to level up your brand on social media. Get engaging, high converting social media templates for FREE!</p>
+          <a href="#" class="btn-premium">Download Templates</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: EDITORIAL OVERLAP REVERSE -->
+  <div class="section-container">
+    <div class="inner-wrapper" style="margin-bottom: 60px;">
+      <div class="editorial-block reverse">
+        <div class="ed-img-col">
+          <img src="assets/promo_asset_23.webp" alt="Client Welcome Kit" loading="lazy">
+        </div>
+        <div class="ed-text-col">
+          <span class="eyebrow">Business Resource</span>
+          <h3>Client <i class="gold-text">Welcome</i> Kit</h3>
+          <p>Start your client relationships off right with this beautifully designed, free welcome template crafted for premium service providers.</p>
+          <a href="#" class="btn-premium">Download Template</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo">Giordana Toccaceli</div>
+        <p>World-Renowned Dating, Relationship & Intimacy Expert helping women break free from anxious attachment and attract devoted, provider-quality love.</p>
+      </div>
+      <div class="footer-col footer-contact">
+        <h3>Get in Touch</h3>
+        <p>Email: <br><a href="mailto:admincare@embodywoman.com" class="footer-contact-link">admincare@embodywoman.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>Location</h3>
+        <p>Embodied Feminine Woman Institute, LLC<br>10900 research blvd ste 160c<br>Austin, TX 78759</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2024 All rights reserved</div>
+      <div>Privacy Policy | Terms and Conditions</div>
+    </div>
+  </footer>
+
+</body>
+</html>
