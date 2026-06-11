@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* ─── PREMIUM NOISE & GLOW ─── */
     body::before {
       content: '';
       position: fixed;
@@ -103,7 +102,7 @@
     }
     .nav-link:hover { color: var(--cream); }
 
-    /* ─── TYPOGRAPHY EXCELLENCE ─── */
+    /* ─── TYPOGRAPHY ─── */
     .eyebrow {
       font-family: 'Inter', sans-serif;
       font-size: 11px;
@@ -123,7 +122,7 @@
 
     /* ─── LAYOUT BLOCKS ─── */
     .section-container {
-      padding: 120px 20px;
+      padding: 40px 20px;
       display: flex;
       justify-content: center;
       position: relative;
@@ -137,8 +136,6 @@
 
     /* ─── SECTION 1: SPLIT HERO ─── */
     .sec-hero {
-      padding-top: 180px;
-      min-height: 100vh;
       display: flex;
       align-items: center;
     }
@@ -165,7 +162,7 @@
       line-height: 1.8;
       font-weight: 300;
     }
-    
+
     .hero-form {
       display: flex;
       flex-direction: column;
@@ -191,7 +188,7 @@
       background: rgba(255, 255, 255, 0.05);
       box-shadow: 0 0 20px rgba(226, 180, 180, 0.1);
     }
-    
+
     .hero-image-wrapper {
       position: relative;
       width: 100%;
@@ -221,13 +218,13 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 0; /* Gap is managed by overlapping */
-      margin: 80px 0;
+      gap: 0;
+      margin: 20px 0;
     }
     .editorial-block.reverse {
       grid-template-columns: 1fr 1fr;
     }
-    
+
     .ed-img-col {
       position: relative;
       z-index: 1;
@@ -255,8 +252,7 @@
       position: relative;
       box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     }
-    
-    /* Overlap logic */
+
     .editorial-block .ed-text-col {
       margin-left: -80px;
     }
@@ -351,7 +347,7 @@
       position: absolute;
       inset: -2px;
       pointer-events: none;
-      background: 
+      background:
         linear-gradient(to right, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%),
         linear-gradient(to bottom, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%);
     }
@@ -366,7 +362,7 @@
       font-weight: 900;
       font-size: clamp(60px, 8vw, 110px);
       line-height: 0.95;
-      color: #cd121f; /* Premium Deep Red like old site */
+      color: #cd121f;
       text-transform: uppercase;
       letter-spacing: -0.04em;
       margin-bottom: 10px;
@@ -486,7 +482,7 @@
       .ed-text-col h3 { font-size: 36px; }
       .footer-inner { grid-template-columns: 1fr; gap: 40px; }
       .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
-      .section-container { padding: 80px 20px; }
+      .section-container { padding: 30px 20px; }
     }
   </style>
 </head>
@@ -506,7 +502,7 @@
   </nav>
 
   <!-- SECTION 0: TOP BILLBOARD -->
-  <div class="section-container sec-billboard" style="padding-top: 120px; padding-bottom: 20px;">
+  <div class="section-container sec-billboard" style="padding-top: 120px; padding-bottom: 0;">
     <div class="inner-wrapper billboard-split">
       <div class="billboard-img-col">
         <img src="assets/giordana_2.png" alt="Giordana Toccaceli" class="billboard-image">
@@ -519,13 +515,13 @@
   </div>
 
   <!-- SECTION 1: SPLIT HERO -->
-  <div class="section-container sec-hero" style="padding-top: 40px; min-height: auto;">
+  <div class="section-container sec-hero" style="padding-top: 20px;">
     <div class="inner-wrapper hero-split">
       <div class="hero-text-col">
         <span class="eyebrow">Free Online Workshop</span>
         <h1>Future Faked <i class="gold-text">No More</i></h1>
         <p>The exact games men play when they never intended to stay and how to break the pattern that attracts them in.</p>
-        
+
         <form class="hero-form" onsubmit="event.preventDefault();">
           <input type="text" placeholder="Full Name" required>
           <input type="email" placeholder="Email Address" required>
@@ -595,7 +591,7 @@
 
   <!-- SECTION 5: EDITORIAL OVERLAP REVERSE -->
   <div class="section-container">
-    <div class="inner-wrapper" style="margin-bottom: 60px;">
+    <div class="inner-wrapper">
       <div class="editorial-block reverse">
         <div class="ed-img-col">
           <img src="assets/promo_asset_23.webp" alt="Client Welcome Kit" loading="lazy">
