@@ -1068,6 +1068,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 0;
       padding: 0;
+      scroll-margin-top: 0px;
     }
 
     .about-img-wrap {
@@ -1754,6 +1755,18 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(el => observer.observe(el));
+
+    // Precise scroll for "Learn My Story" hero button
+    document.querySelectorAll('a[href="#about"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) {
+          const top = aboutSection.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    });
   </script>
 </body>
 
