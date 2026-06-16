@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All Products — Giordana Toccaceli</title>
+<meta name="description" content="Instant-access programs, masterclasses, and resources to heal attachment, master communication, and attract devoted love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #181818;
+    --bg2: #111111;
+    --cream: #ebdcc4;
+    --blush: #fabdbd;
+    --white: #ffffff;
+    --white70: rgba(255,255,255,0.7);
+    --white40: rgba(255,255,255,0.4);
+    --white10: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 28px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(24,24,24,0.95) 0%, transparent 100%);
+  }
+  .nav-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-links { display: flex; align-items: center; gap: 40px; }
+  .nav-link {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--white40); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--cream); }
+  .nav-link.active { color: var(--cream); }
+  .nav-cta {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--bg); background: var(--cream);
+    padding: 12px 28px; border: none; cursor: pointer;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ─── NEW SHOP HEADER ─── */
+  .shop-header {
+    padding: 160px 24px 60px;
+    text-align: center;
+    background: var(--bg);
+  }
+  .shop-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 8vw, 120px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .shop-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .shop-h2 em {
+    font-style: italic;
+    color: var(--blush);
+  }
+  .shop-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  /* ─── STATS BAR ─── */
+  .shop-stats-wrap {
+    max-width: 1700px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+  }
+  .shop-stats-bar {
+    border: 1px solid rgba(250, 189, 189, 0.3);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+    background: rgba(255, 255, 255, 0.01);
+  }
+  .shop-stat-col {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    justify-content: center;
+  }
+  .shop-stat-icon {
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(250, 189, 189, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(250, 189, 189, 0.8);
+  }
+  .shop-stat-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .shop-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .shop-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--blush);
+    line-height: 1;
+  }
+  .shop-stat-desc {
+    font-size: 11px;
+    color: var(--white70);
+    line-height: 1.4;
+  }
+  .shop-stat-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(250, 189, 189, 0.2);
+  }
+
+  /* ─── LAYOUT STRUCTURE ─── */
+  .shop-layout-container {
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  .shop-main {
+    display: block;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .shop-sidebar {
+    position: sticky;
+    top: 100px;
+    background: rgba(17, 17, 17, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 24px;
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+  }
+
+  /* Custom Scrollbar for Sidebar */
+  .shop-sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .shop-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .shop-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+  }
+  .shop-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(250, 189, 189, 0.4);
+  }
+  .sidebar-header {
+    margin-bottom: 28px;
+  }
+  .sidebar-brand {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .sidebar-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  /* Search */
+  .sb-search-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 16px;
+    margin-bottom: 28px;
+    transition: border-color 0.3s;
+  }
+  .sb-search-wrap:focus-within {
+    border-color: var(--blush);
+  }
+  .sb-search-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+  }
+  .sb-search-input::placeholder {
+    color: var(--white40);
+  }
+  .sb-search-icon {
+    color: var(--blush);
+    flex-shrink: 0;
+  }
+  .sb-search-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Section titles */
+  .sb-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 18px;
+  }
+  .sb-section {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .sb-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* Category list */
+  .sb-category-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sb-category-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .sb-category-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .sb-category-item.active {
+    background: rgba(250, 189, 189, 0.08);
+  }
+  .sb-category-item.active .sb-cat-name {
+    color: var(--blush);
+  }
+  .sb-category-item.active .sb-cat-count {
+    color: var(--blush);
+  }
+  .sb-cat-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--white40);
+    flex-shrink: 0;
+  }
+  .sb-category-item.active .sb-cat-icon {
+    color: var(--blush);
+  }
+  .sb-cat-name {
+    font-size: 13px;
+    color: var(--white70);
+    flex: 1;
+    transition: color 0.2s;
+  }
+  .sb-cat-count {
+    font-size: 12px;
+    color: var(--white40);
+    transition: color 0.2s;
+  }
+
+  /* Price range radio */
+  .sb-price-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sb-price-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .sb-price-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .sb-price-radio {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--white40);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+  .sb-price-item.active .sb-price-radio {
+    border-color: var(--blush);
+  }
+  .sb-price-item.active .sb-price-radio::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blush);
+  }
+  .sb-price-name {
+    font-size: 13px;
+    color: var(--white70);
+    flex: 1;
+  }
+  .sb-price-count {
+    font-size: 12px;
+    color: var(--white40);
+  }
+
+  /* Active filters */
+  .sb-active-filters {
+    display: none;
+  }
+  .sb-active-filters.visible {
+    display: block;
+  }
+  .sb-filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .sb-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(250, 189, 189, 0.08);
+    border: 1px solid rgba(250, 189, 189, 0.25);
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: var(--cream);
+  }
+  .sb-filter-tag-close {
+    cursor: pointer;
+    color: var(--blush);
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.2s;
+    line-height: 1;
+  }
+  .sb-filter-tag-close:hover {
+    color: var(--white);
+  }
+  .sb-clear-all {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: var(--cream);
+    padding: 10px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s;
+  }
+  .sb-clear-all:hover {
+    background: var(--cream);
+    color: var(--bg);
+    border-color: var(--cream);
+  }
+
+  /* Mobile sidebar overlay */
+  .sidebar-overlay {
+    display: none;
+  }
+  .mobile-filter-btn {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    .shop-stats-bar {
+      flex-direction: column;
+      gap: 24px;
+      padding: 30px;
+    }
+    .shop-stat-divider {
+      width: 100%;
+      height: 1px;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .shop-layout-container {
+      grid-template-columns: 1fr;
+      padding: 0 24px 80px;
+    }
+    .shop-sidebar {
+      position: fixed;
+      top: 0;
+      left: -340px;
+      width: 320px;
+      height: 100vh;
+      z-index: 1000;
+      border-radius: 0;
+      max-height: 100vh;
+      box-shadow: 10px 0 40px rgba(0,0,0,0.6);
+      transition: left 0.3s ease;
+    }
+    .shop-sidebar.active {
+      left: 0;
+    }
+    .mobile-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: var(--white);
+      padding: 12px 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .sidebar-overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .sidebar-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    transition: opacity 0.3s ease;
+  }
+  
+  /* ─── PRODUCT CARD ─── */
+  .product-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .product-card:hover {
+    border-color: rgba(250, 189, 189, 0.4);
+    transform: translateY(-5px);
+  }
+  .product-card-image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 24px;
+    cursor: pointer;
+  }
+  .product-card-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .product-card-image {
+    transform: scale(1.04);
+  }
+  .product-card-content {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .product-card-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white70);
+    margin-bottom: 8px;
+  }
+  .product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .product-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .product-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--white70);
+    margin-bottom: 32px;
+  }
+  .product-benefits {
+    list-style: none;
+    margin-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+  }
+  .product-benefits li {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white70);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .product-benefits li svg {
+    width: 14px;
+    height: 14px;
+    color: var(--cream);
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--cream);
+  }
+  .btn-buy {
+    background: #f1cfce;
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-buy:hover {
+    opacity: 0.9;
+  }
+  .btn-quick:hover {
+    border-color: var(--cream);
+    color: var(--cream);
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    border: 1px dashed var(--white10);
+    grid-column: span 3;
+    display: none;
+  }
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .empty-state p {
+    font-size: 14px;
+    color: var(--white70);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ─── QUICK VIEW MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 24px;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-content {
+    background: var(--bg);
+    border: 1px solid var(--cream);
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+  }
+  .modal-close:hover {
+    color: var(--blush);
+  }
+  .modal-visual {
+    background: rgba(255,255,255,0.01);
+    border-right: 1px solid var(--white10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    position: relative;
+  }
+  .modal-img {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.5));
+  }
+  .modal-info {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 16px;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .modal-rating {
+    margin-bottom: 24px;
+  }
+  .modal-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--white70);
+    margin-bottom: 24px;
+  }
+  .modal-benefits-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .modal-benefits {
+    list-style: none;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modal-benefits li {
+    font-size: 13px;
+    color: var(--white70);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-benefits li::before {
+    content: '✓';
+    color: var(--blush);
+    font-weight: bold;
+    font-size: 12px;
+  }
+  .modal-price-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--white10);
+  }
+  .modal-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blush);
+  }
+  .modal-cta-btn {
+    text-decoration: none;
+    background: var(--cream);
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 32px;
+    display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .modal-cta-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--bg2); padding: 120px 60px; text-align: center;
+    border-top: 1px solid var(--white10); position: relative;
+  }
+  .final-cta-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--cream); margin-bottom: 24px;
+  }
+  .final-cta-h2 {
+    font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700; line-height: 1.15; color: var(--blush);
+    margin-bottom: 28px; max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .final-cta-h2 em { font-style: italic; color: var(--cream); font-weight: 400; }
+  .final-cta-sub {
+    font-size: 16px; line-height: 1.8; color: var(--white70);
+    max-width: 600px; margin: 0 auto 48px;
+  }
+  .btn-dark {
+    display: inline-block; text-decoration: none;
+    background: var(--cream); color: #000;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 22px 48px; border: none; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-dark:hover { opacity: 0.9; }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: #060606;
+    padding: 100px 5% 40px;
+    color: #a0a0a0;
+    font-size: 14px;
+    line-height: 1.8;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  @media (min-width: 768px) {
+    .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+  }
+  .footer-col h3 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .footer-logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .footer-col p {
+    margin-bottom: 16px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: #fff;
+    transition: all 0.4s ease;
+  }
+  .footer-socials a:hover {
+    background: var(--blush);
+    border-color: var(--blush);
+    transform: translateY(-3px);
+  }
+  .footer-socials svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .footer-contact-link {
+    color: var(--blush);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .footer-contact-link:hover { color: #fff; }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+  }
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+  .footer-bottom-links a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-bottom-links a:hover { color: #fff; }
+  .footer-disclaimer {
+    font-size: 11px;
+    color: #444;
+    line-height: 1.5;
+    max-width: 600px;
+  }
+
+  /* ─── RESPONSIVE STYLING ─── */
+  @media (max-width: 1200px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 20px; }
+    .nav-link { font-size: 10px; }
+    
+    .page-header { padding: 120px 20px 30px; }
+    
+    .shop-layout-container {
+      grid-template-columns: 1fr;
+      padding: 10px 24px 80px;
+      gap: 24px;
+    }
+    
+    /* Collapsible Mobile Sidebar */
+    .shop-sidebar {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      height: 100vh;
+      z-index: 1000;
+      background: #181818;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+      transition: left 0.3s ease;
+      overflow-y: auto;
+      top: 0;
+    }
+    .shop-sidebar.active {
+      left: 0;
+    }
+    .mobile-filter-btn {
+      display: inline-flex;
+    }
+    .sort-selector-wrap label {
+      display: none;
+    }
+    
+    /* Overlay background when mobile menu is open */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .sidebar-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .modal-content {
+      grid-template-columns: 1fr;
+      max-height: 85vh;
+    }
+    .modal-visual {
+      border-right: none;
+      border-bottom: 1px solid var(--white10);
+      padding: 30px;
+    }
+    .modal-info {
+      padding: 30px;
+    }
+    .final-cta { padding: 80px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .shop-toolbar { flex-direction: column; align-items: stretch; gap: 16px; }
+    .sort-selector-wrap select { width: 100%; }
+    .results-count { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="variant1.html" class="nav-name">Giordana Toccaceli</a>
+  <div class="nav-links">
+    <a href="variant1.html" class="nav-link">Home</a>
+    <a href="testimonials.html" class="nav-link">Results</a>
+    <a href="shop-all-products.html" class="nav-link active">Shop</a>
+    <a href="variant1.html#offerings" class="nav-cta">Work With Me</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="shop-header">
+  <h1 class="shop-h1">SHOP</h1>
+  <h2 class="shop-h2">Proven tools to <em>heal, soften &amp; attract</em> devoted love.</h2>
+  <p class="shop-subtitle">INSTANT ACCESS. LIFETIME ACCESS. RESULTS THAT LAST.</p>
+</div>
+
+<!-- STATS BAR -->
+<div class="shop-stats-wrap">
+  <div class="shop-stats-bar">
+    <div class="shop-stat-col">
+      <div class="shop-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="shop-stat-content">
+        <div class="shop-stat-num">19,000</div>
+        <div class="shop-stat-desc">graduates</div>
+      </div>
+    </div>
+    <div class="shop-stat-divider"></div>
+    <div class="shop-stat-col">
+      <div class="shop-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v2m4.24-1.76l-1.41 1.41M18 10h2M16.24 16.24l1.41 1.41M12 18v2m-4.24-1.76l-1.41 1.41M6 10H4M7.76 5.76L6.35 4.35M12 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      </div>
+      <div class="shop-stat-content">
+        <div class="shop-stat-num">1000's</div>
+        <div class="shop-stat-desc">of women with improved<br>attachment patterns</div>
+      </div>
+    </div>
+    <div class="shop-stat-divider"></div>
+    <div class="shop-stat-col">
+      <div class="shop-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 14v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="shop-stat-content">
+        <div class="shop-stat-num">2,000+</div>
+        <div class="shop-stat-desc">testimonials</div>
+      </div>
+    </div>
+    <div class="shop-stat-divider"></div>
+    <div class="shop-stat-col">
+      <div class="shop-stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>
+      </div>
+      <div class="shop-stat-content">
+        <div class="shop-stat-num">430+</div>
+        <div class="shop-stat-desc">marriages<br>turned around</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+<!-- SHOP CATALOG LAYOUT -->
+<div class="shop-layout-container">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="shop-sidebar" id="shop-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">Giordana Toccaceli</div>
+      <div class="sidebar-label">Search Catalog</div>
+    </div>
+
+    <!-- Search -->
+    <div class="sb-search-wrap">
+      <input type="text" id="sb-search" class="sb-search-input" placeholder="What are you looking for?" oninput="handleSidebarFilter()">
+      <span class="sb-search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </span>
+    </div>
+
+    <!-- Categories -->
+    <div class="sb-section">
+      <div class="sb-section-title">Categories</div>
+      <ul class="sb-category-list" id="sb-category-list">
+        <li class="sb-category-item" data-cat="feminine-energy" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.09 3.26L16.36 6l-2.54 2.18.64 3.32L12 9.77 9.54 11.5l.64-3.32L7.64 6l3.27-.74L12 2z"/></svg>
+          <span class="sb-cat-name">Feminine Energy</span>
+          <span class="sb-cat-count" data-count="feminine-energy">(12)</span>
+        </li>
+        <li class="sb-category-item" data-cat="wife-energy" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="sb-cat-name">Wife Energy</span>
+          <span class="sb-cat-count" data-count="wife-energy">(8)</span>
+        </li>
+        <li class="sb-category-item" data-cat="healing" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>
+          <span class="sb-cat-name">Healing Attachment Patterns</span>
+          <span class="sb-cat-count" data-count="healing">(10)</span>
+        </li>
+        <li class="sb-category-item" data-cat="communication" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="sb-cat-name">Feminine Communication</span>
+          <span class="sb-cat-count" data-count="communication">(8)</span>
+        </li>
+        <li class="sb-category-item" data-cat="dating" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="sb-cat-name">Nailing Dates & Relationships</span>
+          <span class="sb-cat-count" data-count="dating">(9)</span>
+        </li>
+        <li class="sb-category-item" data-cat="find-men" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="sb-cat-name">Where to Find Men</span>
+          <span class="sb-cat-count" data-count="find-men">(7)</span>
+        </li>
+        <li class="sb-category-item" data-cat="self-healing" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="sb-cat-name">Inner Work & Self Healing</span>
+          <span class="sb-cat-count" data-count="self-healing">(11)</span>
+        </li>
+        <li class="sb-category-item" data-cat="spiritual" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="sb-cat-name">Spiritual Teaching</span>
+          <span class="sb-cat-count" data-count="spiritual">(10)</span>
+        </li>
+        <li class="sb-category-item" data-cat="ai-tools" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l1.09 3.26L16.36 6l-2.54 2.18.64 3.32L12 9.77 9.54 11.5l.64-3.32L7.64 6l3.27-.74L12 2z"/><path d="M5 19l2-2m10 2l-2-2"/></svg>
+          <span class="sb-cat-name">AI Tools</span>
+          <span class="sb-cat-count" data-count="ai-tools">(6)</span>
+        </li>
+        <li class="sb-category-item" data-cat="programs" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="sb-cat-name">Programs & Courses</span>
+          <span class="sb-cat-count" data-count="programs">(6)</span>
+        </li>
+        <li class="sb-category-item" data-cat="guides" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="sb-cat-name">E-Books & Scripts</span>
+          <span class="sb-cat-count" data-count="guides">(6)</span>
+        </li>
+        <li class="sb-category-item" data-cat="meditations" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="sb-cat-name">Meditations & Journals</span>
+          <span class="sb-cat-count" data-count="meditations">(8)</span>
+        </li>
+        <li class="sb-category-item" data-cat="workbooks" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="sb-cat-name">Guides & Workbooks</span>
+          <span class="sb-cat-count" data-count="workbooks">(6)</span>
+        </li>
+        <li class="sb-category-item" data-cat="bundles" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span class="sb-cat-name">Bundle Offers</span>
+          <span class="sb-cat-count" data-count="bundles">(5)</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Price Range -->
+    <div class="sb-section">
+      <div class="sb-section-title">Price Range</div>
+      <ul class="sb-price-list" id="sb-price-list">
+        <li class="sb-price-item" data-price="under10" onclick="selectPrice(this)">
+          <div class="sb-price-radio"></div>
+          <span class="sb-price-name">Under $10</span>
+          <span class="sb-price-count">(18)</span>
+        </li>
+        <li class="sb-price-item" data-price="under100" onclick="selectPrice(this)">
+          <div class="sb-price-radio"></div>
+          <span class="sb-price-name">Under $100</span>
+          <span class="sb-price-count">(25)</span>
+        </li>
+        <li class="sb-price-item" data-price="under300" onclick="selectPrice(this)">
+          <div class="sb-price-radio"></div>
+          <span class="sb-price-name">Under $300</span>
+          <span class="sb-price-count">(19)</span>
+        </li>
+        <li class="sb-price-item" data-price="under1000" onclick="selectPrice(this)">
+          <div class="sb-price-radio"></div>
+          <span class="sb-price-name">Under $1000</span>
+          <span class="sb-price-count">(13)</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Active Filters -->
+    <div class="sb-section sb-active-filters" id="sb-active-filters">
+      <div class="sb-section-title">Active Filters</div>
+      <div class="sb-filter-tags" id="sb-filter-tags"></div>
+      <button class="sb-clear-all" onclick="clearAllSidebarFilters()">Clear All</button>
+    </div>
+  </aside>
+
+  <main class="shop-main">
+    <!-- Mobile filter button -->
+    <button class="mobile-filter-btn" onclick="toggleMobileSidebar()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      Filters
+    </button>
+    <!-- Grid -->
+    <div class="product-grid" id="product-grid">
+      <!-- Generated via JS -->
+    </div>
+  </main>
+</div>
+
+<!-- QUICK VIEW MODAL OVERLAY -->
+<div class="modal-overlay" id="quick-view-overlay" onclick="closeQuickView(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeQuickView(event, true)">&times;</button>
+    
+    <!-- Visual block -->
+    <div class="modal-visual">
+      <img src="" alt="" class="modal-img" id="modal-img">
+    </div>
+    
+    <!-- Info block -->
+    <div class="modal-info">
+      <span class="modal-badge" id="modal-badge">Category</span>
+      <h2 class="modal-title" id="modal-title">Product Title</h2>
+      
+      <!-- Ratings -->
+      <div class="product-rating modal-rating">
+        <span class="stars">⭐⭐⭐⭐⭐</span>
+        <span class="rating-score" id="modal-rating-score">5.0</span>
+        <span class="review-count" id="modal-review-count">(0 reviews)</span>
+      </div>
+      
+      <p class="modal-desc" id="modal-desc">Detailed product description goes here.</p>
+      
+      <h4 class="modal-benefits-title">What's Included</h4>
+      <ul class="modal-benefits" id="modal-benefits">
+        <!-- Generated via JS -->
+      </ul>
+      
+      <div class="modal-price-wrap">
+        <div class="modal-price" id="modal-price">$0.00</div>
+        <a href="" target="_blank" class="modal-cta-btn" id="modal-checkout-link">Get Access Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <p class="final-cta-eyebrow">Ready for the Next Level?</p>
+  <h2 class="final-cta-h2">Want High-Level <em>Personalized Support?</em></h2>
+  <p class="final-cta-sub">If you are ready to move beyond self-study and want direct coaching and accountability to attract your committed relationship.</p>
+  <a href="variant1.html#offerings" class="btn-dark">Apply for Private Coaching</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer reveal">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo">Giordana Toccaceli</div>
+      <p>World-Renowned Dating, Relationship & Intimacy Expert helping women break free from anxious attachment and attract devoted, provider-quality love.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/embodied_heart" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/groups/TheHighValueWoman/" target="_blank" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@giordanatoccaceli" target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@giordanatoccaceli" target="_blank" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.5 3.96-1.72 5.48-1.25 1.57-3.13 2.61-5.12 2.92-2.02.32-4.14.07-5.94-.9-1.81-.97-3.21-2.61-3.92-4.51-.73-1.92-.76-4.07-.1-5.99.66-1.93 2.11-3.56 3.92-4.5 1.81-.95 3.92-1.28 5.89-.92v4.06c-1.3-.23-2.66.02-3.69.77-1.04.75-1.69 1.96-1.74 3.25-.04 1.29.54 2.54 1.54 3.33.99.78 2.34 1.05 3.56.71 1.2-.33 2.21-1.19 2.72-2.31.48-1.07.57-2.28.57-3.46V.02z"/></svg>
+        </a>
+      </div>
+    </div>
+    
+    <div class="footer-col footer-contact">
+      <h3>Get in Touch</h3>
+      <p>Need to contact us?<br>Email: <a href="mailto:care@embodywoman.com" class="footer-contact-link">care@embodywoman.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Location</h3>
+      <p>Embodied Feminine Woman Institute, LLC<br>
+      10900 research blvd ste 160c<br>
+      PMB 1058<br>
+      Austin, TX 78759<br>
+      United States</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      &copy; 2024 All rights reserved &nbsp;|&nbsp; 
+      <span class="footer-bottom-links">
+        <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms and Conditions</a>
+      </span>
+    </div>
+    <div class="footer-disclaimer">
+      Embodied Feminine Woman Institute, LLC is not affiliated by Facebook™ in any way. Facebook™ is a registered trademark Facebook™ Inc.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Product Catalog Database
+  const products = [
+    {
+      id: 1,
+      title: "Embodied Feminine Woman Institute",
+      price: "$888",
+      price_val: 888.0,
+      desc: "A transformational step-by-step program to heal your past, regulate your nervous system, embody your feminine essence and magnetize the love you desire.",
+      link: "https://embodiedfemininewomaninstitute.com/",
+      img: "assets/shop1.png",
+      category: "programs",
+      category_label: "COURSE",
+      subtitle: "HEAL. REWIRE. BECOME IRRESISTIBLE.",
+      rating: 4.9,
+      reviews: 56,
+      featured: 1,
+      benefits: ["8 MODULES", "40+ LESSONS", "LIFETIME ACCESS"]
+    },
+    {
+      id: 2,
+      title: "Irresistible Feminine Communication Course",
+      price: "$197",
+      price_val: 197.0,
+      desc: "300+ plug-and-play scripts, texts, and word-for-word templates to create connection, deepen attraction, and inspire him to pursue and commit.",
+      link: "https://embodiedfemininewoman.com/checkout-divine-feminine-course",
+      img: "assets/shop2.png",
+      category: "programs",
+      category_label: "COURSE",
+      subtitle: "SAY THE RIGHT THINGS THAT TRIGGER HIS COMMITMENT INSTINCTS.",
+      rating: 5.0,
+      reviews: 32,
+      featured: 2,
+      benefits: ["300+ SCRIPTS", "TEXT TEMPLATES", "INSTANT ACCESS"]
+    },
+    {
+      id: 3,
+      title: "Feminine Energy Bundle",
+      price: "$77",
+      price_val: 77.0,
+      desc: "Guided meditations, journaling prompts, and nervous system resets to help you soften, heal, and glow daily.",
+      link: "https://femininemagictexts.com/black-cat-effect-program-2026",
+      img: "assets/shop3.png",
+      category: "programs",
+      category_label: "BUNDLE",
+      subtitle: "CALM YOUR MIND. HEAL YOUR HEART. BECOME RADIANT FROM WITHIN.",
+      rating: 4.9,
+      reviews: 45,
+      featured: 3,
+      benefits: ["MEDITATIONS", "JOURNAL PROMPTS", "INSTANT ACCESS"]
+    },
+    {
+      id: 4,
+      title: "Feminine Communication Mastery",
+      price: "$97",
+      price_val: 97.0,
+      desc: "Learn advanced feminine communication patterns to speak directly to a man's heart. Keep him emotionally invested while honoring your high-value boundaries.",
+      link: "https://femininemagicwords.com/feminine-communication-mastery",
+      img: "assets/shop4.png",
+      category: "programs",
+      category_label: "Programs & Courses",
+      rating: 4.8,
+      reviews: 28,
+      featured: 4,
+      benefits: ["High-value boundaries templates", "Speaking directly to a man's heart", "Scripting for high-tension conversations"]
+    },
+    {
+      id: 5,
+      title: "Toxic Male Archetypes Workshop",
+      price: "$17",
+      price_val: 17.0,
+      desc: "A powerful awareness class to spot and identify the six most common toxic, emotionally unavailable male archetypes before attachment forms and protects your future.",
+      link: "https://embodiedfemininewoman.com/toxic-male-archetypes",
+      img: "assets/shop5.png",
+      category: "programs",
+      category_label: "Programs & Courses",
+      rating: 4.9,
+      reviews: 19,
+      featured: 5,
+      benefits: ["In-depth analysis of 6 toxic archetypes", "Identifying red flags before attachment", "2 hours of expert video training"]
+    },
+    {
+      id: 6,
+      title: "Healing Breakthrough Workshop",
+      price: "$13",
+      price_val: 13.0,
+      desc: "A specialized, one-time workshop for women who want to interrupt emotional reactivity in real time and stop hardening or shutting down when triggering situations arise.",
+      link: "https://embodiedfemininewoman.com/checkout-healing-breakthrough-course",
+      img: "assets/shop6.png",
+      category: "programs",
+      category_label: "Programs & Courses",
+      rating: 5.0,
+      reviews: 14,
+      featured: 6,
+      benefits: ["Taming emotional reactivity in real time", "Relational triggers breakthrough tools", "Experiential nervous system exercises"]
+    },
+    {
+      id: 7,
+      title: "101+ Emergency Scripts",
+      price: "$6.97",
+      price_val: 6.97,
+      desc: "Never freeze up or say the wrong thing. Get 101 word-for-word templates for anxiety-inducing moments, from 'What are we?' chats to last-minute cancellations.",
+      link: "https://femininemagictexts.com/emergency-scripts",
+      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698501b80708e417caee6dcb.svg",
+      category: "guides",
+      category_label: "E-Books & Scripts",
+      rating: 4.9,
+      reviews: 74,
+      featured: 7,
+      benefits: ["101 copy-and-paste text templates", "Response scripts for ghosting & cancels", "High-value communication prompts"]
+    },
+    {
+      id: 8,
+      title: "Feminine Energy Meditations",
+      price: "$1",
+      price_val: 1.0,
+      desc: "8 powerful meditations to soften, ground, and return to your feminine center before dates—or anytime you feel anxious, depleted, or disconnected.",
+      link: "https://embodiedfemininewoman.com/checkout-feminine-energy-meditations",
+      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69806ab41311f60bdfa45481.svg",
+      category: "meditations",
+      category_label: "Meditations & Journals",
+      rating: 4.9,
+      reviews: 112,
+      featured: 8,
+      benefits: ["8 guided centering audio tracks", "Pre-date calming & grounding audio", "Grounding anxiety in minutes"]
+    },
+    {
+      id: 9,
+      title: "Radiant Woman Journal",
+      price: "$1",
+      price_val: 1.0,
+      desc: "An 80-page interactive digital journal with 100 days of heart-work prompts to rebuild self-love, establish emotional safety, and reset your feminine radiance.",
+      link: "https://embodiedfemininewoman.com/radiant-woman-journal",
+      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b648b7f6dcf5d8dcc7c15.svg",
+      category: "meditations",
+      category_label: "Meditations & Journals",
+      rating: 5.0,
+      reviews: 83,
+      featured: 9,
+      benefits: ["80-page interactive digital journal", "100 days of inner heart-work prompts", "Daily self-love & reflection templates"]
+    },
+    {
+      id: 10,
+      title: "Future Faked",
+      price: "$1",
+      price_val: 1.0,
+      desc: "A 150-page deep-dive exposing how men use future faking, breadcrumbing, and time-wasting tactics to keep you emotionally hooked without ever committing.",
+      link: "https://femininemagictexts.com/future-faked",
+      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69806a1c1311f63fb0a42fb8.svg",
+      category: "guides",
+      category_label: "E-Books & Scripts",
+      rating: 4.8,
+      reviews: 39,
+      featured: 10,
+      benefits: ["150-page deep-dive exposure eBook", "Spotting breadcrumbing & fake promises", "Breaking free from time-wasters"]
+    },
+    {
+      id: 11,
+      title: "300+ Texts So Good He Can't Resist",
+      price: "$1",
+      price_val: 1.0,
+      desc: "Over 300 highly effective, copy-and-paste scripts and texts to respond to men that deepen emotional attraction and keep them highly invested.",
+      link: "https://femininemagictexts.com/feminine-communication-magic-ebook",
+      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2b178682151de54e3014.svg",
+      category: "guides",
+      category_label: "E-Books & Scripts",
+      rating: 4.9,
+      reviews: 92,
+      featured: 11,
+      benefits: ["300+ attraction-deepening text scripts", "Copy-and-paste messaging templates", "Prompts to spark devotion & investment"]
+    },
+    {
+      id: 12,
+      title: "100+ Places To Meet Men Offline",
+      price: "$1",
+      price_val: 1.0,
+      desc: "A strategic guide showing 100+ offline, real-world places to meet high-quality provider men, including timing tips so you don't waste effort.",
+      link: "https://keytothering.com/100-places-to-find-men",
+      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69806e621fd827a507a107b0.svg",
+      category: "guides",
+      category_label: "E-Books & Scripts",
+      rating: 4.7,
+      reviews: 41,
+      featured: 12,
+      benefits: ["100+ real-world offline locations", "Tactical timing & approach tips", "Maximize dating opportunities"]
+    }
+  ];
+
+  // DOM Elements
+  const productGrid = document.getElementById('product-grid');
+  const quickViewOverlay = document.getElementById('quick-view-overlay');
+
+  // Initialize Product Catalog
+  function initCatalog() {
+    renderProducts();
+  }
+
+  // Generate HTML star rating representation
+  function generateStarRatingHTML(rating) {
+    const fullStars = Math.floor(rating);
+    const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+    const emptyStars = 5 - fullStars - halfStar;
+    
+    let starString = '';
+    for (let i = 0; i < fullStars; i++) starString += '★';
+    if (halfStar) starString += '½';
+    for (let i = 0; i < emptyStars; i++) starString += '☆';
+    
+    return starString;
+  }
+
+  // Render products grid in DOM
+  function renderProducts() {
+    productGrid.innerHTML = '';
+    
+    products.forEach(p => {
+      // Create element
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      
+      // Benefits markup
+      const benefitsHTML = p.benefits.map(b => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>${b}</li>`).join('');
+
+      card.innerHTML = `
+        <div class="product-card-image-wrap" onclick="openQuickView(${p.id})">
+          <img src="${p.img}" alt="${p.title}" class="product-card-image" loading="lazy">
+        </div>
+        <div class="product-card-content">
+          <span class="product-card-badge">${p.category_label}</span>
+          <h3 class="product-title">${p.title}</h3>
+          ${p.subtitle ? `<p class="product-subtitle">${p.subtitle}</p>` : ''}
+          <p class="product-desc">${p.desc}</p>
+          <ul class="product-benefits">
+            ${benefitsHTML}
+          </ul>
+          <div class="product-footer">
+            <div class="product-price">${p.price}</div>
+            <a href="${p.link}" target="_blank" class="btn-buy">Get Instant Access</a>
+          </div>
+        </div>
+      `;
+      productGrid.appendChild(card);
+    });
+  }
+
+  // Open product Quick View modal
+  function openQuickView(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    document.getElementById('modal-title').innerText = product.title;
+    document.getElementById('modal-badge').innerText = product.category_label;
+    document.getElementById('modal-desc').innerText = product.desc;
+    document.getElementById('modal-price').innerText = product.price;
+    document.getElementById('modal-rating-score').innerText = product.rating.toFixed(1);
+    document.getElementById('modal-review-count').innerText = `(${product.reviews} reviews)`;
+    
+    const starsContainer = quickViewOverlay.querySelector('.stars');
+    starsContainer.innerHTML = generateStarRatingHTML(product.rating);
+    
+    // Set Mockup Image
+    document.getElementById('modal-img').src = product.img;
+    document.getElementById('modal-img').alt = product.title;
+    
+    // Set checkout link
+    const checkoutBtn = document.getElementById('modal-checkout-link');
+    checkoutBtn.href = product.link;
+    
+    // Render detailed benefits list in modal
+    const benefitsList = document.getElementById('modal-benefits');
+    benefitsList.innerHTML = product.benefits.map(b => `<li>${b}</li>`).join('');
+    
+    // Display overlay
+    quickViewOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Lock background scrolling
+  }
+
+  // Close product Quick View modal
+  function closeQuickView(event, forceClose = false) {
+    // Only close if user clicked the overlay itself, close button, or ESC key
+    if (forceClose || event.target === quickViewOverlay) {
+      quickViewOverlay.classList.remove('active');
+      document.body.style.overflow = ''; // Release scroll lock
+    }
+  }
+
+  // ESC key listener to close modal
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && quickViewOverlay.classList.contains('active')) {
+      closeQuickView(null, true);
+    }
+  });
+
+  // Intersection Observer for scroll reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Run on load
+  window.addEventListener('DOMContentLoaded', initCatalog);
+</script>
+</body>
+</html>
