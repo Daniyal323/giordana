@@ -84,6 +84,36 @@
       gap: 40px;
     }
 
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 200;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
     .nav-link {
       font-size: 12px;
       font-weight: 500;
@@ -237,19 +267,19 @@
       overflow: hidden;
       display: flex;
       align-items: flex-start;
-      justify-content: flex-end;
+      justify-content: flex-start;
       background: radial-gradient(circle at 75% 45%, #372a2c 0%, var(--bg) 70%);
       pointer-events: none;
     }
 
     .hero-img {
-      height: 100vh;
-      width: auto;
-      max-width: none;
+      height: 100%;
+      width: 100%;
       object-fit: cover;
-      object-position: top right;
+      object-position: 75% 20%;
       display: block;
       z-index: 2;
+      margin: 0;
     }
 
     .hero-right::before {
@@ -435,6 +465,18 @@
       color: var(--cream);
       margin-bottom: 24px;
       min-height: 130px;
+    }
+
+    .card-availability {
+      display: block;
+      margin-top: 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.65;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blush);
     }
 
     .card-sub {
@@ -651,7 +693,8 @@
     .shop-promo-card-image {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #111;
       transition: transform 0.5s ease;
     }
 
@@ -800,7 +843,9 @@
     }
 
     .btn-shop-promo-all {
-      display: inline-block;
+      display: block;
+      max-width: 600px;
+      margin: 0 auto;
       background: transparent;
       color: var(--cream);
       border: 1px solid var(--cream);
@@ -809,7 +854,10 @@
       font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      padding: 20px 48px;
+      padding: 24px 48px;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.5;
       transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
     }
 
@@ -842,8 +890,10 @@
       }
 
       .btn-shop-promo-all {
-        width: 100%;
-        padding: 20px 24px;
+        max-width: 100%;
+        padding: 20px 20px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
       }
     }
 
@@ -1040,6 +1090,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr;
+      align-items: start;
       gap: 60px;
       margin-bottom: 60px;
     }
@@ -1056,7 +1107,7 @@
       font-family: 'Playfair Display', serif;
       font-size: 20px;
       font-weight: 500;
-      margin-bottom: 24px;
+      margin: 0 0 24px;
       letter-spacing: 0.5px;
     }
 
@@ -1067,7 +1118,7 @@
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--cream);
-      margin-bottom: 20px;
+      margin: 0 0 20px;
     }
 
     .footer-col p {
@@ -1174,8 +1225,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 25%;
+      object-position: 50% 20%;
       display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
       z-index: 2;
     }
 
@@ -1277,7 +1331,7 @@
 
     .stat-num {
       font-family: 'Playfair Display', serif;
-      font-size: 48px;
+      font-size: clamp(28px, 5vw, 48px);
       color: var(--cream);
       line-height: 1;
       margin-bottom: 8px;
@@ -1374,12 +1428,53 @@
     /* ─── MOBILE ─── */
     @media (max-width: 900px) {
       nav {
-        padding: 20px 24px;
+        padding: 16px 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        position: relative;
+      }
+      .nav-hamburger {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        background: rgba(24,24,24,0.98);
+        border-top: 1px solid rgba(255,255,255,0.08);
+        padding: 16px 0 20px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+      }
+      .nav-links.nav-open {
+        display: flex;
+      }
+      .nav-links .nav-link,
+      .nav-links .nav-cta {
+        padding: 14px 20px;
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: transparent;
+      }
+      .nav-links .nav-cta {
+        margin-top: 8px;
+        background: var(--cream);
+        color: #000;
+        text-align: center;
       }
 
       .hero {
         grid-template-columns: 1fr;
         min-height: 100vh;
+      }
+
+      .hero-h1 {
+        white-space: normal;
+        font-size: clamp(38px, 10vw, 84px);
       }
 
       .hero-left {
@@ -1411,11 +1506,11 @@
 
       .hero-img {
         height: 100%;
-        width: auto;
-        max-width: none;
+        width: 100%;
+        max-width: 100%;
         object-fit: cover;
-        object-position: top center;
-        margin-right: 0;
+        object-position: 85% 10%;
+        margin: 0;
         transform: none;
       }
 
@@ -1423,8 +1518,20 @@
         padding: 80px 24px;
       }
 
+      section.offerings {
+        padding: 60px 0;
+      }
+
       .cards-grid {
         grid-template-columns: 1fr;
+        gap: 0;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      .card {
+        border-left: none;
+        border-right: none;
       }
 
       .testi-img-row {
@@ -1433,7 +1540,7 @@
       }
 
       .testi-big-heading {
-        font-size: 56px;
+        font-size: clamp(28px, 8vw, 36px);
       }
 
       .about {
@@ -1441,12 +1548,14 @@
       }
 
       .about-img-wrap {
-        min-height: 480px;
+        min-height: 60vw;
+        max-height: 90vw;
+        width: 100%;
       }
 
       .about-img-wrap::after {
         width: 100%;
-        height: 25%;
+        height: 30%;
         top: auto;
         left: 0;
         right: 0;
@@ -1455,11 +1564,16 @@
       }
 
       .about-content {
-        padding: 60px 24px;
+        padding: 40px 24px 60px;
       }
 
       .about-stat-row {
-        gap: 32px;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .about-stat-row > * {
+        min-width: 30%;
       }
 
       .about-buttons {
@@ -1490,18 +1604,21 @@
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-name">Giordana Toccaceli</a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#" class="nav-link active">Home</a>
       <a href="#testimonials" class="nav-link">Results</a>
       <a href="#shop-promo" class="nav-link">Shop</a>
       <a href="#offerings" class="nav-cta">Work With Me</a>
     </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- HERO -->
   <section class="hero" style="padding:0;">
     <div class="hero-left">
-      <p class="hero-eyebrow">Feminine Empowerment Coach</p>
+      <p class="hero-eyebrow">Guiding Women to God’s Love, Feminine Beauty, Inner Healing &amp; Relationships With The Right Men.</p>
       <h1 class="hero-h1">Heal. <em>Soften.</em> Attract.</h1>
       <p class="hero-body">You don't need to become more. You need to become softer. Rewire your attachment patterns and
         step into high-value, committed love — for good.</p>
@@ -1512,7 +1629,7 @@
     </div>
     <div class="hero-right">
 
-      <img src="assets/giordana_natural.png" alt="Giordana Toccaceli — Feminine Empowerment Coach" class="hero-img">
+      <img src="assets/now.png" alt="Giordana Toccaceli — Feminine Empowerment Coach" class="hero-img">
     </div>
   </section>
 
@@ -1539,7 +1656,7 @@
         <div class="card-bg"></div>
         <div class="card-content">
           <span class="card-num">01</span>
-          <h3 class="card-title">Wife Energy<br>Membership</h3>
+          <h3 class="card-title">“She’s That Woman”<br>Monthly Membership with Gio</h3>
           <p class="card-sub">SOFTEN. BECOME FEMININE. ATTRACT HIM.</p>
           <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
           <p class="card-desc">A monthly membership to help you soften into your feminine, become radiant, and embody irresistible Wife Energy that magnetizes caring, devotional, providing men.</p>
@@ -1552,7 +1669,7 @@
           </ul>
           <div class="card-footer">
             <p class="card-price">$197 <span>/ month</span></p>
-            <a href="#" class="card-link">JOIN THE WIFE ENERGY MEMBERSHIP →</a>
+            <a href="#" class="card-link">JOIN “SHE’S THAT WOMAN” →</a>
           </div>
         </div>
       </div>
@@ -1561,7 +1678,7 @@
         <div class="card-bg"></div>
         <div class="card-content">
           <span class="card-num">02</span>
-          <h3 class="card-title">The Embodied Feminine<br>Woman Course</h3>
+          <h3 class="card-title">The Embodied Feminine<br>Woman Self Study Course<br>(Best Seller)</h3>
           <p class="card-sub">SELF-STUDY. TRANSFORMATIVE. LIFE-CHANGING.</p>
           <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
           <p class="card-desc">My best-selling self-study course responsible for over 1,000+ engagements. This is your complete journey back to you. Reclaim your femininity, reprogram your identity, and become the woman a man is proud to choose.</p>
@@ -1573,7 +1690,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Transform your love life from the inside out</li>
           </ul>
           <div class="card-footer">
-            <p class="card-price">$888</p>
+            <p class="card-price">$7</p>
             <a href="https://embodiedfemininewomaninstitute.com/" class="card-link">GET INSTANT ACCESS →</a>
           </div>
         </div>
@@ -1583,7 +1700,7 @@
         <div class="card-bg"></div>
         <div class="card-content">
           <span class="card-num">03</span>
-          <h3 class="card-title">Work One-on-One<br>With Gio</h3>
+          <h3 class="card-title">Work One-on-One<br>With Gio<span class="card-availability">Only 10 spots per year<br>2 spots open right now</span></h3>
           <p class="card-sub">PRIVATE. PERSONAL. POWERFUL.</p>
           <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
           <p class="card-desc">For the woman ready for deep, personalized support. Work 1:1 with Giordana to transform your love life, heal what's holding you back, and create the relationship you desire.</p>
@@ -1623,15 +1740,13 @@
       <div class="shop-promo-card">
         <div class="shop-promo-card-image-wrap">
           <img
-            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69976a16df9bdfa63917db2e.webp"
-            alt="Embodied Feminine Woman Institute" class="shop-promo-card-image" loading="lazy">
+            src="assets/this.png"
+            alt="Embodied Feminine Woman Institute" class="shop-promo-card-image" style="object-fit: contain;" loading="lazy">
         </div>
         <div class="shop-promo-card-content">
           <span class="shop-promo-card-badge">Programs &amp; Courses</span>
           <div class="shop-promo-rating">
-            <span class="shop-promo-stars">★★★★★</span>
-            <span class="shop-promo-rating-val">4.9</span>
-            <span class="shop-promo-reviews">(56 reviews)</span>
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: var(--cream); text-transform: uppercase;">BEST SELLER</span>
           </div>
           <h3 class="shop-promo-card-title">Embodied Feminine Woman Institute</h3>
           <p class="shop-promo-card-desc">Foundational transformation to permanently heal attachment, codependency, and
@@ -1653,15 +1768,13 @@
       <div class="shop-promo-card">
         <div class="shop-promo-card-image-wrap">
           <img
-            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2b178682151de54e3014.svg"
+            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/6973bb55b301791b06bc8058.svg"
             alt="300+ Texts So Good He Can't Resist" class="shop-promo-card-image" loading="lazy">
         </div>
         <div class="shop-promo-card-content">
           <span class="shop-promo-card-badge">E-Books &amp; Scripts</span>
           <div class="shop-promo-rating">
-            <span class="shop-promo-stars">★★★★★</span>
-            <span class="shop-promo-rating-val">4.9</span>
-            <span class="shop-promo-reviews">(92 reviews)</span>
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: var(--cream); text-transform: uppercase;">BEST SELLER</span>
           </div>
           <h3 class="shop-promo-card-title">300+ Texts So Good He Can't Resist</h3>
           <p class="shop-promo-card-desc">Over 300 highly effective, copy-and-paste scripts and texts to respond to men
@@ -1683,16 +1796,11 @@
       <div class="shop-promo-card">
         <div class="shop-promo-card-image-wrap">
           <img
-            src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698501b80708e417caee6dcb.svg"
+            src="assets/shop6.png"
             alt="101+ Emergency Scripts" class="shop-promo-card-image" loading="lazy">
         </div>
         <div class="shop-promo-card-content">
           <span class="shop-promo-card-badge">E-Books &amp; Scripts</span>
-          <div class="shop-promo-rating">
-            <span class="shop-promo-stars">★★★★★</span>
-            <span class="shop-promo-rating-val">4.9</span>
-            <span class="shop-promo-reviews">(74 reviews)</span>
-          </div>
           <h3 class="shop-promo-card-title">101+ Emergency Scripts</h3>
           <p class="shop-promo-card-desc">Never freeze up or say the wrong thing. Get 101 word-for-word templates for
             anxiety-inducing moments, from "What are we?" chats to last-minute cancellations.</p>
@@ -1702,7 +1810,7 @@
             <li>High-value communication prompts</li>
           </ul>
           <div class="shop-promo-card-footer">
-            <p class="shop-promo-card-price">$6.97</p>
+            <p class="shop-promo-card-price">$1</p>
             <a href="https://femininemagictexts.com/emergency-scripts" target="_blank" rel="noopener"
               class="btn-shop-promo-card">Get Access →</a>
           </div>
@@ -1764,8 +1872,8 @@
           style="object-fit: contain; background: #f3cfcc;">
         <div class="insta-card-overlay"><span>View Post</span></div>
       </a>
-      <a href="https://www.instagram.com/embodied_heart" target="_blank" rel="noopener" class="insta-card">
-        <img src="assets/client_insta_3.png" alt="Are You An Anxious Avoidant" loading="lazy"
+      <a href="https://www.instagram.com/reel/DbD2-Y6RnP2/?igsh=NG12bDNqN3pxN2Zy" target="_blank" rel="noopener" class="insta-card">
+        <img src="assets/gio_insta.png" alt="Giordana Instagram reel" loading="lazy"
           style="object-fit: cover;">
         <div class="insta-card-overlay"><span>View Post</span></div>
       </a>
@@ -1780,24 +1888,24 @@
     <div class="about-content">
       <p class="about-label reveal">The Guide</p>
       <h2 class="about-h2 reveal">Hi, I'm <em>Giordana</em></h2>
-      <p class="about-body reveal">I'm a World-Renowned Dating, Relationship &amp; Intimacy Expert — and I've helped
-        thousands of women across 6 continents break free from anxious attachment, step into their feminine power, and
-        attract the devoted, provider-quality love they deserve.</p>
-      <p class="about-body reveal">I know what it feels like to do everything right and still feel invisible to the men
-        you want. That's why I built a methodology that goes beyond surface-level dating advice — it rewires you at the
-        identity level.</p>
+      <p class="about-body reveal">For more than a decade, I've helped thousands of women around the world heal anxious
+        attachment, reconnect with their feminine confidence, and build healthy, deeply loving relationships.</p>
+      <p class="about-body reveal">I know what it feels like to do everything right and still wonder why love isn't
+        working. That's why I created a methodology that goes beyond dating advice. It helps women heal the deeper
+        patterns that keep them stuck, so they can stop chasing love and start creating the kind of relationship that
+        feels peaceful, secure, and lasting.</p>
       <div class="about-stat-row reveal">
         <div>
-          <p class="stat-num">10K+</p>
-          <p class="stat-label">Women Transformed</p>
+          <p class="stat-num">19K+</p>
+          <p class="stat-label">Graduates</p>
         </div>
         <div>
-          <p class="stat-num">6</p>
-          <p class="stat-label">Continents Reached</p>
+          <p class="stat-num">2K+</p>
+          <p class="stat-label">Women Engaged</p>
         </div>
         <div>
-          <p class="stat-num">12+</p>
-          <p class="stat-label">Years of Expertise</p>
+          <p class="stat-num">430+</p>
+          <p class="stat-label">Marriages Turned Around</p>
         </div>
       </div>
       <div class="about-buttons reveal">
@@ -1896,11 +2004,29 @@
         e.preventDefault();
         const aboutSection = document.getElementById('about');
         if (aboutSection) {
-          const top = aboutSection.getBoundingClientRect().top + window.pageYOffset;
+          const navElement = document.querySelector('nav');
+          const navHeight = navElement ? navElement.offsetHeight : 0;
+          const top = aboutSection.getBoundingClientRect().top + window.pageYOffset - navHeight;
           window.scrollTo({ top: top, behavior: 'smooth' });
         }
       });
     });
+    // Mobile Nav Toggle
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('nav-open');
+      });
+      // Close menu when clicking a link
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('open');
+          navLinks.classList.remove('nav-open');
+        });
+      });
+    }
   </script>
 </body>
 

@@ -62,6 +62,34 @@
   }
   .nav-link:hover { color: var(--cream); }
   .nav-link.active { color: var(--cream); }
+  
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--cream);
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-hamburger.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-hamburger.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
   .nav-cta {
     font-size: 12px; font-weight: 600;
     letter-spacing: 0.15em; text-transform: uppercase;
@@ -610,6 +638,8 @@
   .product-benefits li svg {
     width: 14px;
     height: 14px;
+    min-width: 14px;
+    flex: 0 0 14px;
     color: var(--cream);
   }
   .product-footer {
@@ -976,9 +1006,46 @@
   }
 
   @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    .nav-links { gap: 20px; }
-    .nav-link { font-size: 10px; }
+    nav { 
+      padding: 16px 20px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .nav-hamburger {
+      display: flex;
+    }
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      gap: 0;
+      background: rgba(24,24,24,0.98);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 0 20px;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+    }
+    .nav-links.nav-open {
+      display: flex;
+    }
+    .nav-links .nav-link,
+    .nav-links .nav-cta {
+      padding: 14px 20px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+    }
+    .nav-links .nav-cta {
+      margin-top: 8px;
+      background: var(--cream);
+      color: #000;
+      text-align: center;
+    }
     
     .page-header { padding: 120px 20px 30px; }
     
@@ -1056,7 +1123,12 @@
 <!-- NAV -->
 <nav>
   <a href="variant1.html" class="nav-name">Giordana Toccaceli</a>
-  <div class="nav-links">
+  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
     <a href="variant1.html" class="nav-link">Home</a>
     <a href="testimonials.html" class="nav-link">Results</a>
     <a href="shop-all-products.html" class="nav-link active">Shop</a>
@@ -1166,6 +1238,11 @@
           <span class="sb-cat-name">Nailing Dates & Relationships</span>
           <span class="sb-cat-count" data-count="dating">(9)</span>
         </li>
+        <li class="sb-category-item" data-cat="toxic-men" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>
+          <span class="sb-cat-name">Toxic Men To Avoid</span>
+          <span class="sb-cat-count" data-count="toxic-men">(1)</span>
+        </li>
         <li class="sb-category-item" data-cat="find-men" onclick="toggleCategory(this)">
           <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="sb-cat-name">Where to Find Men</span>
@@ -1190,6 +1267,11 @@
           <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <span class="sb-cat-name">Programs & Courses</span>
           <span class="sb-cat-count" data-count="programs">(6)</span>
+        </li>
+        <li class="sb-category-item" data-cat="workshops" onclick="toggleCategory(this)">
+          <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+          <span class="sb-cat-name">Workshops & Classes</span>
+          <span class="sb-cat-count" data-count="workshops">(1)</span>
         </li>
         <li class="sb-category-item" data-cat="guides" onclick="toggleCategory(this)">
           <svg class="sb-cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1359,190 +1441,281 @@
 
 <script>
   // Product Catalog Database
-  const products = [
-    {
-      id: 1,
-      title: "Embodied Feminine Woman Institute - Year-Long Self-Study",
-      price: "$797",
-      price_val: 797.0,
-      desc: "A comprehensive program for deep pattern repair and identity-level rewiring to permanently heal attachment patterns and magnetize lasting commitment.",
-      link: "https://embodiedfemininewomaninstitute.com/",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69976a16df9bdfa63917db2e.webp",
-      category: "programs",
-      category_label: "COURSE",
-      subtitle: "HEAL YOUR PATTERNS THAT BLOCK LOVE & BECOME THE WOMAN QUALITY MEN COMMIT TO.",
-      rating: 4.9,
-      reviews: 56,
-      featured: 1,
-      benefits: ["Secure attachment & emotional sovereignty", "Consistent masculine pursuit", "Lifelong commitment patterns"]
-    },
-    {
-      id: 2,
-      title: "Feminine Communication Mastery",
-      price: "$97",
-      price_val: 97.0,
-      desc: "Learn how feminine women speak to men in ways that inspire provision, protection, and commitment — without chasing or over-explaining. Includes 8 modules of in-depth communication psychology.",
-      link: "https://embodiedfemininewoman.com/checkout-divine-feminine-course",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2b178682151de54e3014.svg",
-      category: "programs",
-      category_label: "COURSE",
-      subtitle: "LEARN HOW FEMININE WOMEN SPEAK TO MEN",
-      rating: 5.0,
-      reviews: 32,
-      featured: 2,
-      benefits: ["8 Modules", "Inspire provision & protection", "Vulnerable communication"]
-    },
-    {
-      id: 3,
-      title: "Radiant Woman Journal",
-      price: "$1",
-      price_val: 1.0,
-      desc: "This 80-page Radiant Woman Journal guides you to rebuild self-love, emotional safety, stop self-abandoning and reset your feminine radiance, paired with 100 days of heart-work prompts for daily integration.",
-      link: "https://embodiedfemininewoman.com/radiant-woman-journal",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b616686821524d25e0f43.svg",
-      category: "meditations",
-      category_label: "Meditations & Journals",
-      rating: 5.0,
-      reviews: 83,
-      featured: 3,
-      benefits: ["80-page digital journal", "100 days of heart-work prompts", "Daily self-love integration"]
-    },
-    {
-      id: 4,
-      title: "Date to Engagement",
-      price: "$97",
-      price_val: 97.0,
-      desc: "Learn advanced feminine communication patterns to speak directly to a man's heart. Keep him emotionally invested while honoring your high-value boundaries.",
-      link: "https://femininemagicwords.com/feminine-communication-mastery",
-      img: "assets/shop5.png",
-      category: "programs",
-      category_label: "Programs & Courses",
-      rating: 4.8,
-      reviews: 28,
-      featured: 4,
-      benefits: ["High-value boundaries templates", "Speaking directly to a man's heart", "Scripting for high-tension conversations"]
-    },
-    {
-      id: 5,
-      title: "Toxic Male Archetypes Workshop",
-      price: "$17",
-      price_val: 17.0,
-      desc: "A powerful awareness class to spot and identify the six most common toxic, emotionally unavailable male archetypes before attachment forms and protects your future.",
-      link: "https://embodiedfemininewoman.com/toxic-male-archetypes",
-      img: "assets/shop4.png",
-      category: "programs",
-      category_label: "Programs & Courses",
-      rating: 4.9,
-      reviews: 19,
-      featured: 5,
-      benefits: ["In-depth analysis of 6 toxic archetypes", "Identifying red flags before attachment", "2 hours of expert video training"]
-    },
-    {
-      id: 6,
-      title: "Radiant Woman Program",
-      price: "$247",
-      price_val: 247.0,
-      desc: "Restore your glow, softness, and magnetism fast when feeling emotionally burnt out. This program brings aliveness back to your body so men feel calm, drawn, and settled with you.",
-      link: "https://embodiedfemininewoman.com/checkout-healing-breakthrough-course",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69806ab41311f60bdfa45481.svg",
-      category: "programs",
-      category_label: "Programs & Courses",
-      rating: 5.0,
-      reviews: 14,
-      featured: 6,
-      benefits: ["Visible radiance & emotional fullness", "Consistent masculine presence", "Become energetically magnetic"]
-    },
-    {
-      id: 7,
-      title: "101+ Emergency Scripts",
-      price: "$6.97",
-      price_val: 6.97,
-      desc: "Never freeze up or say the wrong thing. Get 101 word-for-word templates for anxiety-inducing moments, from 'What are we?' chats to last-minute cancellations.",
-      link: "https://femininemagictexts.com/emergency-scripts",
-      img: "assets/shop6.png",
-      category: "guides",
-      category_label: "E-Books & Scripts",
-      rating: 4.9,
-      reviews: 74,
-      featured: 7,
-      benefits: ["101 copy-and-paste text templates", "Response scripts for ghosting & cancels", "High-value communication prompts"]
-    },
-    {
-      id: 8,
-      title: "Feminine Energy Meditations",
-      price: "$1",
-      price_val: 1.0,
-      desc: "8 powerful meditations to soften, ground, and return to your feminine center before dates—or anytime you feel anxious, depleted, or disconnected.",
-      link: "https://embodiedfemininewoman.com/checkout-feminine-energy-meditations",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698501b80708e417caee6dcb.svg",
-      category: "meditations",
-      category_label: "Meditations & Journals",
-      rating: 4.9,
-      reviews: 112,
-      featured: 8,
-      benefits: ["8 guided centering audio tracks", "Pre-date calming & grounding audio", "Grounding anxiety in minutes"]
-    },
-    {
-      id: 9,
-      title: "Your Healing Breakthrough Course",
-      price: "$13",
-      price_val: 13.0,
-      desc: "This is a one-time healing workshop for women who know they are loving — but feel themselves shut down, harden, or react when they don't feel safe or chosen. Learn how to interrupt emotional reactivity in real time.",
-      link: "https://embodiedfemininewoman.com/radiant-woman-journal",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b648b7f6dcf5d8dcc7c15.svg",
-      category: "meditations",
-      category_label: "Meditations & Journals",
-      rating: 5.0,
-      reviews: 83,
-      featured: 9,
-      benefits: ["Interrupt emotional reactivity", "Stop shutting down or hardening", "One-time healing workshop"]
-    },
-    {
-      id: 10,
-      title: "Future Faked",
-      price: "$1",
-      price_val: 1.0,
-      desc: "A 150-page deep-dive exposing how men use future faking, breadcrumbing, and time-wasting tactics to keep you emotionally hooked without ever committing.",
-      link: "https://femininemagictexts.com/future-faked",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2a7f52c9522b96a98ec1.png",
-      category: "guides",
-      category_label: "E-Books & Scripts",
-      rating: 4.8,
-      reviews: 39,
-      featured: 10,
-      benefits: ["150-page deep-dive exposure eBook", "Spotting breadcrumbing & fake promises", "Breaking free from time-wasters"]
-    },
-    {
-      id: 11,
-      title: "300+ Texts So Good He Can't Resist",
-      price: "$1",
-      price_val: 1.0,
-      desc: "Over 300 highly effective, copy-and-paste scripts and texts to respond to men that deepen emotional attraction and keep them highly invested.",
-      link: "https://femininemagictexts.com/feminine-communication-magic-ebook",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/6973bb55b301791b06bc8058.svg",
-      category: "guides",
-      category_label: "E-Books & Scripts",
-      rating: 4.9,
-      reviews: 92,
-      featured: 11,
-      benefits: ["300+ attraction-deepening text scripts", "Copy-and-paste messaging templates", "Prompts to spark devotion & investment"]
-    },
-    {
-      id: 12,
-      title: "100+ Places To Meet Men Offline",
-      price: "$1",
-      price_val: 1.0,
-      desc: "A strategic guide showing 100+ offline, real-world places to meet high-quality provider men, including timing tips so you don't waste effort.",
-      link: "https://keytothering.com/100-places-to-find-men",
-      img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698069bef7a87759582e1d18.svg",
-      category: "guides",
-      category_label: "E-Books & Scripts",
-      rating: 4.7,
-      reviews: 41,
-      featured: 12,
-      benefits: ["100+ real-world offline locations", "Tactical timing & approach tips", "Maximize dating opportunities"]
-    }
-  ];
+ const products = [
+  {
+    id: 1,
+    title: "Embodied Feminine Woman Institute - Year-Long Self-Study",
+    price: "$797",
+    price_val: 797.0,
+    desc: "You've tried everything — the books, the scripts, the self-help — and you still end up in the same place. This is a year-long, self-study journey that goes to the root of why love hasn't worked: your attachment patterns, your identity, the survival mechanisms that once protected you but now push love away. After 12 months, you show up with secure, grounded feminine presence that quality men commit to, protect, and never want to leave.",
+    link: "https://embodiedfemininewomaninstitute.com/",
+    img: "assets/this.png",
+    category: "programs",
+    category_label: "COURSE",
+    subtitle: "HEAL YOUR PATTERNS THAT BLOCK LOVE & BECOME THE WOMAN QUALITY MEN COMMIT TO.",
+    rating: 4.9,
+    reviews: 56,
+    featured: 1,
+    benefits: ["Secure attachment & emotional sovereignty", "Consistent masculine pursuit", "Lifelong commitment patterns"]
+  },
+  {
+    id: 2,
+    title: "Feminine Communication Mastery",
+    price: "$97",
+    price_val: 97.0,
+    desc: "You keep explaining how you feel — and he keeps hearing criticism. This 8-module course teaches the psychology behind how feminine women speak to men in ways that inspire protection, provision, and commitment — without chasing or over-explaining. Not scripts. Communication rewiring that permanently changes how you speak, how he hears you, and how quickly he steps up.",
+    link: "https://femininemagicwords.com/feminine-communication-mastery",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b2b178682151de54e3014.svg",
+    category: "programs",
+    category_label: "COURSE",
+    subtitle: "LEARN HOW FEMININE WOMEN SPEAK TO MEN",
+    rating: 5.0,
+    reviews: 32,
+    featured: 2,
+    benefits: ["8 Modules", "Inspire provision & protection", "Vulnerable communication"]
+  },
+  {
+    id: 3,
+    title: "Radiant Woman Journal",
+    price: "$1",
+    price_val: 1.0,
+    desc: "You keep abandoning yourself for love — and you can feel it in your body. This 80-page guided journal is for the woman who dims her light to keep the peace. Over 100 days of heart-work prompts, you'll rebuild the internal foundation of self-love that makes you steady, warm, and unshakable from the inside out. Not a course — a daily conversation between you and your own heart.",
+    link: "https://giordanatoccaceli.com/radiant-woman-journal",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b616686821524d25e0f43.svg",
+    category: "meditations",
+    category_label: "MEDITATIONS & JOURNALS",
+    rating: 5.0,
+    reviews: 83,
+    featured: 3,
+    benefits: ["The Radiant Woman Reset Journal: 80 pages to Stop Being an Option and Start Being Obsessed With Yourself", "What Happens When You Finally Do Self-Care the Radiant Woman Way Every Single Day"]
+  },
+  {
+    id: 4,
+    title: "From First Dates to Engaged Roadmap: The Complete Stage-by-Stage System for Turning a Date Into a Fiance in Under 9 Months or Less",
+    price: "$97",
+    price_val: 97.0,
+    desc: "He's interested — but it's been months and this isn't going anywhere. This is your stage-by-stage roadmap from first date to engagement. You'll know exactly what to do, what to say, and how to hold yourself at every milestone — the early dates, exclusivity, meeting family, and the moment he decides you're the one. The full dating-to-engagement GPS.",
+    link: "",
+    img: "assets/shop5.png",
+    category: "programs",
+    category_label: "PROGRAMS & COURSES",
+    rating: 4.8,
+    reviews: 28,
+    featured: 4,
+    benefits: ["How to Stay Irresistibly Attractive to Him From Date One All the Way to the Proposal", "The Month-by-Month Relationship Playbook: From the First Date to the First 3 Months, Through the 6–9 Month Commitment Stage, and Finally to the Diamond Ring, Without Losing Yourself."]
+  },
+  {
+    id: 5,
+    title: "6 Men Who Will Ruin Your Life",
+    price: "$17",
+    price_val: 17.0,
+    desc: "You keep choosing him — and he keeps being the same man in a different body. This one-time awareness workshop identifies the six most common toxic male archetypes, the patterns they run, and exactly how they hook smart, loving women. You'll learn to spot him in the first three dates, not the first three months.",
+    link: "https://embodiedfemininewoman.com/toxic-male-archetypes",
+    img: "https://giordanatoccaceli.com/wp-content/themes/giordana-v1/assets/toxic-male-archetypes.svg",
+    category: "programs",
+    category_label: "PROGRAMS & COURSES",
+    subtitle: "ONE-TIME AWARENESS WORKSHOP",
+    rating: 4.9,
+    reviews: 19,
+    featured: 5,
+    benefits: ["Identify 6 toxic archetypes before attachment forms", "Protect your heart without becoming cynical", "Prevent confusing & emotionally unsafe men"]
+  },
+  {
+    id: 6,
+    title: "Radiant Woman Program",
+    price: "$247",
+    price_val: 247.0,
+    desc: "You used to glow — and you can feel that you've lost it. This program is for the woman running on empty: emotionally burnt out, body heavy, energy flat. This is restoration — not strategy. Your softness comes back. Your warmth comes back. The light in your eyes that makes people turn to look at you — that comes back.",
+    link: "",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/69806ab41311f60bdfa45481.svg",
+    category: "programs",
+    category_label: "PROGRAMS & COURSES",
+    rating: 5.0,
+    reviews: 14,
+    featured: 6,
+    benefits: ["Visible radiance & emotional fullness", "Consistent masculine presence", "Become energetically magnetic"]
+  },
+  {
+    id: 7,
+    title: "101+ Emergency Scripts",
+    price: "$1",
+    price_val: 1.0,
+    desc: "He just said something that made your stomach drop — and you have no idea what to text back. 101 word-for-word, ready-to-send scripts for the moments that make your heart race: when he cancels, goes cold, or drops 'I'm not looking for anything serious.' Open it, find your scenario, send. Your emergency texting toolkit.",
+    link: "https://femininemagictexts.com/emergency-scripts",
+    img: "assets/shop6.png",
+    category: "guides",
+    category_label: "E-BOOKS & SCRIPTS",
+    rating: 4.9,
+    reviews: 74,
+    featured: 7,
+    benefits: ["101 copy-and-paste text templates", "Response scripts for ghosting & cancels", "High-value communication prompts"]
+  },
+  {
+    id: 8,
+    title: "8 Feminine Energy Meditations",
+    price: "$1",
+    price_val: 1.0,
+    desc: "You have a date tonight — and your nervous system is already spiraling. These 8 guided audio meditations bring you back into your body in under 15 minutes: before the date, before the difficult conversation, before you spiral into the 'what ifs.' Press play and come home to yourself.",
+    link: "https://embodiedfemininewoman.com/checkout-feminine-energy-meditations",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698501b80708e417caee6dcb.svg",
+    category: "meditations",
+    category_label: "MEDITATIONS & JOURNALS",
+    subtitle: "SOFTEN, GROUND & RETURN TO YOUR FEMININE CENTER.",
+    rating: 4.9,
+    reviews: 112,
+    featured: 8,
+    benefits: ["8 guided meditations", "Regulate your nervous system", "Show up calm, open & magnetic"]
+  },
+  {
+    id: 9,
+    title: "Calm Queen Workshop: How to Heal the Reactivity That's Been Running Your Relationships, Your Body, and Your Life",
+    price: "$13",
+    price_val: 13.0,
+    desc: "You know you're a loving woman — so why do you shut down the moment you don't feel chosen? This one-time healing workshop is for the woman who goes cold, gets sharp, or walls off the instant she senses distance. You'll learn to catch the split-second between trigger and reaction — and choose to stay open when everything in your body says close.",
+    link: "https://giordanatoccaceli.com/checkout-healing-breakthrough-course",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698b648b7f6dcf5d8dcc7c15.svg",
+    category: "workshops",
+    category_label: "WORKSHOPS & CLASSES",
+    rating: 5.0,
+    reviews: 83,
+    featured: 9,
+    benefits: ["Soft Again: The Pre-Trigger Audio That Brings You Back to Yourself Before You Damage Your Relationship.", "From Reactive to Regulated: How to Find The Root Pain behind Your Reactivity so your nervous system can choose calm instead."]
+  },
+  {
+    id: 10,
+    title: "The Games Men Play When They Don’t Intend To Stay",
+    price: "$1",
+    price_val: 1.0,
+    desc: "He talked about your future together like it was already happening — and then he disappeared. This 150-page deep-dive exposes exactly how men use future faking, breadcrumbing, and time-wasting to keep you emotionally hooked without ever planning to commit. Not healing work — the truth about what he did, so you stop blaming yourself.",
+    link: "https://giordanatoccaceli.com/future-faked",
+    img: "./assets/men_games.png",
+    category: "guides",
+    category_label: "E-BOOKS & SCRIPTS",
+    subtitle: "This 150-Page Guide is the ultimate Red Flag Decoder, helping you quickly identify and repel time-wasters, future fakers, avoidants, narcissists and breadcrumbers before you waste months or years on the wrong man.",
+    rating: 4.8,
+    reviews: 39,
+    featured: 10,
+    benefits: ["150-page deep-dive exposure eBook", "Spotting breadcrumbing & fake promises", "Breaking free from time-wasters"]
+  },
+  {
+    id: 11,
+    title: "300+ Texts So Good He Can't Resist",
+    price: "$1",
+    price_val: 1.0,
+    desc: "You know what to feel — but you never know what to actually type. 300+ copy-and-paste scripts designed to build emotional attraction through the small, daily messages that shape how a man feels about you. Not a crisis toolkit — the playbook you browse over coffee to craft the message that makes him grin at work.",
+    link: "https://femininemagictexts.com/feminine-communication-magic-ebook",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/6973bb55b301791b06bc8058.svg",
+    category: "guides",
+    category_label: "E-BOOKS & SCRIPTS",
+    rating: 4.9,
+    reviews: 92,
+    featured: 11,
+    benefits: ["300+ attraction-deepening text scripts", "Copy-and-paste messaging templates", "Prompts to spark devotion & investment"]
+  },
+  {
+    id: 12,
+    title: "100+ Places To Meet Men Offline",
+    price: "$1",
+    price_val: 1.0,
+    desc: "You're tired of swiping — but you have no idea where high-quality men actually are in real life. 100+ specific offline locations where relationship-minded, provider-type men naturally spend their time — plus timing tips so you show up when they're actually open to connection. Not mindset work. A map.",
+    link: "https://giordanatoccaceli.com/100-places-to-find-men",
+    img: "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/QBhkWmV2nOBb7HflgDCU/media/698069bef7a87759582e1d18.svg",
+    category: "guides",
+    category_label: "E-BOOKS & SCRIPTS",
+    rating: 4.7,
+    reviews: 41,
+    featured: 12,
+    benefits: ["100+ real-world offline locations", "Tactical timing & approach tips", "Maximize dating opportunities"]
+  },
+  {
+    id: 13,
+    title: "Black Cat Self Possession: The Complete Black Cat Self-Possession Course That Turns You Into the Woman He Feels He Has To Chase And Marry",
+    price: "$197",
+    price_val: 197.0,
+    desc: "You're exhausted from being the one who cares more — and it's time to stop. This program is about relational power: the deep feminine self-possession that makes men pursue, prioritize, and commit without you asking. Stop over-giving. Stop centering him. Become the woman he's terrified to lose.",
+    link: "https://femininemagictexts.com/black-cat-effect-program-2026",
+    img: "https://giordanatoccaceli.com/wp-content/themes/giordana-v1/assets/black-cat-effect.svg",
+    category: "programs",
+    category_label: "PROGRAMS & COURSES",
+    subtitle: "RELATIONAL POWER & FEMININE SELF-POSSESSION FOR FASTER COMMITMENT.",
+    rating: 5.0,
+    reviews: 0,
+    featured: 13,
+    benefits: ["Why He Proposed to Her in 6 Months: The Black Cat Masterclass That Reveals Exactly What Great Men Are Actually Responding To", "The Dream Woman Workbook: The Step-by-Step Identity Overhaul That Makes Exceptional Men Propose Fast", "The Self-Possessed Woman Decoded: What Women Who Get Proposed to Fast All Have in Common (And How to Have It Too)", "The Proposal Masterclass: The Exact Traits of Women Great Men Cannot Slow Down Enough to Not Propose To"]
+  },
+  {
+    id: 14,
+    title: "Embodied Feminine Woman Institute Monthly Membership",
+    price: "Price Coming Soon",
+    price_val: 0.0,
+    desc: "Details coming soon.",
+    link: "",
+    img: "https://giordanatoccaceli.com/wp-content/themes/giordana-v1/assets/membership-monthly.webp",
+    category: "programs",
+    category_label: "COURSE",
+    rating: 0.0,
+    reviews: 0,
+    featured: 14,
+    benefits: ["Full library access", "Ongoing monthly content drops", "Community & support"]
+  },
+  {
+    id: 15,
+    title: "Divine Feminine Rest: The 9-Week Digital Course That Spiritually Repairs the Soul of a Woman Who Has Been Carrying Everything Alone And Wants to Rest In Her Feminine",
+    price: "$147",
+    price_val: 147.0,
+    desc: "Your soul is tired — and no dating strategy in the world can fix that. This is 9 weeks of spiritual and emotional repair for the woman who has been carrying everything alone for too long. Not about men. Not about strategy. About resting in God's love until you stop living in self-reliance and finally feel safe enough to receive.",
+    link: "https://embodiedfemininewoman.com/checkout-divine-feminine-course",
+    img: "https://giordanatoccaceli.com/wp-content/themes/giordana-v1/assets/divine-feminine-rest.svg",
+    category: "programs",
+    category_label: "PROGRAMS & COURSES",
+    subtitle: "SPIRITUAL & EMOTIONAL REPAIR — 9 WEEKS OF REST IN GOD'S LOVE.",
+    rating: 5.0,
+    reviews: 0,
+    featured: 15,
+    benefits: ["Inner peace & softened defenses", "Nervous-system safety", "Spiritual anchoring & rest"]
+  },
+  {
+    id: 16,
+    title: "The Day Cat Found Her Center (and Her Golden Retriever) + Workbook",
+    price: "$8.99",
+    price_val: 8.99,
+    desc: "What if the path to love wasn't a strategy — but a story you recognized yourself in? A soulful, fictional journey about a woman who stops orbiting men and becomes magnetic without trying — paired with a workbook of 12 principles that turn the story into your personal action plan. Think Eat Pray Love meets The Black Cat Code.",
+    link: "https://femininemagictexts.com/black-cat-ebook",
+    img: "https://giordanatoccaceli.com/wp-content/themes/giordana-v1/assets/black-cat-ebook.svg",
+    category: "guides",
+    category_label: "E-BOOKS & SCRIPTS",
+    subtitle: "A SOULFUL STORY + 12 PRINCIPLES TO BECOME MAGNETIC WITHOUT TRYING.",
+    rating: 5.0,
+    reviews: 0,
+    featured: 16,
+    benefits: ["12 magnetic principles", "Eat Pray Love meets The Black Cat Code", "Attract a man who gives to you"]
+  }
+];
+
+  // Product tags power the category filters. A product can belong to more than
+  // one collection while retaining its primary category label on the card.
+  const productTags = {
+    1: ['programs', 'feminine-energy', 'wife-energy', 'healing', 'dating'],
+    2: ['programs', 'feminine-energy', 'communication', 'wife-energy', 'dating'],
+    3: ['meditations', 'feminine-energy', 'healing', 'self-healing'],
+    4: ['programs', 'feminine-energy', 'dating', 'find-men'],
+    5: ['programs', 'healing', 'dating', 'self-healing', 'toxic-men'],
+    6: ['programs', 'feminine-energy', 'wife-energy', 'self-healing'],
+    7: ['guides', 'feminine-energy', 'communication', 'dating'],
+    8: ['meditations', 'feminine-energy', 'self-healing'],
+    9: ['workshops', 'healing', 'self-healing'],
+    10: ['guides', 'dating', 'toxic-men', 'healing'],
+    11: ['guides', 'feminine-energy', 'communication', 'dating'],
+    12: ['guides', 'dating', 'find-men'],
+    13: ['programs', 'feminine-energy', 'wife-energy', 'healing', 'communication', 'dating'],
+    14: ['programs', 'feminine-energy', 'wife-energy'],
+    15: ['programs', 'spiritual', 'self-healing', 'healing', 'feminine-energy'],
+    16: ['guides', 'feminine-energy', 'wife-energy', 'self-healing', 'workbooks']
+  };
+
+  products.forEach(product => {
+    product.tags = productTags[product.id] || [product.category];
+  });
 
   // DOM Elements
   const productGrid = document.getElementById('product-grid');
@@ -1555,10 +1728,27 @@
 
   // Initialize Product Catalog
   function initCatalog() {
+    updateFilterCounts();
     renderProducts();
   }
 
+  function updateFilterCounts() {
+    document.querySelectorAll('.sb-category-item').forEach(item => {
+      const category = item.dataset.cat;
+      const count = products.filter(product => product.tags.includes(category)).length;
+      const countElement = item.querySelector('.sb-cat-count');
+      if (countElement) countElement.textContent = `(${count})`;
+    });
+  }
+
   // Sidebar Filter Logic
+  function closeMobileSidebarIfOpen() {
+    const sidebar = document.getElementById('shop-sidebar');
+    if (sidebar && sidebar.classList.contains('active')) {
+      toggleMobileSidebar();
+    }
+  }
+
   function handleSidebarFilter() {
     searchQuery = document.getElementById('sb-search').value.toLowerCase();
     renderProducts();
@@ -1574,6 +1764,7 @@
       element.classList.add('active');
     }
     renderProducts();
+    closeMobileSidebarIfOpen();
   }
 
   function selectPrice(element) {
@@ -1590,6 +1781,7 @@
       element.classList.add('active');
     }
     renderProducts();
+    closeMobileSidebarIfOpen();
   }
 
   function clearAllSidebarFilters() {
@@ -1602,6 +1794,7 @@
     document.querySelectorAll('.sb-price-item').forEach(el => el.classList.remove('active'));
     
     renderProducts();
+    closeMobileSidebarIfOpen();
   }
 
   function renderActiveTags() {
@@ -1677,11 +1870,9 @@
         p.title.toLowerCase().includes(searchQuery) || 
         p.desc.toLowerCase().includes(searchQuery);
         
-      // Category match (loose matching since mock data is limited)
+      // Match against each product's explicitly assigned category tags.
       const matchesCategory = activeCategories.length === 0 || activeCategories.some(cat => {
-        return p.category === cat || 
-               p.title.toLowerCase().includes(cat.split('-')[0]) || 
-               p.desc.toLowerCase().includes(cat.split('-')[0]);
+        return p.tags.includes(cat);
       });
       
       // Price match
@@ -1733,6 +1924,43 @@
     }
     
     renderActiveTags();
+  }
+
+  // Hamburger Menu Logic
+  const hamburger = document.getElementById('navHamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('nav-open');
+    });
+
+    // Close menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('nav-open');
+      });
+    });
+  }
+
+  // Mobile Filter Sidebar Logic
+  function toggleMobileSidebar() {
+    const sidebar = document.getElementById('shop-sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    
+    if (sidebar && overlay) {
+      if (sidebar.classList.contains('active')) {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      } else {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
   }
 
   // Open product Quick View modal

@@ -82,12 +82,42 @@
       gap: 40px;
     }
 
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 200;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
     .nav-link {
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--w40);
+      color: var(--white40);
       text-decoration: none;
       transition: color 0.2s;
     }
@@ -200,52 +230,52 @@
       text-transform: uppercase;
     }
 
-    /* ── HERO IMAGE — full bleed right half, edge-feathered ── */
+    /* ── HERO IMAGE ── */
     .about-hero-right {
-      position: relative;
-      z-index: 2;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
       overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      background: radial-gradient(circle at 75% 45%, #372a2c 0%, var(--bg) 70%);
+      pointer-events: none;
     }
 
-    /* The actual photo fills the whole right column */
     .about-hero-right img {
-      position: absolute;
-      bottom: 0;
-      right: 0;
       height: 100%;
       width: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: 75% 20%;
       display: block;
+      z-index: 2;
+      margin: 0;
     }
 
-    /* Dark radial base so image feels part of the page */
     .about-hero-right::before {
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 1;
-      background: radial-gradient(ellipse at 60% 40%,
-          rgba(100, 50, 60, 0.20) 0%,
-          rgba(24, 24, 24, 0.10) 55%,
-          rgba(24, 24, 24, 0.85) 100%);
+      background:
+        linear-gradient(to right, var(--bg) 0%, transparent 25%),
+        linear-gradient(to left, var(--bg) 0%, transparent 15%);
+      z-index: 3;
+      pointer-events: none;
     }
 
-    /* Feather: left edge into bg, bottom into bg, top into bg */
     .about-hero-right::after {
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 2;
-      background:
-        /* left edge */
-        linear-gradient(to right, var(--bg) 0%, transparent 38%),
-        /* top edge */
-        linear-gradient(to bottom, var(--bg) 0%, transparent 18%),
-        /* bottom edge */
-        linear-gradient(to top, var(--bg) 0%, transparent 22%),
-        /* right edge */
-        linear-gradient(to left, var(--bg) 0%, transparent 12%);
+      background: 
+        linear-gradient(to top, var(--bg) 0%, transparent 25%),
+        linear-gradient(to bottom, var(--bg) 0%, transparent 15%);
+      z-index: 3;
+      pointer-events: none;
     }
 
     /* ── STORY SECTION ── */
@@ -746,8 +776,46 @@
     /* ── MOBILE ── */
     @media (max-width: 900px) {
       nav {
-        padding: 20px 24px;
+        padding: 16px 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        position: relative;
       }
+      .nav-hamburger {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        background: rgba(24,24,24,0.98);
+        border-top: 1px solid rgba(255,255,255,0.08);
+        padding: 16px 0 20px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+      }
+      .nav-links.nav-open {
+        display: flex;
+      }
+      .nav-links .nav-link,
+      .nav-links .nav-cta {
+        padding: 14px 20px;
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: transparent;
+      }
+      .nav-links .nav-cta {
+        margin-top: 8px;
+        background: var(--cream);
+        color: #000;
+        text-align: center;
+      }
+
+      
 
       .about-hero {
         grid-template-columns: 1fr;
@@ -759,15 +827,35 @@
 
       .about-hero-right {
         position: absolute;
-        inset: 0;
-        z-index: 1;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 50%, #372a2c 0%, var(--bg) 70%);
+      }
+
+      .about-hero-right::before {
+        background: linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
+        z-index: 3;
         pointer-events: none;
       }
 
       .about-hero-right::after {
-        background:
-          linear-gradient(to bottom, var(--bg) 0%, transparent 30%, transparent 55%, var(--bg) 100%),
-          linear-gradient(to right, var(--bg) 0%, transparent 20%, transparent 80%, var(--bg) 100%);
+        display: none;
+      }
+
+      .about-hero-right img {
+        height: 100%;
+        width: 100%;
+        max-width: 100%;
+        object-fit: cover;
+        object-position: 85% 10%;
+        margin: 0;
+        transform: none;
       }
 
       .story-section {
@@ -824,12 +912,15 @@
   <!-- NAV -->
   <nav>
     <a href="index.html" class="nav-name">Giordana Toccaceli</a>
-    <div class="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link active">Home</a>
       <a href="index.html#testimonials" class="nav-link">Results</a>
       <a href="index.html#shop-promo" class="nav-link">Shop</a>
       <a href="index.html#offerings" class="nav-cta">Work With Me</a>
     </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
   <!-- ── HERO ── -->
@@ -841,22 +932,18 @@
         to yourself."</p>
       <div class="about-hero-stats reveal">
         <div>
-          <p class="stat-num">10K+</p>
-          <p class="stat-label">Women Transformed</p>
-        </div>
-        <div>
-          <p class="stat-num">6</p>
-          <p class="stat-label">Continents Reached</p>
+          <p class="stat-num">300K</p>
+          <p class="stat-label">Weekly Readers</p>
         </div>
         <div>
           <p class="stat-num">13+</p>
-          <p class="stat-label">Years of Expertise</p>
+          <p class="stat-label">Years of Experience</p>
         </div>
       </div>
     </div>
     <!-- IMAGE 1 — hero right panel -->
     <div class="about-hero-right">
-      <img src="assets/giordana-about.png" alt="Giordana Toccaceli">
+      <img src="assets/new_img.png" alt="Giordana Toccaceli">
     </div>
   </section>
 
@@ -921,7 +1008,7 @@
 
       <!-- IMAGE 2 — same source, different crop/treatment as portrait -->
       <div class="story-side-img reveal reveal-delay-2">
-        <img src="assets/giordana-about2.png" alt="Giordana Toccaceli — her story">
+        <img src="assets/giordana_2.png" alt="Giordana Toccaceli — her story">
       </div>
     </div>
   </section>
@@ -1053,6 +1140,23 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.08 });
     reveals.forEach(el => observer.observe(el));
+
+    // Mobile Nav Toggle
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('nav-open');
+      });
+      // Close menu when clicking a link
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('open');
+          navLinks.classList.remove('nav-open');
+        });
+      });
+    }
   </script>
 </body>
 
