@@ -257,7 +257,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to right, var(--bg) 0%, transparent 22%);
+        linear-gradient(to right, var(--bg) 0%, transparent 25%),
+        linear-gradient(to left, var(--bg) 0%, transparent 15%);
       z-index: 3;
       pointer-events: none;
     }
@@ -265,11 +266,10 @@
     .hero-right::after {
       content: '';
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 120px;
-      background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+      inset: 0;
+      background: 
+        linear-gradient(to top, var(--bg) 0%, transparent 25%),
+        linear-gradient(to bottom, var(--bg) 0%, transparent 15%);
       z-index: 3;
       pointer-events: none;
     }
@@ -374,83 +374,148 @@
 
     /* ─── OFFERINGS ─── */
     .offerings {
-      background: var(--bg2);
+      background: #0d0c0c;
+      padding: 100px 40px;
     }
 
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 24px;
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
     }
 
     .card {
-      padding: 52px 40px;
-      border: 1px solid rgba(235, 220, 196, 0.15);
       position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       overflow: hidden;
-      transition: border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card.featured {
+      border: 1px solid rgba(250, 189, 189, 0.4);
     }
 
-    .card:hover {
-      border-color: rgba(235, 220, 196, 0.5);
-    }
-
-    .card::before {
-      content: '';
+    .card-bg {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--blush);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('assets/giordana_hero.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.05;
+      z-index: 1;
     }
 
-    .card:hover::before {
-      transform: scaleX(1);
+    .card-content {
+      position: relative;
+      z-index: 2;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      background: rgba(13, 12, 12, 0.6);
     }
 
     .card-num {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.3em;
-      color: var(--blush);
-      margin-bottom: 32px;
+      color: var(--cream);
+      margin-bottom: 24px;
       display: block;
     }
 
     .card-title {
       font-family: 'Playfair Display', serif;
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 16px;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 24px;
+      min-height: 130px;
     }
 
     .card-sub {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
       color: var(--blush);
       text-transform: uppercase;
       margin-bottom: 20px;
     }
+    
+    .card-divider {
+      text-align: center;
+      margin: 20px 0;
+      position: relative;
+    }
+    
+    .card-divider::before, .card-divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: rgba(250, 189, 189, 0.2);
+    }
+    
+    .card-divider::before { left: 0; }
+    .card-divider::after { right: 0; }
+    
+    .card-divider svg {
+      width: 12px;
+      height: 12px;
+      color: var(--blush);
+    }
 
     .card-desc {
-      font-size: 15px;
-      line-height: 1.7;
+      font-size: 14px;
+      line-height: 1.6;
       color: var(--white70);
+      margin-bottom: 30px;
+      min-height: 135px;
+    }
+    
+    .card-benefits {
+      list-style: none;
       margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .card-benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--white70);
+    }
+    
+    .card-benefits svg {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      color: var(--blush);
+      flex-shrink: 0;
+      background: rgba(250, 189, 189, 0.1);
+      border-radius: 50%;
+      padding: 2px;
+      margin-top: 2px;
+    }
+    
+    .card-footer {
+      margin-top: auto;
     }
 
     .card-price {
       font-family: 'Playfair Display', serif;
-      font-size: 28px;
+      font-size: 36px;
       color: var(--cream);
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
     .card-price span {
@@ -462,22 +527,49 @@
     .card-link {
       display: inline-block;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--cream);
-      padding-bottom: 4px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--cream);
       transition: opacity 0.2s;
+      width: 100%;
     }
 
     .card-link:hover {
       opacity: 0.7;
     }
-
-    .card.featured {
-      background: rgba(235, 220, 196, 0.05);
+    
+    .offerings-bottom {
+      text-align: center;
+      margin-top: 60px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .offerings-bottom-p1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    
+    .offerings-bottom-p2 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    
+    @media (max-width: 1200px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ─── SHOP PROMO REDESIGN ─── */
@@ -1068,6 +1160,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 0;
       padding: 0;
+      scroll-margin-top: 0px;
     }
 
     .about-img-wrap {
@@ -1419,7 +1512,7 @@
     </div>
     <div class="hero-right">
 
-      <img src="assets/giordana_1.png" alt="Giordana Toccaceli — Feminine Empowerment Coach" class="hero-img">
+      <img src="assets/giordana_natural.png" alt="Giordana Toccaceli — Feminine Empowerment Coach" class="hero-img">
     </div>
   </section>
 
@@ -1441,35 +1534,77 @@
 
   <!-- OFFERINGS -->
   <section class="offerings" id="offerings">
-    <p class="section-label reveal">Work With Me</p>
     <div class="cards-grid">
       <div class="card reveal reveal-delay-1">
-        <span class="card-num">01</span>
-        <h3 class="card-title">Monthly Membership</h3>
-        <p class="card-sub">Heal &amp; Embody</p>
-        <p class="card-desc">Join a community of women healing attachment wounds and stepping into their most magnetic,
-          feminine selves — with coaching, curriculum &amp; connection.</p>
-        <p class="card-price">$197 <span>/ month</span></p>
-        <a href="#" class="card-link">Join the Community →</a>
+        <div class="card-bg"></div>
+        <div class="card-content">
+          <span class="card-num">01</span>
+          <h3 class="card-title">Wife Energy<br>Membership</h3>
+          <p class="card-sub">SOFTEN. BECOME FEMININE. ATTRACT HIM.</p>
+          <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+          <p class="card-desc">A monthly membership to help you soften into your feminine, become radiant, and embody irresistible Wife Energy that magnetizes caring, devotional, providing men.</p>
+          <ul class="card-benefits">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Monthly teachings & coaching</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Feminine embodiment practices</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Private community of high-value women</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Q&A calls + support</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> New trainings & tools every month</li>
+          </ul>
+          <div class="card-footer">
+            <p class="card-price">$197 <span>/ month</span></p>
+            <a href="#" class="card-link">JOIN THE WIFE ENERGY MEMBERSHIP →</a>
+          </div>
+        </div>
       </div>
+
       <div class="card featured reveal reveal-delay-2">
-        <span class="card-num">02</span>
-        <h3 class="card-title">6-Month Mastermind</h3>
-        <p class="card-sub">Deep Transformation</p>
-        <p class="card-desc">Six months of intensive rewiring — identity, attachment, feminine power, and relationship
-          strategy — with Giordana and a curated group of driven women.</p>
-        <p class="card-price">From $6,997</p>
-        <a href="https://giordanatoccaceli.com/checkout-apply-to-work-with-gio1" class="card-link">Apply Now →</a>
+        <div class="card-bg"></div>
+        <div class="card-content">
+          <span class="card-num">02</span>
+          <h3 class="card-title">The Embodied Feminine<br>Woman Course</h3>
+          <p class="card-sub">SELF-STUDY. TRANSFORMATIVE. LIFE-CHANGING.</p>
+          <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+          <p class="card-desc">My best-selling self-study course responsible for over 1,000+ engagements. This is your complete journey back to you. Reclaim your femininity, reprogram your identity, and become the woman a man is proud to choose.</p>
+          <ul class="card-benefits">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Lifetime access</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Powerful video modules</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Workbooks & journaling</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Embodiment practices</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Transform your love life from the inside out</li>
+          </ul>
+          <div class="card-footer">
+            <p class="card-price">$888</p>
+            <a href="https://embodiedfemininewomaninstitute.com/" class="card-link">GET INSTANT ACCESS →</a>
+          </div>
+        </div>
       </div>
+
       <div class="card reveal reveal-delay-3">
-        <span class="card-num">03</span>
-        <h3 class="card-title">VIP Private 1:1</h3>
-        <p class="card-sub">Most Exclusive</p>
-        <p class="card-desc">The most exclusive offering. Direct access to Giordana for women ready to rewrite their
-          love story at the deepest level. By application only.</p>
-        <p class="card-price">Apply Only</p>
-        <a href="#" class="card-link">Request Application →</a>
+        <div class="card-bg"></div>
+        <div class="card-content">
+          <span class="card-num">03</span>
+          <h3 class="card-title">Work One-on-One<br>With Gio</h3>
+          <p class="card-sub">PRIVATE. PERSONAL. POWERFUL.</p>
+          <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+          <p class="card-desc">For the woman ready for deep, personalized support. Work 1:1 with Giordana to transform your love life, heal what's holding you back, and create the relationship you desire.</p>
+          <ul class="card-benefits">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Private 1:1 coaching</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Personalized strategy & support</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Breakthrough your blocks</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Get the love & commitment you desire</li>
+          </ul>
+          <div class="card-footer">
+            <p class="card-price">Apply Only</p>
+            <a href="#" class="card-link">REQUEST AN APPLICATION →</a>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="offerings-bottom reveal">
+      <p class="offerings-bottom-p1">You weren't made to chase love.</p>
+      <p class="offerings-bottom-p2">YOU WERE MADE TO BE CHOSEN, CHERISHED, AND ADORED.</p>
+      <div class="card-divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
     </div>
   </section>
 
@@ -1667,7 +1802,7 @@
       </div>
       <div class="about-buttons reveal">
         <a href="#offerings" class="btn-primary" style="flex:1;max-width:280px;">Work With Giordana</a>
-        <a href="#about" class="btn-story">Learn My Story</a>
+        <a href="about.html" class="btn-story">Learn My Story</a>
       </div>
     </div>
   </section>
@@ -1718,8 +1853,8 @@
 
       <div class="footer-col footer-contact">
         <h3>Get in Touch</h3>
-        <p>Need to contact us?<br>Email: <a href="mailto:admincare@embodywoman.com"
-            class="footer-contact-link">admincare@embodywoman.com</a></p>
+        <p>Need to contact us?<br>Email: <a href="mailto:care@embodywoman.com"
+            class="footer-contact-link">care@embodywoman.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Location</h3>
@@ -1754,6 +1889,18 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(el => observer.observe(el));
+
+    // Precise scroll for "Learn My Story" hero button
+    document.querySelectorAll('a[href="#about"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) {
+          const top = aboutSection.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+      });
+    });
   </script>
 </body>
 

@@ -248,52 +248,10 @@
         linear-gradient(to left, var(--bg) 0%, transparent 12%);
     }
 
-    /* ── MARQUEE ── */
-    .marquee-wrap {
-      background: var(--cream);
-      padding: 20px 0;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      gap: 0;
-      animation: marquee 22s linear infinite;
-    }
-
-    .marquee-item {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #000;
-      padding: 0 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 40px;
-    }
-
-    .marquee-item::after {
-      content: '✦';
-      font-size: 10px;
-      opacity: 0.5;
-    }
-
-    @keyframes marquee {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
     /* ── STORY SECTION ── */
     .story-section {
       background: var(--bg2);
-      padding: 120px 60px 140px;
+      padding: 120px 60px 60px;
     }
 
     .section-label {
@@ -416,7 +374,7 @@
     .story-side-img {
       position: relative;
       width: 540px;
-      height: 750px;
+      height: 600px;
       overflow: hidden;
       flex-shrink: 0;
       margin-top: 12px;
@@ -813,7 +771,7 @@
       }
 
       .story-section {
-        padding: 80px 24px;
+        padding: 80px 24px 40px;
       }
 
       .story-image-strip {
@@ -902,34 +860,17 @@
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="marquee-item">Heal Attachment</span>
-      <span class="marquee-item">Wife Energy</span>
-      <span class="marquee-item">Spiritual Mentor</span>
-      <span class="marquee-item">Feminine Soft Power</span>
-      <span class="marquee-item">The Way of the Wife</span>
-      <span class="marquee-item">Heal Attachment</span>
-      <span class="marquee-item">Wife Energy</span>
-      <span class="marquee-item">Spiritual Mentor</span>
-      <span class="marquee-item">Feminine Soft Power</span>
-      <span class="marquee-item">The Way of the Wife</span>
-    </div>
-  </div>
-
   <!-- ── STORY ── -->
   <section class="story-section">
-    <p class="section-label reveal">Her Journey</p>
+    <!-- <p class="section-label reveal">Her Journey</p>
 
-    <!-- IMAGE 2 — full-width cinematic strip, edge-feathered -->
     <div class="story-image-strip reveal">
       <img src="assets/giordana-about2.png" alt="Giordana Toccaceli">
       <div class="strip-badge">
         <p class="strip-badge-text">"He showed me a garden — and said: that's you. That's who you actually are."</p>
         <p class="strip-badge-sub">The Turning Point</p>
       </div>
-    </div>
+    </div> -->
 
     <!-- Two-column: text + second view of image 2 as portrait -->
     <div class="story-two-col">
@@ -1080,8 +1021,8 @@
       </div>
       <div class="footer-col">
         <h3>Get in Touch</h3>
-        <p>Need to contact us?<br>Email: <a href="mailto:admincare@embodywoman.com"
-            class="footer-contact-link">admincare@embodywoman.com</a></p>
+        <p>Need to contact us?<br>Email: <a href="mailto:care@embodywoman.com"
+            class="footer-contact-link">care@embodywoman.com</a></p>
       </div>
       <div class="footer-col">
         <h3>Location</h3>
